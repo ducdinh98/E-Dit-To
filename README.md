@@ -12,6 +12,7 @@ Kho lưu trữ trọn bộ **22 kỹ năng (`motion-studio`, `hyperframes`, `cre
   3. **Mẫu 3**: Thuần 100% Voice-Off + B-Roll (`16:9` — Cách A tràn viền & Cách B đóng khung B-roll lớn chiếm 65%–80%, motion đè nhẹ viền khung)
   4. **Mẫu 4**: Video dọc `9:16` (`1080×1920`) cho YouTube Shorts & TikTok — Tuân thủ tuyệt đối `TikTok Safe Zone`
   5. **Mẫu 5**: Video Documentary YouTube `16:9` — Từ file Docs kịch bản + file Voice thu âm → Đối chiếu `VOICE IN–OUT` / `SOURCE IN–OUT`, tìm & xác minh nguồn YouTube/báo chí, xuất `B_ROLL_SHEET.md` duyệt trước → Dựng Motion theo Mẫu 3
+- **[PROMPT_KHUYEN_MAI.md](PROMPT_KHUYEN_MAI.md)**: Mẫu Prompt chuyên dụng cho **Video Chương Trình Khuyến Mãi** (Intro/Outro Talking Head nhẹ nhàng không rối mắt + Thân Voice-Off 100% Motion dùng asset sẵn kết hợp motion minh hoạ + Tự tải & tách nền sản phẩm/điện thoại + Lấy tông màu từ chính bộ asset khuyến mãi).
 - **[PROMPT_TEMPLATES_TOKEN_LITE.md](PROMPT_TEMPLATES_TOKEN_LITE.md)** & **[token-lite/](token-lite/)**: Phiên bản **Tiết Kiệm Token (giảm 50%–65% token)**:
   - `token-lite/PLAYBOOK_LITE.md`: Sổ tay nén 1 file duy nhất
   - `token-lite/shared/creative-mode.css` & `cm-helpers.js`: Thư viện CSS/GSAP dùng chung (tất cả khung bo cong nhẹ 4 góc, chống lỗi `gsap_css_transform_conflict`)
