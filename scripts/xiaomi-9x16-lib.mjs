@@ -123,25 +123,25 @@ export const BASE_CSS_9X16 = `
   }
   .cm9-top-pills {
     position: absolute;
-    top: 158px;
+    top: 138px;
     left: 44px;
     right: 164px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     z-index: 15;
   }
   .cm9-pill {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     background: #F5C518;
     color: #0F0F0F;
     border: 3.5px solid #0F0F0F;
     border-radius: 999px;
-    padding: 9px 18px;
-    font-size: 23px;
+    padding: 8px 17px;
+    font-size: 21px;
     font-weight: 900;
     line-height: 1.16;
     box-shadow: 5px 5px 0 #0F0F0F;
@@ -368,7 +368,7 @@ function makeVidTags(numStr, vidList, fit, objPos) {
   return vidList
     .map(
       (v, vi) =>
-        `<video id="vid_9x16_${numStr}_${vi}" class="clip" data-layout-allow-overlap src="../assets/broll/${v.file}" data-start="${Number(v.start).toFixed(2)}"${v.start > 0 ? ' data-hf-media-start-basis="local"' : ""} data-duration="${Number(v.dur).toFixed(2)}" style="object-fit:${fit};object-position:${objPos};" muted playsinline></video>`
+        `<video id="vid_9x16_${numStr}_${vi}" class="clip" data-layout-allow-overlap data-layout-allow-overflow src="../assets/broll/${v.file}" data-start="${Number(v.start).toFixed(2)}"${v.start > 0 ? ' data-hf-media-start-basis="local"' : ""} data-duration="${Number(v.dur).toFixed(2)}" style="object-fit:${fit};object-position:${objPos};" muted playsinline></video>`
     )
     .join("\n      ");
 }

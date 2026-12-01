@@ -108,8 +108,8 @@ function buildScene30() {
   queueSfx(sc.start, 5.2, "warn");
   queueSfx(sc.start, 7.6, "ping");
 
-  const vTop = regVar("s30_top", "Cảnh 30 — Phe cược", "LÔI QUÂN CƯỢC HÀNG CHỤC TỶ TỆ");
-  const vBot = regVar("s30_bot", "Cảnh 30 — Phe hoài nghi", '"HÃNG NỒI CƠM ĐIỆN BIẾT GÌ VỀ Ô TÔ?"');
+  const vTop = regVar("s30_top", "Cảnh 30 — Phe cược", "HÀNG CHỤC TỶ NHÂN DÂN TỆ");
+  const vBot = regVar("s30_bot", "Cảnh 30 — Phe hoài nghi", '"HÃNG NỒI CƠM ĐIỆN');
 
   const body = `
     ${topPillsHtml("s30", [
@@ -415,7 +415,7 @@ function buildScene37() {
           <!-- 4 LED dots -->
           <circle cx="110" cy="468" r="6" fill="#F5C518"/><circle cx="130" cy="468" r="6" fill="#F5C518"/><circle cx="150" cy="468" r="6" fill="#F5C518"/><circle cx="170" cy="468" r="6" fill="#F5C518"/>
           <text x="140" y="522" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="23" font-weight="900">SẠC DỰ PHÒNG</text>
-          <text x="140" y="556" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="22" font-weight="900" fill="#FBF7EC">10.000 mAh</text>
+          <text x="140" y="556" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="22" font-weight="900" fill="#0F0F0F">10.000 mAh</text>
         </g>
 
         <!-- Right Object Card: Mi Band Wearable -->
@@ -824,7 +824,7 @@ function buildScene46() {
           <polygon points="702,102 648,166 680,166 668,216 722,150 690,150" fill="#F5C518" stroke="#0F0F0F" stroke-width="4" stroke-linejoin="round"/>
           <text x="683" y="256" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="30" font-weight="900">XIAOMI</text>
           <text x="683" y="298" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="22" font-weight="900">PHỔ CẬP</text>
-          <text x="683" y="330" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="22" font-weight="900" fill="#FBF7EC">NHANH NHẤT</text>
+          <text x="683" y="330" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="22" font-weight="900" fill="#0F0F0F">NHANH NHẤT</text>
         </g>
 
         <!-- Connector Branches to 3 DNA Circular Wax Medallions -->
@@ -866,7 +866,7 @@ function buildScene46() {
     popIn('#s46-a1', 0.5, { y: 18 }, { y: 0 }, 0.4);
     popIn('#s46-a2', 2.6, { y: 18 }, { y: 0 }, 0.4);
     popIn('#s46-a3', 5.0, { y: 18, scale: 0.94 }, { y: 0, scale: 1 }, 0.42, 'back.out(1.4)');
-    drawStroke('#s46-wires', 8.6, 0.7);
+    popIn('#s46-wires', 8.6, { scaleY: 0.2, transformOrigin: 'top center' }, { scaleY: 1 }, 0.45, 'power2.out');
     popIn('#s46-d1', 9.0, { scale: 0.7 }, { scale: 1 }, 0.42, 'back.out(1.6)');
     popIn('#s46-d2', 11.4, { scale: 0.7 }, { scale: 1 }, 0.42, 'back.out(1.6)');
     popIn('#s46-d3', 13.6, { scale: 0.7 }, { scale: 1 }, 0.42, 'back.out(1.6)');
@@ -908,7 +908,7 @@ function buildScene47() {
           <rect x="108" y="452" width="66" height="106" rx="8" fill="#161618"/>
           <circle cx="141" cy="576" r="6" fill="#0F0F0F"/>
           <text x="141" y="654" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="27" font-weight="900">ĐIỆN THOẠI</text>
-          <text x="141" y="690" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="21" font-weight="900" fill="#FBF7EC">HUMAN</text>
+          <text x="141" y="690" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="21" font-weight="900" fill="#0F0F0F">HUMAN</text>
         </g>
 
         <!-- Card 2: Smart Home -->
@@ -988,7 +988,7 @@ function buildScene48() {
           <polygon points="424,254 382,318 410,318 400,374 442,310 414,310" fill="#F5C518" stroke="#0F0F0F" stroke-width="3.5" stroke-linejoin="round"/>
           <circle cx="388" cy="422" r="6" fill="#136636"/><circle cx="404" cy="422" r="6" fill="#136636"/><circle cx="420" cy="422" r="6" fill="#136636"/><circle cx="436" cy="422" r="6" fill="#136636"/>
           <text x="412" y="512" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="32" font-weight="900">SẠC PIN</text>
-          <text x="412" y="550" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="21" font-weight="900" fill="#FBF7EC">DỰ PHÒNG</text>
+          <text x="412" y="550" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="21" font-weight="900" fill="#0F0F0F">DỰ PHÒNG</text>
         </g>
 
         <!-- Polaroid Card 3: Mi Band Wearable -->

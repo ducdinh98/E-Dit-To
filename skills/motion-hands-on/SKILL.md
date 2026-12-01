@@ -1,0 +1,33 @@
+---
+name: motion-hands-on
+description: >-
+  Dựng Motion Video 16:9 cho video có A-Roll (quay hai bàn tay cầm sản phẩm nói liên tục, không có mặt) + B-Roll cận cảnh theo Creative Mode bo cong nhẹ 4 góc, 28 Nhóm Ẩn Dụ Thị Giác, quy trình 3 cổng duyệt, tận dụng tối đa GPU/CPU và chỉ xuất duy nhất 1 file MP4 về thư mục gốc.
+---
+
+# Motion Video: A-Roll (Tay Cầm Sản Phẩm) + B-Roll (`16:9`) — Bản Độc Lập Đầy Đủ
+
+> Đọc kỹ `FRAME.md` (`skills/hyperframes-creative/frame-presets/creative-mode/FRAME.md`) và `LESSONS_LEARNED.md` trong workspace (nếu có) để áp dụng đồng bộ cùng toàn bộ quy chuẩn dưới đây.
+
+## 1. QUY TRÌNH KIỂM TRA & DUYỆT 3 BƯỚC BẮT BUỘC (TUYỆT ĐỐI KHÔNG TỰ Ý NHẢY CÓC RENDER THẲNG VIDEO FINAL)
+- **Bước 1 (Phân tích & Duyệt Brief phân cảnh):** Dùng `ffprobe` + `ffmpeg` xuất contact sheet và bóc băng lời thoại ra `D:\cache` (**CẤM dùng `read_file` trực tiếp lên `.mp4` lớn**). Lập bảng Brief & Kế hoạch phân cảnh chi tiết (ghi rõ từng mốc giây, đoạn nào giữ A-roll tay cầm máy / B-roll, đoạn nào Pass-through, đoạn nào Full Motion, dùng cơ chế ẩn dụ nào trong **28 Nhóm Ẩn Dụ Thị Giác**) rồi **DỪNG LẠI** trình bày cho người dùng xác nhận trước khi tạo `BRIEF.md`.
+- **Bước 2 (Dựng & Duyệt Storyboard trực quan):** Sau khi người dùng duyệt Brief, tạo Storyboard trực quan (`boards/storyboard.html` và `STORYBOARD.md` theo chuẩn `hyperframes-creative`), xuất kèm bộ ảnh chụp PNG/JPG qua Chromium để người dùng xem được trực tiếp ngay và **DỪNG LẠI** chờ người dùng duyệt Storyboard trước khi code các file scene animation.
+- **Bước 3 (Code Scenes, Kiểm tra HyperFrames Check, Snapshot & Mở Studio Preview):** Sau khi người dùng duyệt Storyboard, tiến hành code các cảnh, khai báo đầy đủ biến `data-composition-variables` (nhãn tiếng Việt) trên `index.html`, chạy `npx --yes hyperframes@0.8.181 check` đạt **0 lỗi / 0 cảnh báo** (bao gồm WCAG AA), chạy `sync-text.mjs --variables`, chụp `hyperframes snapshot` cả lúc đang chạy lẫn **settled frame**, mở **HyperFrames Studio Preview** (kèm ảnh chụp nghiệm thu), và **CHỈ RENDER XUẤT DUY NHẤT 1 FILE MP4 CUỐI CÙNG** vào lại đúng thư mục chứa file video/voice đầu vào sau khi người dùng xác nhận đồng ý xuất.
+
+## 2. BỐ CỤC CHIA TỈ LỆ A-ROLL (TAY CẦM SẢN PHẨM) & B-ROLL
+- **Đoạn A-Roll (Quay hai bàn tay cầm sản phẩm và nói liên tục, không có mặt người):** Chia tỉ lệ linh hoạt theo mạch phân tích:
+  - Lúc giữ nguyên cảnh hai bàn tay cầm sản phẩm ở trung tâm màn hình và cho các thẻ/vector motion (bo cong nhẹ 4 góc) xuất hiện ở vùng trống 2 bên cánh trái/phải (`x: 56..460px` hoặc `x: 1420..1864px`) — **tuyệt đối không che bàn tay và thân máy ở giữa, không đè nhãn mục góc dưới trái**.
+  - Lúc đến các đoạn phân tích luận điểm dài, cơ chế phần cứng, bài toán rớt giá, bảng đối chiếu hiệu năng với đối thủ, hoặc tổng kết Ưu/Nhược điểm: thay thế hoàn toàn hình ảnh A-roll bằng đại cảnh **`100% Full Motion Minh Hoạ Động`** trên nền giấy kem `#EFE9D9` (giữ nguyên 100% giọng nói gốc), cảnh tổng kết cuối dùng nền xanh đậm `#136636`.
+- **Đoạn B-Roll cận cảnh sản phẩm:** **TUYỆT ĐỐI KHÔNG thay thế đè mất hình B-roll**; giữ nguyên cảnh B-roll và chỉ chèn các thẻ thông số / callout motion ở vùng trống 2 bên giống như A-roll (nếu đóng khung hình chữ nhật cho B-roll thì dùng khung lớn `65%–80%`, bo góc nhẹ và căn tỷ lệ chuẩn để không bị crop mất bàn tay hay sản phẩm).
+- **Đoạn Pass-through (Giữ nguyên 100%, không chèn motion):** Để trống hoàn toàn tại các đoạn Intro, Outro, bảng Voucher Shopee/YouTube Shopping và các đoạn đang hiển thị ảnh chụp/video quay thử từ camera.
+
+## 3. NGUYÊN TẮC CREATIVE-MODE BO GÓC NHẸ & 28 NHÓM ẨN DỤ THỊ GIÁC (`HTML + INLINE SVG + CSS + GSAP`)
+- **Màu sắc & Chất liệu:** Nền giấy kem `#EFE9D9`, viền mực đen `#0F0F0F` dày `4px–5px`, không `blur`, không `gradient`, tối đa `2–3` màu nhấn mỗi cảnh (`#1F8A4C`, `#F06CA8`, `#E85A1F`, `#F5C518`), bóng đổ khối cứng lệch góc màu Cam `#E85A1F` tối đa `1` khối tiêu điểm mỗi cảnh, đảm bảo **Squint Test** (`1` tiêu điểm chính lớn gấp `3–5×` thành phần phụ).
+- **QUY TẮC BO CONG 4 GÓC NHẸ (GHI ĐÈ `0PX` CŨ):** Toàn bộ khung motion, khung đóng cửa sổ video, khung thẻ text, bảng biểu và thanh đo BẮT BUỘC bo cong 4 góc nhẹ (`border-radius: 16px–24px` cho khung lớn/khung video; `12px–16px` cho khung text/thẻ nhỏ/badge/thanh đo; `999px` cho thẻ pill) — **TUYỆT ĐỐI KHÔNG dùng `0px`**.
+- **28 Nhóm Ẩn Dụ Thị Giác (`FRAME.md`):** Tự động chọn cơ chế phù hợp nhất theo từng câu thoại: mặt cắt X-Ray & bóc tách đa lớp pin/chip/camera (`svg-cross-section`, `exploded-layer-stack`), thanh gạt trước–sau/kính lúp soi (`split-wipe-loupe`), thử nghiệm vật lý tia nước IP69/sạc nhanh/góc rộng 100° (`physics-stress-test`), bàn cân đối đầu/rớt giá kèm kéo cắt voucher (`balance-scale-vs`), lưới 100 ô (`waffle-grid-proportion`), phễu lọc (`funnel-sankey-flow`), băng tải/cổng quét, phân loại thẻ & thanh đo tiến độ, biểu đồ tự vẽ, mô phỏng UI/Cursor...
+- Tuyệt đối không làm các cảnh chỉ có hộp chữ tĩnh; không lặp lại cùng 1 kiểu minh hoạ ở 2 cảnh liên tiếp; chia nhịp **Time-Coded Shot Sequence** đồng bộ khớp từng giây với giọng đọc.
+
+## 4. QUY CHUẨN KỸ THUẬT HYPERFRAMES, XUẤT 1 FILE DUY NHẤT & TỐI ĐA PHẦN CỨNG
+- **Khung hình sạch & GSAP:** Mỗi cảnh có đúng `1` timeline GSAP `paused: true` đăng ký vào `window.__timelines`. Cấm in nhãn kỹ thuật (`SHOT #`, `ARCHIVE`, `EVIDENCE`, `FULL MOTION`, `CÁCH A/B`); không vẽ `.cm-topbar` / `.cm-footer`; không đặt `transform` trong CSS trên phần tử có GSAP `tl.to()`; gom hình + chữ nhãn vào cùng `<g id="...">`; gắn `data-layout-allow-overlap` / `data-layout-allow-occlusion` cho thẻ chồng.
+- **Tiếng Việt & WCAG AA:** Dùng `Be Vietnam Pro` (`500–900`, tiêu đề `line-height: 1.12–1.20` + đủ `padding-top`) cho cả HTML và SVG; không dùng emoji cờ (vẽ SVG); xanh đậm `#136636` cho ô nhỏ, cam đậm `#B83B0B` trên nền kem.
+- **SFX & Cache:** Cắt khoảng lặng đầu dưới `-38dB` (`4ms` fade-in) ở volume dịu (`0.07–0.24` hoặc tối đa `0.38` so với `1.0` voice). Toàn bộ cache/temp tại `D:\cache`.
+- **Render tối đa phần cứng & Chỉ xuất duy nhất 1 MP4:** Đóng `hyperframes preview`, chạy `sync-text.mjs`, render thẳng `--output "<thu-muc-chua-video-dau-vao>\<ten-video-final>.mp4" --gpu --browser-gpu --workers auto --no-low-memory-mode --experimental-fast-capture --frames-cache-dir "D:\cache\hf-render-cache"` (lùi về `--experimental-fast-capture=false --resume` chỉ nếu cảnh tối silhouette gặp `suspect small frame`; nếu re-encode B-roll ưu tiên `h264_nvenc -preset p4 -cq 18`, fallback `libx264 -threads 0`). Tuyệt đối không giữ bản sao trong `renders/` hay copy đi đâu khác (chỉ `Move-Item` từ `D:\cache\hf-out\` nếu gốc ổ đĩa gặp `EPERM`). Kiểm chứng qua `ffprobe` + contact sheet `ffmpeg`.

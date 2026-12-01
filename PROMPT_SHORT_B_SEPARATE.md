@@ -1,0 +1,80 @@
+# Bộ 7 Mẫu Câu Ngắn Gọn — PHƯƠNG ÁN B (Mỗi Mẫu 1 Skill Độc Lập)
+
+> **100% logic của bản dài** (`PROMPT_TEMPLATES.md` & `PROMPT_KHUYEN_MAI.md`) đã được đóng gói độc lập vào **6 Skill riêng biệt** (`motion-talking-head`, `motion-hands-on`, `motion-voice-off`, `motion-shorts-9x16`, `motion-documentary`, `motion-promo-campaign`) giống hệt cấu trúc của Mẫu 6 (`tech-review-aroll-broll-premiere`).
+> Bạn chỉ cần copy đúng mẫu mình cần (dài `4–6` dòng), thay đường dẫn file đầu vào rồi chạy.
+
+---
+
+## MẪU 1 (Gọn): A-Roll Talking Head + B-Roll (`16:9`)
+
+```text
+Áp dụng skill `motion-talking-head` để dựng motion cho video:
+- Video đầu vào: "F:\Thu-muc\video-goc.mp4"
+Làm đúng quy trình 3 cổng duyệt (Brief -> Storyboard -> Studio Preview), phong cách Creative Mode bo góc nhẹ + 28 Nhóm Ẩn Dụ SVG, tận dụng tối đa GPU/CPU và chỉ xuất duy nhất 1 file MP4 vào lại đúng thư mục chứa video đầu vào.
+```
+
+---
+
+## MẪU 2 (Gọn): A-Roll Tay Cầm Sản Phẩm + B-Roll (`16:9`)
+
+```text
+Áp dụng skill `motion-hands-on` để dựng motion cho video:
+- Video đầu vào: "F:\Thu-muc\video-goc.mp4"
+Làm đúng quy trình 3 cổng duyệt (Brief -> Storyboard -> Studio Preview), phong cách Creative Mode bo góc nhẹ + 28 Nhóm Ẩn Dụ SVG, tận dụng tối đa GPU/CPU và chỉ xuất duy nhất 1 file MP4 vào lại đúng thư mục chứa video đầu vào.
+```
+
+---
+
+## MẪU 3 (Gọn): Thuần 100% Voice-Off + B-Roll (`16:9`)
+
+```text
+Áp dụng skill `motion-voice-off` để dựng motion cho video:
+- Video đầu vào: "F:\Thu-muc\video-goc.mp4"
+Làm đúng quy trình 3 cổng duyệt (Brief -> Storyboard -> Studio Preview), linh hoạt Cách A/Cách B đóng khung lớn không crop mất chủ thể + bo góc nhẹ, tận dụng tối đa GPU/CPU và chỉ xuất duy nhất 1 file MP4 vào lại đúng thư mục chứa video đầu vào.
+```
+
+---
+
+## MẪU 4 (Gọn): Video Dọc `9:16` Shorts & TikTok — Voice-Off + B-Roll
+
+```text
+Áp dụng skill `motion-shorts-9x16` để dựng motion cho video dọc 9:16:
+- Video đầu vào: "F:\Thu-muc\video-goc.mp4"
+Tuân thủ tuyệt đối TikTok Safe Zone (`F:\Work\Tài nguyên công việc\TikTok+Safe+Zone.png`), làm đúng 3 cổng duyệt (Brief -> Storyboard -> Studio Preview), bo góc nhẹ + chống crop, tận dụng tối đa GPU/CPU và chỉ xuất duy nhất 1 file MP4 vào lại đúng thư mục chứa video đầu vào.
+```
+
+---
+
+## MẪU 5 (Gọn): Video Documentary YouTube `16:9 @ 60fps` (+ Tuỳ chọn `9:16`)
+
+```text
+Áp dụng skill `motion-documentary` để dựng video Documentary 16:9 @ 60fps:
+- Kịch bản: "F:\Thu-muc\kich-ban.docx"
+- Voice gốc: "F:\Thu-muc\voice.mp3"
+- Làm thêm phiên bản dọc 9:16 TikTok/Reels/Shorts (cắt đoạn kêu gọi link sản phẩm & Outro): [Không / Có]
+Đối chiếu voice thực tế cấp cụm từ, xuất `B_ROLL_SHEET.md` duyệt trước rồi đi qua 3 cổng duyệt (Brief -> Storyboard PNG -> Studio Preview), tận dụng tối đa GPU/CPU và chỉ xuất duy nhất 1 file MP4 (mỗi bản) vào đúng thư mục chứa voice gốc.
+```
+
+---
+
+## MẪU 6 (Gọn): Video Review Công Nghệ (`tech-review-aroll-broll-premiere` — Đã có sẵn)
+
+```text
+Áp dụng skill `tech-review-aroll-broll-premiere` để edit video review mới:
+- A-roll: "F:\Thu-muc-moi\a-roll.mp4"
+- B-roll: "F:\Thu-muc-moi\b-roll"
+- Ảnh/Video test camera (nếu có): "F:\Thu-muc-moi\cam-samples"
+Làm đúng quy trình 3 cổng duyệt (Brief/EDL -> Storyboard -> Studio Preview) theo phong cách Creative Mode bo góc nhẹ + nhịp A/B-roll đã chuẩn hoá; nếu thiếu B-roll thì tự tìm YouTube cắt chèn đúng nội dung; khi xong xuất 1 bản 4K 30fps tận dụng tối đa GPU và đóng gói bộ Project Adobe Premiere Pro (phương án 1: giữ S-Log3 kèm LUT .cube + ProRes 4444 Alpha).
+```
+
+---
+
+## MẪU KHUYẾN MÃI (Gọn): Intro/Outro Talking Head + Thân Voice-Off & Tách Nền Sản Phẩm
+
+```text
+Áp dụng skill `motion-promo-campaign` để dựng video khuyến mãi:
+- Video gốc (Intro/Outro Talking Head + Thân Voice-Off): "F:\Thu-muc\video-goc.mp4"
+- Kịch bản: "F:\Thu-muc\kich-ban.docx"
+- Thư mục asset khuyến mãi: "F:\Thu-muc\assets-khuyen-mai\"
+Trích tông màu chủ đạo từ chính asset khuyến mãi, Talking Head gọn nhẹ không che mặt, thân Voice-Off 100% Motion (tải & tách nền điện thoại/sản phẩm còn thiếu), đi qua 3 cổng duyệt và chỉ xuất duy nhất 1 file MP4 về lại đúng thư mục chứa video gốc bằng tối đa phần cứng.
+```

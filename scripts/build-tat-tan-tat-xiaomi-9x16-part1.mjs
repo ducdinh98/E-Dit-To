@@ -83,7 +83,7 @@ function buildScene01() {
           <rect x="538" y="280" width="132" height="44" rx="10" fill="#F5C518" stroke="#0F0F0F" stroke-width="3"/>
           <text x="604" y="310" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="22" font-weight="900" fill="#0F0F0F">+50% YoY</text>
         </g>
-        <text x="604" y="400" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="22" font-weight="900" fill="#136636">OMDIA Q3/2026 • VƯỢT SAMSUNG &amp; APPLE</text>
+        <text x="598" y="400" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="18.5" font-weight="900" fill="#136636">OMDIA Q3/2026 • VƯỢT SAMSUNG &amp; APPLE</text>
       </svg>
     </div>
 
@@ -534,10 +534,10 @@ function buildScene12() {
     <div class="cm9-card" id="s12-stage" data-layout-allow-overlap style="position:absolute;left:44px;top:248px;width:872px;height:960px;padding:24px;box-shadow:10px 10px 0 #0F0F0F;">
       <svg viewBox="0 0 820 900" width="820" height="900" data-layout-allow-overlap>
         <!-- Top Silicon Qualcomm Chip w/ Pins -->
-        <g id="s12-chip" data-layout-allow-overlap transform="translate(210,20)">
-          <line x1="70" y1="0" x2="70" y2="112" stroke="#0F0F0F" stroke-width="5"/><line x1="140" y1="0" x2="140" y2="112" stroke="#0F0F0F" stroke-width="5"/><line x1="210" y1="0" x2="210" y2="112" stroke="#0F0F0F" stroke-width="5"/><line x1="280" y1="0" x2="280" y2="112" stroke="#0F0F0F" stroke-width="5"/><line x1="350" y1="0" x2="350" y2="112" stroke="#0F0F0F" stroke-width="5"/>
-          <rect x="20" y="16" width="360" height="80" rx="14" fill="#4FA7F5" stroke="#0F0F0F" stroke-width="4.5"/>
-          <text x="200" y="66" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="28" font-weight="900">CHIP LÕI KÉP QUALCOMM</text>
+        <g id="s12-chip" data-layout-allow-overlap transform="translate(150,20)">
+          <line x1="80" y1="0" x2="80" y2="112" stroke="#0F0F0F" stroke-width="5"/><line x1="170" y1="0" x2="170" y2="112" stroke="#0F0F0F" stroke-width="5"/><line x1="260" y1="0" x2="260" y2="112" stroke="#0F0F0F" stroke-width="5"/><line x1="350" y1="0" x2="350" y2="112" stroke="#0F0F0F" stroke-width="5"/><line x1="440" y1="0" x2="440" y2="112" stroke="#0F0F0F" stroke-width="5"/>
+          <rect x="20" y="16" width="480" height="80" rx="14" fill="#4FA7F5" stroke="#0F0F0F" stroke-width="4.5"/>
+          <text x="260" y="66" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="27" font-weight="900">CHIP LÕI KÉP QUALCOMM</text>
         </g>
 
         <!-- 4-Drum Mechanical Odometer -->
@@ -804,7 +804,7 @@ function buildScene16() {
           <polygon points="608,616 654,696 562,696" fill="#F5C518" stroke="#0F0F0F" stroke-width="4"/>
           <line x1="608" y1="642" x2="608" y2="668" stroke="#0F0F0F" stroke-width="5"/>
           <circle cx="608" cy="681" r="4" fill="#0F0F0F"/>
-          <text x="608" y="762" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="30" font-weight="900" fill="#F5C518">BỰC BỘI &amp; MẤT NIỀM TIN</text>
+          <text x="608" y="762" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="25" font-weight="900" fill="#F5C518">BỰC BỘI &amp; MẤT NIỀM TIN</text>
           <text x="608" y="814" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="22" font-weight="800" fill="#EFE9D9">Có tiền cũng không có máy</text>
         </g>
       </svg>

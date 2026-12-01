@@ -115,8 +115,8 @@ const COMMON_SCENE_CSS = `
     pointer-events: none;
     z-index: 4;
   }
-  .cm-corner.tl { top: 260px; left: 54px; border-width: 5px 0 0 5px; border-top-left-radius: 14px; }
-  .cm-corner.tr { top: 260px; right: 54px; border-width: 5px 5px 0 0; border-top-right-radius: 14px; }
+  .cm-corner.tl { top: 278px; left: 54px; border-width: 5px 0 0 5px; border-top-left-radius: 14px; }
+  .cm-corner.tr { top: 278px; right: 54px; border-width: 5px 5px 0 0; border-top-right-radius: 14px; }
   .cm-corner.bl { top: 1298px; left: 54px; border-width: 0 0 5px 5px; border-bottom-left-radius: 14px; }
   .cm-corner.br { top: 1298px; right: 54px; border-width: 0 5px 5px 0; border-bottom-right-radius: 14px; }
   .v-full {
@@ -144,9 +144,9 @@ const COMMON_SCENE_CSS = `
   }
   .v-blur-bg {
     position: absolute;
-    inset: -32px;
-    width: calc(100% + 64px);
-    height: calc(100% + 64px);
+    inset: 0;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     filter: blur(28px) brightness(0.42);
     z-index: 1;
@@ -162,7 +162,7 @@ const COMMON_SCENE_CSS = `
   .v-big-win {
     position: absolute;
     left: 28px;
-    top: 392px;
+    top: 405px;
     width: 1024px;
     height: 576px;
     border-radius: 26px;
@@ -180,15 +180,15 @@ const COMMON_SCENE_CSS = `
   }
   .pill {
     position: absolute;
-    left: 96px;
-    max-width: 780px;
+    left: 112px;
+    max-width: 750px;
     display: inline-flex;
     align-items: center;
     gap: 16px;
-    font-size: 34px;
+    font-size: 33px;
     font-weight: 800;
     line-height: 1.24;
-    padding: 18px 32px;
+    padding: 16px 30px;
     border-radius: 999px;
     border: 5px solid #0F0F0F;
     box-shadow: 7px 7px 0 #0F0F0F;
@@ -196,10 +196,10 @@ const COMMON_SCENE_CSS = `
     color: #0F0F0F;
     z-index: 6;
   }
-  .pill-cover-top { top: 270px; }
+  .pill-cover-top { top: 295px; }
   .pill-cover-bot { top: 1125px; }
-  .pill-contain-top { top: 265px; }
-  .pill-contain-bot { top: 1035px; }
+  .pill-contain-top { top: 292px; }
+  .pill-contain-bot { top: 1025px; }
   .pill-orange { background: #E85A1F; color: #FFFFFF; }
   .pill-green { background: #136636; color: #FFFFFF; }
   .pill-red { background: #D92D20; color: #FFFFFF; }
@@ -211,9 +211,9 @@ const COMMON_SCENE_CSS = `
   .fm-stage {
     position: absolute;
     left: 60px;
-    top: 265px;
+    top: 285px;
     width: 960px;
-    height: 1040px;
+    height: 1020px;
     z-index: 3;
     overflow: visible;
   }
@@ -233,47 +233,47 @@ function buildMotionScene(sid, dur) {
         <div class="cm-grid-bg" data-layout-allow-overlap></div>
         <div class="cm-corner tl" data-layout-allow-overlap></div><div class="cm-corner tr" data-layout-allow-overlap></div>
         <div class="cm-corner bl" data-layout-allow-overlap></div><div class="cm-corner br" data-layout-allow-overlap></div>
-        <div class="fm-stage" data-layout-allow-overlap>
+        <div class="fm-stage" data-layout-allow-overlap data-layout-allow-overflow>
           <svg viewBox="-12 0 356 400">
             <circle id="m03-ring" cx="164" cy="212" r="118" fill="none" stroke="#0F0F0F" stroke-width="2" stroke-dasharray="5 5" opacity="0.35"/>
             <line id="m03-l1" x1="164" y1="212" x2="72" y2="112" stroke="#0F0F0F" stroke-width="2.5"/>
             <line id="m03-l2" x1="164" y1="212" x2="254" y2="112" stroke="#0F0F0F" stroke-width="2.5"/>
             <line id="m03-l3" x1="164" y1="212" x2="72" y2="314" stroke="#0F0F0F" stroke-width="2.5"/>
-            <line id="m03-l4" x1="164" y1="212" x2="254" y2="314" stroke="#0F0F0F" stroke-width="2.5"/>
-            <g id="m03-n1" transform="translate(28,74)">
-              <rect x="0" y="0" width="94" height="68" rx="12" fill="#F06CA8" stroke="#0F0F0F" stroke-width="2.5"/>
-              <rect x="33" y="10" width="28" height="24" rx="5" fill="#EFE9D9" stroke="#0F0F0F" stroke-width="2"/>
-              <circle cx="47" cy="22" r="7" fill="#0F0F0F"/>
-              <text x="47" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#0F0F0F">INSTAGRAM 1:1</text>
-            </g>
-            <g id="m03-n2" transform="translate(204,74)">
-              <rect x="0" y="0" width="96" height="68" rx="12" fill="#F5C518" stroke="#0F0F0F" stroke-width="2.5"/>
-              <polygon points="34,15 58,25 34,35" fill="#136636" stroke="#0F0F0F" stroke-width="2"/>
-              <rect x="62" y="16" width="12" height="18" rx="3" fill="#0F0F0F"/>
-              <text x="48" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#0F0F0F">FACETIME</text>
-            </g>
-            <g id="m03-n3" transform="translate(28,284)">
+            <line id="m03-l4" x1="164" y1="212" x2="236" y2="314" stroke="#0F0F0F" stroke-width="2.5"/>
+            <g transform="translate(28,74)"><g id="m03-n1">
+              <rect x="0" y="0" width="96" height="68" rx="12" fill="#F06CA8" stroke="#0F0F0F" stroke-width="2.5"/>
+              <rect x="34" y="10" width="28" height="24" rx="5" fill="#EFE9D9" stroke="#0F0F0F" stroke-width="2"/>
+              <circle cx="48" cy="22" r="7" fill="#0F0F0F"/>
+              <text x="48" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#0F0F0F">INSTAGRAM 1:1</text>
+            </g></g>
+            <g transform="translate(204,74)"><g id="m03-n2">
+              <rect x="0" y="0" width="96" height="68" rx="12" fill="#136636" stroke="#0F0F0F" stroke-width="2.5"/>
+              <polygon points="34,15 58,25 34,35" fill="#FFE24D" stroke="#0F0F0F" stroke-width="2"/>
+              <path d="M62,19 Q62,16 65,16 L71,16 Q74,16 74,19 L74,31 Q74,34 71,34 L65,34 Q62,34 62,31 Z" fill="#FFE24D" stroke="#0F0F0F" stroke-width="1.5"/>
+              <text x="48" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">FACETIME</text>
+            </g></g>
+            <g transform="translate(28,284)"><g id="m03-n3">
               <rect x="0" y="0" width="94" height="68" rx="12" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="2.5"/>
               <circle cx="47" cy="23" r="10" fill="#E85A1F" stroke="#0F0F0F" stroke-width="2"/>
               <circle cx="47" cy="23" r="4" fill="#FFFFFF"/>
-              <text x="47" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#0F0F0F">SELFIE</text>
-            </g>
-            <g id="m03-n4" transform="translate(202,284)">
-              <rect x="0" y="0" width="102" height="68" rx="12" fill="#0F0F0F" stroke="#0F0F0F" stroke-width="2.5"/>
-              <rect x="16" y="12" width="70" height="6" rx="2" fill="#FFFFFF"/>
-              <rect x="16" y="21" width="70" height="7" rx="2" fill="#A0A8B0"/>
-              <rect x="16" y="31" width="70" height="6" rx="2" fill="#FFFFFF"/>
-              <text x="51" y="55" text-anchor="middle" font-size="9.5" font-weight="800" fill="#F5C518">VIỀN PHẲNG 16 NĂM</text>
-            </g>
-            <g id="m03-hub" transform="translate(124,142)">
+              <text x="47" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F0F0F">SELFIE</text>
+            </g></g>
+            <g transform="translate(184,284)"><g id="m03-n4">
+              <rect x="0" y="0" width="104" height="68" rx="12" fill="#0F0F0F" stroke="#0F0F0F" stroke-width="2.5"/>
+              <rect x="16" y="12" width="72" height="6" rx="2" fill="#FFFFFF"/>
+              <rect x="16" y="21" width="72" height="7" rx="2" fill="#A0A8B0"/>
+              <rect x="16" y="31" width="72" height="6" rx="2" fill="#FFFFFF"/>
+              <text x="52" y="55" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFE24D">VIỀN PHẲNG 16N</text>
+            </g></g>
+            <g transform="translate(124,142)"><g id="m03-hub">
               <rect x="3" y="4" width="80" height="140" rx="14" fill="#E85A1F"/>
               <rect x="0" y="0" width="80" height="140" rx="14" fill="#181818" stroke="#0F0F0F" stroke-width="3"/>
               <rect x="6" y="18" width="68" height="98" rx="3" fill="#136636" stroke="#333" stroke-width="1.5"/>
               <circle cx="40" cy="128" r="7" fill="none" stroke="#999" stroke-width="1.8"/>
               <rect x="31" y="8" width="18" height="3" rx="1.5" fill="#777"/>
               <text x="40" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">iPHONE 4</text>
-              <text x="40" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#F5C518">2010</text>
-            </g>
+              <text x="40" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#FFE24D">2010</text>
+            </g></g>
           </svg>
         </div>
       </div>`,
@@ -297,11 +297,11 @@ function buildMotionScene(sid, dur) {
         <div class="cm-grid-bg" data-layout-allow-overlap></div>
         <div class="cm-corner tl" data-layout-allow-overlap></div><div class="cm-corner tr" data-layout-allow-overlap></div>
         <div class="cm-corner bl" data-layout-allow-overlap></div><div class="cm-corner br" data-layout-allow-overlap></div>
-        <div class="fm-stage" data-layout-allow-overlap>
-          <svg viewBox="0 0 360 400">
+        <div class="fm-stage" data-layout-allow-overlap data-layout-allow-overflow>
+          <svg viewBox="0 0 360 400" data-layout-allow-overflow>
             <line id="m08-sp1" x1="210" y1="95" x2="292" y2="95" stroke="#E85A1F" stroke-width="3" stroke-linecap="round"/>
             <line id="m08-sp2" x1="224" y1="115" x2="285" y2="115" stroke="#E85A1F" stroke-width="2.5" stroke-linecap="round"/>
-            <g id="m08-dossier" transform="translate(52,162) rotate(-7)">
+            <g transform="translate(52,162) rotate(-7)"><g id="m08-dossier">
               <rect x="6" y="6" width="192" height="160" rx="14" fill="#0F0F0F"/>
               <rect x="0" y="0" width="192" height="160" rx="14" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="3"/>
               <rect x="16" y="18" width="96" height="22" rx="6" fill="#D92D20"/>
@@ -311,19 +311,19 @@ function buildMotionScene(sid, dur) {
               <rect x="16" y="92" width="128" height="8" rx="4" fill="#D8D2C0"/>
               <circle cx="152" cy="126" r="22" fill="#E85A1F" stroke="#0F0F0F" stroke-width="2.5"/>
               <path id="m08-crack" d="M142,110 L152,126 L146,144" fill="none" stroke="#FFFFFF" stroke-width="3"/>
-            </g>
-            <g id="m08-beer" transform="translate(196,68) rotate(16)">
+            </g></g>
+            <g transform="translate(196,68) rotate(16)"><g id="m08-beer">
               <rect x="0" y="18" width="66" height="86" rx="10" fill="#F5C518" stroke="#0F0F0F" stroke-width="3"/>
               <path d="M66,34 C86,34 86,84 66,84" fill="none" stroke="#0F0F0F" stroke-width="6"/>
               <circle cx="16" cy="16" r="13" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="2.5"/>
               <circle cx="34" cy="13" r="15" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="2.5"/>
               <circle cx="52" cy="17" r="12" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="2.5"/>
               <text x="33" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#0F0F0F">BIA ĐỨC</text>
-            </g>
-            <g id="m08-stamp" transform="translate(64,344)">
+            </g></g>
+            <g transform="translate(64,344)"><g id="m08-stamp">
               <rect x="0" y="0" width="212" height="36" rx="18" fill="#D92D20" stroke="#0F0F0F" stroke-width="2.5"/>
               <text x="106" y="23" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">LỘ TRƯỚC 2 THÁNG!</text>
-            </g>
+            </g></g>
           </svg>
         </div>
       </div>`,
@@ -344,9 +344,9 @@ function buildMotionScene(sid, dur) {
         <div class="cm-grid-bg" data-layout-allow-overlap></div>
         <div class="cm-corner tl" data-layout-allow-overlap></div><div class="cm-corner tr" data-layout-allow-overlap></div>
         <div class="cm-corner bl" data-layout-allow-overlap></div><div class="cm-corner br" data-layout-allow-overlap></div>
-        <div class="fm-stage" data-layout-allow-overlap>
+        <div class="fm-stage" data-layout-allow-overlap data-layout-allow-overflow>
           <svg viewBox="-10 0 352 400">
-            <g id="m09-xray" transform="translate(24,52)">
+            <g transform="translate(24,52)"><g id="m09-xray">
               <rect x="0" y="0" width="278" height="122" rx="14" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="2.5"/>
               <text x="14" y="22" font-size="11" font-weight="800" fill="#136636">18/03/2010 • GRAY POWELL (27T)</text>
               <rect x="16" y="34" width="88" height="72" rx="14" fill="#E8E4D8" stroke="#0F0F0F" stroke-width="2" stroke-dasharray="5 3"/>
@@ -356,29 +356,29 @@ function buildMotionScene(sid, dur) {
               <rect x="168" y="32" width="92" height="76" rx="10" fill="#181818" stroke="#0F0F0F" stroke-width="2.5"/>
               <rect x="176" y="42" width="76" height="54" rx="4" fill="#136636"/>
               <text x="214" y="73" text-anchor="middle" font-size="11" font-weight="800" fill="#F5C518">LÕI iPHONE 4</text>
-            </g>
-            <g id="m09-map" transform="translate(24,192)">
+            </g></g>
+            <g transform="translate(24,192)"><g id="m09-map">
               <rect x="0" y="0" width="132" height="176" rx="14" fill="#136636" stroke="#0F0F0F" stroke-width="2.5"/>
               <path d="M24,44 L108,44 M24,78 L108,78 M66,22 L66,104" stroke="#FFFFFF" stroke-width="1.5" opacity="0.25"/>
               <circle cx="66" cy="58" r="16" fill="#E85A1F" stroke="#FFFFFF" stroke-width="2.5"/>
               <circle cx="66" cy="58" r="5" fill="#FFFFFF"/>
               <text x="66" y="106" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">GOURMET HAUS</text>
-              <text x="66" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F5C518">CALIFORNIA</text>
+              <text x="66" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F5C518">CALIFORNIA</text>
               <rect x="14" y="138" width="104" height="24" rx="12" fill="#0F0F0F"/>
-              <text x="66" y="154" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">QUÊN TRÊN GHẾ BAR</text>
-            </g>
-            <g id="m09-fb" transform="translate(168,192)">
+              <text x="66" y="154" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">QUÊN TRÊN GHẾ BAR</text>
+            </g></g>
+            <g transform="translate(168,192)"><g id="m09-fb">
               <rect x="0" y="0" width="136" height="176" rx="14" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="2.5"/>
               <rect x="12" y="12" width="28" height="28" rx="6" fill="#1877F2"/>
               <text x="26" y="32" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">f</text>
-              <text x="48" y="25" font-size="10" font-weight="800" fill="#0F0F0F">Gray Powell</text>
-              <text x="48" y="38" font-size="9" font-weight="600" fill="#666">Facebook</text>
+              <text x="48" y="25" font-size="11" font-weight="800" fill="#0F0F0F">Gray Powell</text>
+              <text x="48" y="38" font-size="11.5" font-weight="600" fill="#666">Facebook</text>
               <rect x="12" y="54" width="112" height="74" rx="10" fill="#FFF7D6" stroke="#0F0F0F" stroke-width="1.8"/>
-              <text x="68" y="84" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F0F0F">"Đánh giá thấp</text>
-              <text x="68" y="104" text-anchor="middle" font-size="10.5" font-weight="800" fill="#E85A1F">bia của Đức rồi"</text>
+              <text x="68" y="84" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F0F0F">"Đánh giá thấp</text>
+              <text x="68" y="104" text-anchor="middle" font-size="11.5" font-weight="800" fill="#E85A1F">bia của Đức rồi"</text>
               <rect x="12" y="138" width="112" height="24" rx="12" fill="#D92D20"/>
-              <text x="68" y="154" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">ĐỨNG DẬY ĐI VỀ</text>
-            </g>
+              <text x="68" y="154" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">ĐỨNG DẬY ĐI VỀ</text>
+            </g></g>
           </svg>
         </div>
       </div>`,
@@ -397,9 +397,9 @@ function buildMotionScene(sid, dur) {
         <div class="cm-grid-bg" data-layout-allow-overlap></div>
         <div class="cm-corner tl" data-layout-allow-overlap></div><div class="cm-corner tr" data-layout-allow-overlap></div>
         <div class="cm-corner bl" data-layout-allow-overlap></div><div class="cm-corner br" data-layout-allow-overlap></div>
-        <div class="fm-stage" data-layout-allow-overlap>
+        <div class="fm-stage" data-layout-allow-overlap data-layout-allow-overflow>
           <svg viewBox="0 0 324 400">
-            <g id="m17-card" transform="translate(24,72)">
+            <g transform="translate(24,72)"><g id="m17-card">
               <rect x="4" y="4" width="276" height="260" rx="16" fill="#0F0F0F"/>
               <rect x="0" y="0" width="138" height="260" rx="16" fill="#FFE6DD" stroke="#0F0F0F" stroke-width="2.5"/>
               <rect x="138" y="0" width="138" height="260" rx="16" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="2.5"/>
@@ -412,18 +412,18 @@ function buildMotionScene(sid, dur) {
               </g>
               <text id="m17-sharp" x="206" y="168" text-anchor="middle" font-size="112" font-weight="800" fill="#0F0F0F">a</text>
               <rect x="12" y="14" width="114" height="28" rx="8" fill="#E85A1F"/>
-              <text x="69" y="32" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">MÁY KHÁC: RỖ HẠT</text>
+              <text x="69" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">MÁY KHÁC: RỖ HẠT</text>
               <rect x="150" y="14" width="114" height="28" rx="8" fill="#136636"/>
-              <text x="207" y="32" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">RETINA: MỊN IN ẤN</text>
+              <text x="207" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">RETINA: MỊN IN ẤN</text>
               <line x1="138" y1="0" x2="138" y2="260" stroke="#0F0F0F" stroke-width="3"/>
               <g id="m17-loupe">
                 <circle cx="138" cy="134" r="34" fill="none" stroke="#F5C518" stroke-width="6"/>
                 <circle cx="138" cy="134" r="34" fill="none" stroke="#0F0F0F" stroke-width="2.5"/>
                 <line x1="162" y1="158" x2="188" y2="188" stroke="#0F0F0F" stroke-width="8" stroke-linecap="round"/>
               </g>
-              <text x="69" y="236" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F0F0F">Ô VUÔNG THÔ</text>
-              <text x="207" y="236" text-anchor="middle" font-size="10.5" font-weight="800" fill="#136636">326 PPI SẮC NÉT</text>
-            </g>
+              <text x="69" y="236" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F0F0F">Ô VUÔNG THÔ</text>
+              <text x="207" y="236" text-anchor="middle" font-size="11.5" font-weight="800" fill="#136636">326 PPI SẮC NÉT</text>
+            </g></g>
           </svg>
         </div>
       </div>`,
@@ -441,32 +441,32 @@ function buildMotionScene(sid, dur) {
         <div class="cm-grid-bg" data-layout-allow-overlap></div>
         <div class="cm-corner tl" data-layout-allow-overlap></div><div class="cm-corner tr" data-layout-allow-overlap></div>
         <div class="cm-corner bl" data-layout-allow-overlap></div><div class="cm-corner br" data-layout-allow-overlap></div>
-        <div class="fm-stage" data-layout-allow-overlap>
+        <div class="fm-stage" data-layout-allow-overlap data-layout-allow-overflow>
           <svg viewBox="-8 0 346 400">
-            <g id="m24-s1" transform="translate(24,254)">
+            <g transform="translate(24,254)"><g id="m24-s1">
               <rect x="0" y="0" width="84" height="106" rx="10" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="2.5"/>
               <text x="42" y="28" text-anchor="middle" font-size="13" font-weight="800" fill="#0F0F0F">2010</text>
-              <text x="42" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#555">NGHE ĐỒN</text>
-              <text x="42" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#555">THỜI ĐI HỌC</text>
-            </g>
-            <g id="m24-s2" transform="translate(112,202)">
+              <text x="42" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#555">NGHE ĐỒN</text>
+              <text x="42" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#555">THỜI ĐI HỌC</text>
+            </g></g>
+            <g transform="translate(112,202)"><g id="m24-s2">
               <rect x="0" y="0" width="88" height="158" rx="10" fill="#F5C518" stroke="#0F0F0F" stroke-width="2.5"/>
               <text x="44" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#0F0F0F">+2–3 NĂM</text>
-              <text x="44" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F0F0F">MÁY BẠN</text>
-              <text x="44" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F0F0F">XÁCH TAY</text>
-            </g>
-            <g id="m24-s3" transform="translate(204,132)">
+              <text x="44" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#0F0F0F">MÁY BẠN</text>
+              <text x="44" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#0F0F0F">XÁCH TAY</text>
+            </g></g>
+            <g transform="translate(204,132)"><g id="m24-s3">
               <rect x="0" y="0" width="102" height="228" rx="12" fill="#136636" stroke="#0F0F0F" stroke-width="2.5"/>
               <text x="51" y="204" text-anchor="middle" font-size="11" font-weight="800" fill="#F5C518">SANG DÃ MAN</text>
-            </g>
-            <g id="m24-ph" transform="translate(222,42)">
+            </g></g>
+            <g transform="translate(222,42)"><g id="m24-ph">
               <line x1="33" y1="-8" x2="33" y2="-20" stroke="#E85A1F" stroke-width="3" stroke-linecap="round"/>
               <line x1="6" y1="4" x2="-4" y2="-6" stroke="#E85A1F" stroke-width="3" stroke-linecap="round"/>
               <line x1="60" y1="4" x2="70" y2="-6" stroke="#E85A1F" stroke-width="3" stroke-linecap="round"/>
               <rect x="10" y="8" width="46" height="78" rx="8" fill="#181818" stroke="#0F0F0F" stroke-width="2.5"/>
               <rect x="15" y="18" width="36" height="52" rx="2" fill="#FFFFFF"/>
-              <text x="33" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#E85A1F">WOW!</text>
-            </g>
+              <text x="33" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#E85A1F">WOW!</text>
+            </g></g>
           </svg>
         </div>
       </div>`,
@@ -485,9 +485,9 @@ function buildMotionScene(sid, dur) {
         <div class="cm-grid-bg" data-layout-allow-overlap></div>
         <div class="cm-corner tl" data-layout-allow-overlap></div><div class="cm-corner tr" data-layout-allow-overlap></div>
         <div class="cm-corner bl" data-layout-allow-overlap></div><div class="cm-corner br" data-layout-allow-overlap></div>
-        <div class="fm-stage" data-layout-allow-overlap>
+        <div class="fm-stage" data-layout-allow-overlap data-layout-allow-overflow>
           <svg viewBox="0 0 326 400">
-            <g id="m27-box" transform="translate(22,56)">
+            <g transform="translate(22,56)"><g id="m27-box">
               <rect x="4" y="4" width="280" height="296" rx="16" fill="#0F0F0F"/>
               <rect x="0" y="0" width="280" height="296" rx="16" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="2.5"/>
               <line x1="24" y1="70" x2="256" y2="70" stroke="#EFE9D9" stroke-width="2"/>
@@ -499,14 +499,14 @@ function buildMotionScene(sid, dur) {
               <circle id="m27-dot" cx="248" cy="66" r="10" fill="#F06CA8" stroke="#0F0F0F" stroke-width="2.5"/>
               <g id="m27-b1">
                 <rect x="20" y="16" width="136" height="24" rx="8" fill="#E85A1F"/>
-                <text x="88" y="32" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">MÁY ẢNH DU LỊCH ↓</text>
+                <text x="88" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">MÁY ẢNH DU LỊCH ↓</text>
               </g>
               <g id="m27-b2">
                 <rect x="130" y="88" width="134" height="26" rx="8" fill="#F06CA8" stroke="#0F0F0F" stroke-width="2"/>
-                <text x="197" y="105" text-anchor="middle" font-size="10" font-weight="800" fill="#0F0F0F">ĐẺ RA INSTAGRAM ↑</text>
+                <text x="197" y="105" text-anchor="middle" font-size="11" font-weight="800" fill="#0F0F0F">ĐẺ RA INSTAGRAM ↑</text>
               </g>
-              <text x="140" y="274" text-anchor="middle" font-size="10.5" font-weight="800" fill="#136636">5MP + RETINA + MẠNG LUÔN BẬT</text>
-            </g>
+              <text x="140" y="274" text-anchor="middle" font-size="11.5" font-weight="800" fill="#136636">5MP + RETINA + MẠNG LUÔN BẬT</text>
+            </g></g>
           </svg>
         </div>
       </div>`,
@@ -527,26 +527,27 @@ function buildMotionScene(sid, dur) {
         <div class="cm-grid-bg" data-layout-allow-overlap></div>
         <div class="cm-corner tl" data-layout-allow-overlap></div><div class="cm-corner tr" data-layout-allow-overlap></div>
         <div class="cm-corner bl" data-layout-allow-overlap></div><div class="cm-corner br" data-layout-allow-overlap></div>
-        <div class="fm-stage" data-layout-allow-overlap>
+        <div class="fm-stage" data-layout-allow-overlap data-layout-allow-overflow>
           <svg viewBox="0 0 328 400">
-            <g id="m29-card" transform="translate(24,62) rotate(-2)">
+            <g transform="translate(24,62) rotate(-2)"><g id="m29-card">
               <rect x="5" y="6" width="276" height="284" rx="12" fill="#E85A1F"/>
               <rect x="0" y="0" width="276" height="284" rx="12" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="3"/>
               <rect x="0" y="0" width="276" height="54" rx="10" fill="#136636"/>
               <rect x="0" y="42" width="276" height="12" fill="#136636"/>
               <text x="18" y="34" font-size="20" font-weight="800" fill="#FFFFFF">TechCrunch</text>
               <text x="208" y="34" font-size="11" font-weight="700" fill="#F5C518">06/10/2010</text>
-              <text x="18" y="82" font-size="11" font-weight="800" fill="#0F0F0F">Instagram Launches With The Hope</text>
-              <text x="18" y="99" font-size="10.2" font-weight="800" fill="#0F0F0F">Of Igniting Communication Through Images</text>
-              <line x1="18" y1="114" x2="258" y2="114" stroke="#D8D2C0" stroke-width="2"/>
-              <rect id="m29-hl1" x="18" y="132" width="240" height="32" rx="6" fill="#F5C518"/>
-              <rect id="m29-hl2" x="18" y="170" width="222" height="32" rx="6" fill="#F5C518"/>
-              <text x="26" y="153" font-size="12.5" font-weight="800" fill="#0F0F0F">"THE IPHONE 4 IS NOW MY</text>
-              <text x="26" y="191" font-size="12.5" font-weight="800" fill="#0F0F0F">PRIMARY CAMERA"</text>
+              <text x="16" y="74" font-size="11.5" font-weight="800" fill="#0F0F0F">Instagram Launches With The</text>
+              <text x="16" y="91" font-size="11.5" font-weight="800" fill="#0F0F0F">Hope Of Igniting Communication</text>
+              <text x="16" y="108" font-size="11.5" font-weight="800" fill="#0F0F0F">Through Images</text>
+              <line x1="16" y1="120" x2="258" y2="120" stroke="#D8D2C0" stroke-width="2"/>
+              <rect id="m29-hl1" x="16" y="135" width="242" height="32" rx="6" fill="#F5C518"/>
+              <rect id="m29-hl2" x="16" y="173" width="224" height="32" rx="6" fill="#F5C518"/>
+              <text x="24" y="156" font-size="12.5" font-weight="800" fill="#0F0F0F">"THE IPHONE 4 IS NOW MY</text>
+              <text x="24" y="194" font-size="12.5" font-weight="800" fill="#0F0F0F">PRIMARY CAMERA"</text>
               <text x="18" y="232" font-size="11" font-weight="700" fill="#555">Tháng 10/2010 • Ngày lên App Store</text>
               <rect x="18" y="246" width="160" height="22" rx="11" fill="#0F0F0F"/>
-              <text x="98" y="261" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">MÁY ẢNH CHÍNH CỦA TÔI</text>
-            </g>
+              <text x="98" y="261" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">MÁY ẢNH CHÍNH CỦA TÔI</text>
+            </g></g>
           </svg>
         </div>
       </div>`,
@@ -564,9 +565,9 @@ function buildMotionScene(sid, dur) {
       <div class="cm-grid-bg" data-layout-allow-overlap></div>
       <div class="cm-corner tl" data-layout-allow-overlap></div><div class="cm-corner tr" data-layout-allow-overlap></div>
       <div class="cm-corner bl" data-layout-allow-overlap></div><div class="cm-corner br" data-layout-allow-overlap></div>
-      <div class="fm-stage" data-layout-allow-overlap>
+      <div class="fm-stage" data-layout-allow-overlap data-layout-allow-overflow>
         <svg viewBox="0 0 324 400">
-          <g id="m43-wrap" transform="translate(24,58)">
+          <g transform="translate(24,58)"><g id="m43-wrap">
             <rect x="5" y="5" width="276" height="288" rx="18" fill="#136636"/>
             <rect x="0" y="0" width="276" height="288" rx="18" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="3"/>
             <g id="m43-q1">
@@ -583,7 +584,7 @@ function buildMotionScene(sid, dur) {
               <rect x="28" y="206" width="220" height="54" rx="27" fill="#E85A1F" stroke="#0F0F0F" stroke-width="2.5"/>
               <text x="138" y="238" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">CHIA SẺ NGAY BÊN DƯỚI</text>
             </g>
-          </g>
+          </g></g>
         </svg>
       </div>
     </div>`,
@@ -772,8 +773,8 @@ ${SCENE_FONTS_CSS}
   }
 </style>
 <div id="root" data-composition-id="captions" data-width="1080" data-height="1920" data-fps="60" data-duration="${TOTAL_DUR.toFixed(2)}">
-  <div id="sub-wrap" data-layout-allow-overlap data-layout-allow-occlusion>
-    <div id="sub-box" data-layout-allow-overlap data-layout-allow-occlusion></div>
+  <div id="sub-wrap" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-safe-zone>
+    <div id="sub-box" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-safe-zone></div>
   </div>
 </div>
 <script>
@@ -913,7 +914,7 @@ ${ROOT_FONTS_CSS}
 <body>
 <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-fps="60" data-duration="${TOTAL_DUR.toFixed(2)}">
 ${sceneSlots.join("\n")}
-  <div id="slot-captions" class="clip" data-Common-Name="Phụ đề Tiếng Việt (TikTok Safe)" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0.00" data-duration="${TOTAL_DUR.toFixed(2)}" data-track-index="5" data-track-kind="captions" data-width="1080" data-height="1920" data-layout-allow-overlap style="z-index:50;pointer-events:none;"></div>
+  <div id="slot-captions" class="clip" data-Common-Name="Phụ đề Tiếng Việt (TikTok Safe)" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0.00" data-duration="${TOTAL_DUR.toFixed(2)}" data-track-index="5" data-track-kind="captions" data-width="1080" data-height="1920" data-layout-allow-overlap data-layout-allow-safe-zone style="z-index:50;pointer-events:none;"></div>
   <audio id="voice-master" class="clip" src="assets/voice-master-9x16.wav" data-Common-Name="Voice Master 9:16" data-start="0.00" data-duration="${TOTAL_DUR.toFixed(2)}" data-track-index="1" data-volume="1.00"></audio>
 ${sfxTags.join("\n")}
 </div>

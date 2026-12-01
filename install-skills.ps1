@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Cài đặt / Khôi phục trọn bộ 22 kỹ năng Motion Video ("Ê Đít Tơ") vào Antigravity / Gemini CLI.
+  Cài đặt / Khôi phục trọn bộ các kỹ năng Motion Video ("Ê Đít Tơ") vào Antigravity / Gemini CLI.
 .DESCRIPTION
   Sao chép toàn bộ thư mục con trong .\skills\ vào $HOME\.gemini\config\skills\
   Sau khi cài đặt, chạy "npm install" trong motion-studio nếu cần các script bổ trợ của motion-studio.

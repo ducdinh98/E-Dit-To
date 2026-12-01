@@ -1,0 +1,33 @@
+# Mode Promo Campaign: Video Chương Trình Khuyến Mãi (Intro/Outro Talking Head + Thân Voice-Off 100% Motion & Tách Nền Sản Phẩm)
+
+> Áp dụng toàn bộ lõi quy chuẩn trong [SKILL.md](../SKILL.md) kết hợp các quy tắc chuyên biệt dưới đây cho **video chương trình khuyến mãi** có 3 nguồn đầu vào: **(1) Video gốc (Intro/Outro Talking Head + Thân Voice-Off)**, **(2) File kịch bản**, và **(3) Thư mục asset/hình ảnh/video minh hoạ (có thể thiếu một phần)**.
+
+## 1. Quy trình bổ sung ở Bước 1 & Bước 2
+- **Bước 1 (Quét Asset Trích Màu, Bóc Voice & Liệt kê Sản phẩm cần tách nền):**
+  - Dùng `read_file` xem các banner/KV/ảnh chủ đạo trong thư mục asset khuyến mãi để **rút trích bảng màu thương hiệu của chiến dịch** (màu nền chính, màu chủ đạo, màu nhấn giá Sale/Voucher/Badge).
+  - Kiểm tra tỷ lệ khung hình video gốc (`16:9` hay `9:16`), trích xuất contact sheet & bóc băng Whisper cấp word/phrase timestamp ra `D:\cache` (giữ `100%` voice thực tế làm chuẩn; báo đúng mốc giây nếu voice đọc lệch kịch bản).
+  - Lập bảng Brief phân cảnh chi tiết (`VOICE IN–OUT`): phân biệt rõ Intro/Outro Talking Head, đoạn dùng asset có sẵn, đoạn thiếu asset dựng Full Motion, và **danh sách cụ thể từng mẫu điện thoại / sản phẩm nhắc tới trong voice** cần tải ảnh thực tế về tách nền + tạo motion, rồi **DỪNG LẠI** trình bày để người dùng xác nhận trước khi tải ảnh hay tạo `BRIEF.md`.
+- **Bước 2 (Tải & Tách nền Sản Phẩm):**
+  - Tìm tải ảnh chính hãng độ phân giải cao đúng model/màu sắc cho các sản phẩm/điện thoại còn thiếu (lưu vào `assets/products/`, tuyệt đối không bịa hay dùng ảnh sai đời máy).
+  - Tách nền thành PNG trong suốt bằng:
+    `npx --yes hyperframes@0.8.181 remove-background "<input>" --output "<output.png>" --device cuda`
+    (đặt cache model tại `D:\cache`, VD `U2NET_HOME=D:\cache\u2net`), sau đó dùng `read_file` kiểm tra trực tiếp từng ảnh PNG đã tách nền xem có sạch viền, không mất chi tiết máy/cụm camera trước khi đưa vào cảnh.
+  - Dựng `boards/storyboard.html` + `STORYBOARD.md` + bộ ảnh PNG/JPG qua Chromium theo tông màu chiến dịch đã chốt, rồi **DỪNG LẠI** chờ duyệt Storyboard.
+
+## 2. Định hướng tông màu chủ đạo từ Asset Khuyến Mãi
+- **KHÔNG dùng mặc định cứng bộ màu của mẫu cũ** nếu chương trình khuyến mãi có bộ nhận diện riêng: lấy màu nền, màu chủ đạo và màu nhấn từ chính các banner/KV/ảnh trong thư mục asset ghi vào `frame.md` của dự án để toàn bộ thẻ thông tin, bảng giá sale, viền khung, badge giảm giá, vector SVG và hiệu ứng motion đồng bộ `100%` tinh thần chiến dịch.
+- Giữ ngôn ngữ tạo hình phẳng, sắc nét, tương phản chữ/nền đạt chuẩn WCAG AA (`>= 4.5:1` chữ nhỏ, `>= 3.0:1` chữ lớn); không dùng blur hay gradient loang lổ làm đục chữ giá khuyến mãi.
+
+## 3. Bố cục 3 phần: Intro/Outro Talking Head & Thân Voice-Off 100% Motion
+- **Phần Intro & Outro (Dạng Talking Head):**
+  - Giữ nguyên người nói làm trung tâm. Chỉ chèn các motion **tinh tế, vừa đủ, nhịp nhàng** ở vùng trống hai bên hoặc góc dưới phù hợp (VD: pill tên chương trình, thời gian áp dụng, badge ưu đãi nổi bật, mũi tên/nhãn ngắn hoặc thẻ sản phẩm mini tách nền bay nhẹ ở cạnh bên).
+  - **TUYỆT ĐỐI KHÔNG che mặt người nói**, không che vùng mắt/miệng/tay thao tác và **KHÔNG nhồi quá nhiều thẻ/icon chuyển động gây rối mắt**.
+- **Phần Thân (Dạng Voice-Off — Chèn Motion 100% theo 3 lớp xử lý):**
+  - **Lớp A — Phân đoạn ĐÃ CÓ asset/hình ảnh/video minh hoạ trong thư mục:** Bám sát câu đọc chọn đúng asset đó làm trung tâm; đóng khung hình chữ nhật bo cong nhẹ 4 góc kích thước lớn (chiếm `65%–80%` khung hình, giữ nguyên chủ thể không crop quá sâu) hoặc cho di chuyển/zoom mượt theo nhịp nói kèm thẻ thông số, vệt highlight, nhãn giá/voucher chạy xung quanh hoặc đè nhẹ lên viền khung (`data-layout-allow-overlap`).
+  - **Lớp B — Phân đoạn KHÔNG CÓ sẵn asset minh hoạ:** Tự động dựng đại cảnh `100% Full Motion` bằng code (`HTML + Inline SVG + CSS + GSAP`) trên nền tông màu chủ đạo của chiến dịch, chọn cơ chế từ **28 Nhóm Ẩn Dụ Thị Giác** (phễu ưu đãi, đồng hồ đếm ngược/Odometer nhảy giá sale, bảng đối chiếu giá gốc vs giá sau voucher, quy trình săn deal, thẻ quà tặng bật nắp, biểu đồ tiết kiệm...) — tuyệt đối không làm cảnh chỉ có hộp chữ tĩnh.
+  - **Lớp C — Phân đoạn nhắc tới ĐIỆN THOẠI HOẶC SẢN PHẨM CỤ THỂ (dù thư mục asset chưa có sẵn):** Dùng ảnh sản phẩm tách nền trong suốt PNG (`remove-background`), dựng cảnh motion riêng cho sản phẩm đó (hiệu ứng nổi/nghiêng nhẹ `3D-feel`, ánh sáng quét/badge nổi bật thông số cấu hình chính, thẻ gạch bỏ giá niêm yết → bật số giá khuyến mãi/trả góp 0%/quà tặng đi kèm).
+
+## 4. Safe Zone khi là `9:16`, SFX & Xuất file
+- Nếu video gốc là khung dọc `9:16` (`1080×1920`), tự động áp dụng nghiêm ngặt **TikTok / Shorts Safe Zone** theo ảnh `"F:\App nha lam\motion-video-demo\assets\TikTok+Safe+Zone.png"` (`Top y >= 160px`, `Bottom y <= 1440px`, `Left x >= 120px`; nửa trên `y: 160..840` rộng `x <= 960px`; nửa dưới `y: 840..1440` rộng `x <= 760px`).
+- SFX tinh gọn đúng nhịp chuyển động (không chèn dày đặc đoạn Talking Head hay B-roll tĩnh): cắt khoảng lặng `-38dB`, phân cấp âm lượng mềm `0.07–0.24` so với voice.
+- Xuất **duy nhất 1 file MP4 cuối cùng** vào lại đúng thư mục chứa file video gốc bằng tối đa phần cứng (`--gpu --browser-gpu --workers auto --no-low-memory-mode --experimental-fast-capture`).
