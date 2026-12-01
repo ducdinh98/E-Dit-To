@@ -1,0 +1,29 @@
+{
+  "project_name": "poco-x8-pro-max",
+  "sequence_name": "POCO X8 Pro Max — 4K 30fps (Creative Mode)",
+  "fps": 30,
+  "duration_sec": 685.333333,
+  "aroll": "F:/Poco X8 Pro Max/1130.mp4",
+  "lut": "D:/cache/poco-x8-pro-max/sony_slog3_to_rec709_v2.cube",
+  "camera_slides": {
+    "dot_spacing": 56,
+    "dot_radius": 2,
+    "transition_frames": 4,
+    "items": [
+      { "path": "F:/Poco X8 Pro Max/Anh/IMG_01.jpg", "duration": 1.9 },
+      { "path": "F:/Poco X8 Pro Max/Anh/IMG_02.jpg", "duration": 2.1 }
+    ]
+  },
+  "edl": [
+    { "start": 0.0,   "end": 8.0,   "kind": "aroll",      "src": "F:/Poco X8 Pro Max/1130.mp4", "ss": 0.0 },
+    { "start": 8.0,   "end": 15.5,  "kind": "broll",      "src": "F:/Poco X8 Pro Max/b-roll/A74-1731.MP4", "ss": 2.0 },
+    { "start": 40.0,  "end": 50.2,  "kind": "punch25",    "src": "F:/Poco X8 Pro Max/1130.mp4", "ss": 40.0 },
+    { "start": 50.2,  "end": 53.5,  "kind": "tvc",        "src": "F:/.../tvc-intro.mp4", "ss": 0.0 },
+    { "start": 59.7,  "end": 63.7,  "kind": "card_img",   "src": "F:/.../vong-quay.jpg", "ss": 0.0 },
+    { "start": 68.2,  "end": 74.4,  "kind": "zoomimg",    "src": "F:/.../kv-dday.jpg",   "ss": 0.0 },
+    { "start": 306.3, "end": 310.3, "kind": "ext",        "src": "D:/cache/.../yt_colors.mp4", "ss": 84.0 },
+    { "start": 361.0, "end": 380.0, "kind": "punch20",    "src": "F:/Poco X8 Pro Max/1130.mp4", "ss": 361.0 },
+    { "start": 476.7, "end": 496.5, "kind": "cam_slides", "src": null, "ss": 0.0 },
+    { "start": 496.5, "end": 504.0, "kind": "camvid",     "src": "F:/.../VID_day.mp4", "ss": 16.0 }
+  ]
+}

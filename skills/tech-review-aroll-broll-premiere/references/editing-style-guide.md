@@ -1,0 +1,28 @@
+# Chuẩn Phong Cách Edit Tech Review (Đức Biết Tech — `9BIyTozK6IU` + Creative Mode)
+
+Tài liệu đúc kết DNA biên tập học trực tiếp từ video tham chiếu `https://youtu.be/9BIyTozK6IU` kết hợp bộ quy chuẩn thị giác `Creative Mode` của workspace.
+
+## 1. Tỷ lệ & Nhịp cắt A-Roll / B-Roll
+- **Tỷ lệ thời lượng chuẩn:** ~55–60% A-Roll (bao gồm cả Punch-in cận cảnh), ~30–35% B-Roll thực tế/bổ sung, ~8–15% Full Motion đồ hoạ phân tích sâu hoặc minh hoạ điểm nhấn.
+- **Nhịp cắt trung vị (Median shot):** ~6–10 giây mỗi B-Roll (những đoạn recap nhanh ở cuối có thể 4–6 giây/cú).
+- **Chuyển cảnh giữa A-Roll & B-Roll:** **100% Hard Cut** (cắt thẳng dứt khoát theo nhịp câu nói, tuyệt đối không dùng cross-dissolve hay hiệu ứng lướt sến giữa người nói và cảnh tay cầm máy).
+- **Bảo vệ Live Demo:** Khi A-Roll đang thao tác thực tế trên màn hình điện thoại (xem giá web, đo FPS, lướt Settings...), **tuyệt đối không cắt sang B-Roll**; dùng **Punch-in 120–125%** (lệch tâm nhẹ `50% x 48%`) để người xem đọc rõ chi tiết nhỏ.
+- **Cặp B-Roll Gaming chuẩn mẫu:** Cắt POV cận tay chơi game combat (`~7–8s`) → Hard Cut trực diện người cầm máy chơi ngang (`~6–7s`).
+- **Xử lý Ảnh chụp thử Camera:** Đặt trên nền chấm bi tối `#0B0B0B`, ảnh bo nhẹ 4 góc chiếm ~90–94% khung hình, chuyển giữa các ảnh bằng hiệu ứng **Push/Slide ngang 4 frames (`0.133s`)**.
+- **Recap Montage cuối bài:** Trước đoạn Verdict & Outro sạch, ghép chuỗi montage 3–4 B-Roll đẹp nhất (~4.5–6s/cảnh) tóm tắt lại điểm mạnh sản phẩm.
+- **Vùng Pass-through sạch 100%:** Intro đầu (`0–8s`), đoạn test ảnh/video camera và Outro cuối (`12–15s` cuối) giữ sạch hình gốc để người dùng tự ghép Intro bumper kênh, khung Đăng ký và nhạc nền.
+
+## 2. Âm thanh & Xử lý Màu
+- **Giọng đọc A-Roll:** Giữ nguyên 100% không cắt xén/tua nhanh (`volume: 1.0`).
+- **B-Roll & TVC chèn:** Luôn tắt tiếng (`muted` / `-an`) để không lấn giọng đọc.
+- **SFX đồ hoạ:** Cắt khoảng lặng đầu dưới `-38 dB`, fade-in `4ms`, trộn ở mức nền dịu **`0.35`** (`-9.1 dB` trong Premiere), chỉ phát khi thẻ/biểu đồ xuất hiện.
+- **Màu Sony A7IV S-Log3:** Áp LUT Rec.709 cân bằng tương phản vừa mắt (`sony_slog3_to_rec709_v2.cube`) khi xuất video final; khi xuất Premiere Pro giữ nguyên file gốc trên Track V2 riêng để người dùng kiểm soát hoàn toàn trong Lumetri Color.
+
+## 3. Quy chuẩn Đồ hoạ `Creative Mode` Trên Nền Video
+- **Bảng màu:** Nền giấy kem `#EFE9D9` (Full Motion), nền Verdict xanh đậm `#136636`, viền mực đen `#0F0F0F` dày `4–5px`, bóng đổ khối cứng cam `#E85A1F` (tối đa 1 thẻ tiêu điểm mỗi cảnh), màu nhấn vàng `#F5C518`, hồng `#F06CA8`, cam chữ `#B83B0B` đạt WCAG AA.
+- **Bo cong 4 góc bắt buộc:** Khung lớn `16–24px`, thẻ/badge `12–16px`, pill `999px` (không dùng `0px`).
+- **Định vị A-Roll / B-Roll Overlay:** Đặt thẻ gọn ở `rail-left` (`left: 48px, width: 410px`) hoặc `rail-right` (`right: 48px, width: 410px`), tuyệt đối không che mặt người nói, hai bàn tay hoặc sản phẩm chính.
+- **An toàn Font Tiếng Việt:**
+  - Dùng bộ `Be Vietnam Pro` (500–900) + `JetBrains Mono` (700–800) bản offline trong `assets/fonts/`.
+  - `font-display: block;` trong `@font-face` để không bao giờ xuất hiện chữ fallback khi render.
+  - Chuẩn hoá chuỗi Unicode NFC; mọi icon (`✓`, `⚡`, cờ) vẽ bằng Inline `<svg>`.
