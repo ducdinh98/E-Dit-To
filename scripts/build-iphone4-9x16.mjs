@@ -148,7 +148,6 @@ const COMMON_SCENE_CSS = `
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: blur(28px) brightness(0.42);
     z-index: 1;
     pointer-events: none;
   }
@@ -235,37 +234,37 @@ function buildMotionScene(sid, dur) {
         <div class="cm-corner bl" data-layout-allow-overlap></div><div class="cm-corner br" data-layout-allow-overlap></div>
         <div class="fm-stage" data-layout-allow-overlap data-layout-allow-overflow>
           <svg viewBox="-12 0 356 400">
-            <circle id="m03-ring" cx="164" cy="212" r="118" fill="none" stroke="#0F0F0F" stroke-width="2" stroke-dasharray="5 5" opacity="0.35"/>
-            <line id="m03-l1" x1="164" y1="212" x2="72" y2="112" stroke="#0F0F0F" stroke-width="2.5"/>
-            <line id="m03-l2" x1="164" y1="212" x2="254" y2="112" stroke="#0F0F0F" stroke-width="2.5"/>
-            <line id="m03-l3" x1="164" y1="212" x2="72" y2="314" stroke="#0F0F0F" stroke-width="2.5"/>
-            <line id="m03-l4" x1="164" y1="212" x2="236" y2="314" stroke="#0F0F0F" stroke-width="2.5"/>
-            <g transform="translate(28,74)"><g id="m03-n1">
+            <circle id="m03-ring" cx="152" cy="210" r="112" fill="none" stroke="#0F0F0F" stroke-width="2" stroke-dasharray="5 5" opacity="0.35"/>
+            <line id="m03-l1" x1="152" y1="210" x2="66" y2="112" stroke="#0F0F0F" stroke-width="2.5"/>
+            <line id="m03-l2" x1="152" y1="210" x2="226" y2="112" stroke="#0F0F0F" stroke-width="2.5"/>
+            <line id="m03-l3" x1="152" y1="210" x2="66" y2="306" stroke="#0F0F0F" stroke-width="2.5"/>
+            <line id="m03-l4" x1="152" y1="210" x2="216" y2="306" stroke="#0F0F0F" stroke-width="2.5"/>
+            <g transform="translate(18,74)"><g id="m03-n1">
               <rect x="0" y="0" width="96" height="68" rx="12" fill="#F06CA8" stroke="#0F0F0F" stroke-width="2.5"/>
               <rect x="34" y="10" width="28" height="24" rx="5" fill="#EFE9D9" stroke="#0F0F0F" stroke-width="2"/>
               <circle cx="48" cy="22" r="7" fill="#0F0F0F"/>
               <text x="48" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#0F0F0F">INSTAGRAM 1:1</text>
             </g></g>
-            <g transform="translate(204,74)"><g id="m03-n2">
+            <g transform="translate(178,74)"><g id="m03-n2">
               <rect x="0" y="0" width="96" height="68" rx="12" fill="#136636" stroke="#0F0F0F" stroke-width="2.5"/>
               <polygon points="34,15 58,25 34,35" fill="#FFE24D" stroke="#0F0F0F" stroke-width="2"/>
               <path d="M62,19 Q62,16 65,16 L71,16 Q74,16 74,19 L74,31 Q74,34 71,34 L65,34 Q62,34 62,31 Z" fill="#FFE24D" stroke="#0F0F0F" stroke-width="1.5"/>
               <text x="48" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">FACETIME</text>
             </g></g>
-            <g transform="translate(28,284)"><g id="m03-n3">
+            <g transform="translate(18,272)"><g id="m03-n3">
               <rect x="0" y="0" width="94" height="68" rx="12" fill="#FFFFFF" stroke="#0F0F0F" stroke-width="2.5"/>
               <circle cx="47" cy="23" r="10" fill="#E85A1F" stroke="#0F0F0F" stroke-width="2"/>
               <circle cx="47" cy="23" r="4" fill="#FFFFFF"/>
               <text x="47" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F0F0F">SELFIE</text>
             </g></g>
-            <g transform="translate(184,284)"><g id="m03-n4">
-              <rect x="0" y="0" width="104" height="68" rx="12" fill="#0F0F0F" stroke="#0F0F0F" stroke-width="2.5"/>
-              <rect x="16" y="12" width="72" height="6" rx="2" fill="#FFFFFF"/>
-              <rect x="16" y="21" width="72" height="7" rx="2" fill="#A0A8B0"/>
-              <rect x="16" y="31" width="72" height="6" rx="2" fill="#FFFFFF"/>
-              <text x="52" y="55" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFE24D">VIỀN PHẲNG 16N</text>
+            <g transform="translate(164,272)"><g id="m03-n4">
+              <rect x="0" y="0" width="102" height="68" rx="12" fill="#0F0F0F" stroke="#0F0F0F" stroke-width="2.5"/>
+              <rect x="15" y="12" width="72" height="6" rx="2" fill="#FFFFFF"/>
+              <rect x="15" y="21" width="72" height="7" rx="2" fill="#A0A8B0"/>
+              <rect x="15" y="31" width="72" height="6" rx="2" fill="#FFFFFF"/>
+              <text x="51" y="55" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFE24D">KHUNG PHẲNG</text>
             </g></g>
-            <g transform="translate(124,142)"><g id="m03-hub">
+            <g transform="translate(112,140)"><g id="m03-hub">
               <rect x="3" y="4" width="80" height="140" rx="14" fill="#E85A1F"/>
               <rect x="0" y="0" width="80" height="140" rx="14" fill="#181818" stroke="#0F0F0F" stroke-width="3"/>
               <rect x="6" y="18" width="68" height="98" rx="3" fill="#136636" stroke="#333" stroke-width="1.5"/>
@@ -623,7 +622,7 @@ function writeSceneHtml(shot) {
     if (cfg.mode === "contain") {
       innerHtml = `
       <div class="cm-canvas cm-dark" data-layout-allow-overlap>
-        <img class="v-blur-bg" src="../boards/stills/shot-${sid}.jpg" alt="" data-layout-allow-overlap />
+        <img class="v-blur-bg" src="../assets/blur-bg/shot-${sid}-blur.jpg" alt="" data-layout-allow-overlap />
         <div class="v-blur-scrim" data-layout-allow-overlap></div>
         <div id="s${sid}-top" class="pill pill-contain-top" data-layout-allow-overlap data-layout-allow-occlusion>
           <span>${esc(cfg.top)}</span>

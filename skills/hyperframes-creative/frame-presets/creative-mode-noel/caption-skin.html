@@ -1,0 +1,197 @@
+<!--
+  Creative Mode Noel — caption skin (preset-local source).
+
+  Snow-cream pill card (#F7F2E8) with softly rounded 4 corners (16px),
+  4px deep pine-ink border (#14231B), hard crimson offset shadow (#C62828),
+  Be Vietnam Pro 900 display (Vietnamese diacritic-safe), and warm Holiday Gold
+  (#F2B705) inked highlight block on the active spoken word.
+-->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+<!-- captions.mjs injects the project's :root tokens here -->
+<style data-brand-tokens></style>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800;900&family=JetBrains+Mono:wght@700;800&display=swap');
+
+  #captions-root {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .caption-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .caption-stage {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--cap-band-top, 900px);
+    height: var(--cap-band-height, 180px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .caption-group {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+  }
+
+  /* Snow-cream card — 4px pine-ink border + hard crimson offset shadow, softly rounded 16px */
+  .caption-pill {
+    max-width: 82%;
+    padding: 18px 38px 20px;
+    background: var(--cap-canvas, #F7F2E8);
+    border: 4px solid var(--cap-ink, #14231B);
+    border-radius: 16px;
+    box-shadow:
+      12px 12px 0 var(--cap-accent-2, #C62828),
+      12px 12px 0 3px var(--cap-ink, #14231B);
+  }
+  .caption-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.18em 0.28em;
+    font-family: var(--font-display, "Be Vietnam Pro"), sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(32px, 3.4vw, 48px);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+  }
+
+  /* upcoming — muted pine ink */
+  .caption-word {
+    display: inline-block;
+    padding: 0.04em 0.14em;
+    border-radius: 8px;
+    color: color-mix(in srgb, var(--cap-ink, #14231B) 42%, var(--cap-canvas, #F7F2E8));
+  }
+  /* current word — Holiday Gold block with deep pine ink */
+  .caption-word.is-active {
+    color: var(--cap-ink, #14231B);
+    background: var(--cap-accent, #F2B705);
+    box-shadow: 0 0 0 2px var(--cap-ink, #14231B);
+  }
+  /* already spoken — crisp solid pine ink */
+  .caption-word.is-spoken {
+    color: var(--cap-ink, #14231B);
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .caption-word.cap-brand {
+    color: var(--cap-canvas, #F7F2E8);
+    background: var(--cap-accent-2, #C62828);
+    box-shadow: 0 0 0 2px var(--cap-ink, #14231B);
+  }
+  .caption-word.cap-num {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    color: #145A32;
+  }
+  .caption-word.cap-cta {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-decoration-color: var(--cap-accent-2, #C62828);
+    text-underline-offset: 0.14em;
+  }
+
+  @media (max-aspect-ratio: 9/16) {
+    .caption-pill {
+      max-width: 90%;
+      padding: 14px 26px 16px;
+    }
+    .caption-line {
+      font-size: clamp(28px, 4.6vw, 40px);
+    }
+  }
+</style>
+
+<div
+  id="captions-root"
+  data-composition-id="captions"
+  data-timeline-locked
+  data-start="0"
+  data-duration="0"
+  data-fps="30"
+  data-width="0"
+  data-height="0"
+>
+  <div class="caption-layer" aria-hidden="true">
+    <div id="caption-stage" class="caption-stage"></div>
+  </div>
+</div>
+
+<script>
+  var GROUPS = [];
+  var DURATION = 0;
+
+  (function () {
+    var stage = document.getElementById("caption-stage");
+
+    GROUPS.forEach(function (group, g) {
+      var groupEl = document.createElement("div");
+      groupEl.className = "caption-group";
+      groupEl.id = "caption-group-" + g;
+      var pill = document.createElement("div");
+      pill.className = "caption-pill";
+      var line = document.createElement("div");
+      line.className = "caption-line";
+      (group.words || []).forEach(function (w, i) {
+        var span = document.createElement("span");
+        span.className = "caption-word";
+        span.id = "caption-word-" + g + "-" + i;
+        span.textContent = String(w.text);
+        line.appendChild(span);
+      });
+      pill.appendChild(line);
+      groupEl.appendChild(pill);
+      stage.appendChild(groupEl);
+    });
+
+    window.__timelines = window.__timelines || {};
+    var tl = gsap.timeline({ paused: true });
+
+    GROUPS.forEach(function (group, g) {
+      var groupEl = document.getElementById("caption-group-" + g);
+      var words = group.words || [];
+      var next = GROUPS[g + 1];
+      var isLast = g === GROUPS.length - 1;
+      var start = Math.max(0, Number(group.start));
+      var end = isLast ? DURATION : Math.min(Number(next.start), Number(group.end) + 0.3);
+      if (end <= start) end = start + 0.01;
+
+      tl.set(groupEl, { opacity: 1 }, start);
+      tl.set(groupEl, { opacity: 0 }, end);
+
+      words.forEach(function (w, i) {
+        var el = document.getElementById("caption-word-" + g + "-" + i);
+        var at = Math.max(start, Number(w.start));
+        tl.set(el, { className: "caption-word" }, start);
+        tl.set(el, { className: "caption-word is-active" }, at);
+        tl.fromTo(el, { scale: 0.92 }, { scale: 1, duration: 0.16, ease: "back.out(2.2)" }, at);
+        if (i + 1 < words.length) {
+          var nextAt = Math.max(start, Number(words[i + 1].start));
+          tl.set(el, { className: "caption-word is-spoken" }, nextAt);
+        }
+      });
+      if (words.length) {
+        var lastEl = document.getElementById("caption-word-" + g + "-" + (words.length - 1));
+        var lastSpoken = Math.min(end, Number(words[words.length - 1].end) + 0.1);
+        tl.set(lastEl, { className: "caption-word is-spoken" }, lastSpoken);
+      }
+    });
+
+    tl.to({}, { duration: DURATION }, 0);
+    window.__timelines["captions"] = tl;
+  })();
+</script>

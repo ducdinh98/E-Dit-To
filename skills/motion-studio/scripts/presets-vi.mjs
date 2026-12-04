@@ -57,6 +57,11 @@ export const PRESETS_VI = {
     when: 'Hợp với sản phẩm muốn sự hiện diện kiểu tạp chí và hình khối tự tin.',
     look: 'Neo-brutalism: nền kem, viền đen dày, bóng đổ cứng, 4 màu nhấn dùng tiết kiệm, tiêu đề Archivo Black viết hoa, nhãn JetBrains Mono, góc vuông.',
   },
+  'creative-mode-noel': {
+    mood: 'Ấm áp lễ hội, sắc nét, hiện đại kiểu Bắc Âu',
+    when: 'Dành riêng cho video mùa Giáng Sinh (review, documentary, khuyến mãi Noel, tổng kết cuối năm).',
+    look: 'Neo-brutalism Giáng Sinh: nền tuyết kem #F7F2E8, viền thông đen #14231B bo cong nhẹ 4 góc, bóng đổ cứng đỏ thẫm #C62828, xanh thông #145A32, vàng lễ hội #F2B705, xanh băng #D6EAF8, tuyết rơi vector nhẹ & lá tầm gửi SVG.',
+  },
   'daisy-days': {
     mood: 'Vui nhộn, ngây thơ, dễ thương',
     when: 'Hợp với sản phẩm muốn ấm áp và ngộ nghĩnh.',

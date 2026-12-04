@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Creative Mode Noel — Holiday Editorial Motion Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Be+Vietnam+Pro:wght@600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --snow: #F7F2E8;
+        --snow-2: #EAE0CF;
+        --ink: #14231B;
+        --ink-2: #243B2E;
+        --crimson: #C62828;
+        --crimson-dark: #9B1C1C;
+        --pine: #145A32;
+        --pine-bright: #1E7A46;
+        --gold: #F2B705;
+        --frost: #D6EAF8;
+        --display: "Be Vietnam Pro", sans-serif;
+        --num: "Archivo Black", "Be Vietnam Pro", sans-serif;
+        --mono: "JetBrains Mono", monospace;
+      }
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #0F1A14;
+        color: var(--ink);
+        font-family: var(--display);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+        padding: 24px 0;
+      }
+      .plate {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--snow);
+        padding: 72px 96px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 4px solid var(--ink);
+      }
+      .plate-pine {
+        background: var(--pine);
+        color: var(--snow);
+      }
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(20, 35, 27, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(20, 35, 27, 0.05) 1px, transparent 1px);
+        background-size: 64px 64px;
+        pointer-events: none;
+      }
+      .plate-pine .grid-bg {
+        background-image:
+          linear-gradient(to right, rgba(247, 242, 232, 0.07) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(247, 242, 232, 0.07) 1px, transparent 1px);
+      }
+      .snow-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .content {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 24px;
+        border: 3px solid var(--ink);
+        border-radius: 999px;
+        background: var(--gold);
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        box-shadow: 5px 5px 0 var(--ink);
+      }
+      .card {
+        background: #FFFFFF;
+        border: 4px solid var(--ink);
+        border-radius: 16px;
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+      .card-featured {
+        background: #FFFFFF;
+        border: 5px solid var(--ink);
+        border-radius: 20px;
+        box-shadow: 12px 12px 0 var(--crimson), 12px 12px 0 3px var(--ink);
+        overflow: hidden;
+      }
+      .candy-strip {
+        height: 12px;
+        width: 100%;
+        background: repeating-linear-gradient(
+          -45deg,
+          var(--crimson) 0 18px,
+          var(--snow) 18px 36px
+        );
+        border-bottom: 4px solid var(--ink);
+      }
+      .hero-title {
+        font-family: var(--display);
+        font-weight: 900;
+        font-size: 108px;
+        line-height: 1.14;
+        padding-top: 8px;
+        letter-spacing: -0.025em;
+        text-transform: uppercase;
+      }
+      .hero-title .accent {
+        color: var(--crimson);
+      }
+      .sec-title {
+        font-family: var(--display);
+        font-weight: 900;
+        font-size: 58px;
+        line-height: 1.15;
+        padding-top: 6px;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+      }
+      .mono {
+        font-family: var(--mono);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      /* Plate 1 */
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 48px;
+        align-items: center;
+        flex: 1;
+      }
+      .marker-box {
+        padding: 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .badge-rot {
+        display: inline-block;
+        align-self: flex-start;
+        background: var(--crimson);
+        color: var(--snow);
+        border: 4px solid var(--ink);
+        border-radius: 12px;
+        padding: 10px 20px;
+        font-family: var(--mono);
+        font-size: 20px;
+        font-weight: 800;
+        transform: rotate(-4deg);
+      }
+      /* Plate 2 */
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 20px;
+        margin-top: 28px;
+      }
+      .swatch {
+        border: 4px solid var(--ink);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 150px;
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+      .plate2-bottom {
+        display: grid;
+        grid-template-columns: 1.35fr 0.85fr;
+        gap: 36px;
+        align-items: stretch;
+        margin-top: 32px;
+        flex: 1;
+      }
+      .broll-mock {
+        background: var(--ink-2);
+        border: 5px solid var(--ink);
+        border-radius: 20px;
+        box-shadow: 12px 12px 0 var(--crimson), 12px 12px 0 3px var(--ink);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .broll-mock-body {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px;
+        position: relative;
+      }
+      .price-card {
+        padding: 32px;
+        background: var(--frost);
+        border: 4px solid var(--ink);
+        border-radius: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+        box-shadow: 6px 6px 0 var(--ink);
+      }
+      /* Plate 3 */
+      .svg-stage {
+        flex: 1;
+        margin-top: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* Plate 4 */
+      .closing-center {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 28px;
+        position: relative;
+      }
+      .wax-seal {
+        position: absolute;
+        right: 40px;
+        bottom: 30px;
+        width: 240px;
+        height: 240px;
+        background: var(--crimson);
+        border: 5px solid var(--snow);
+        border-radius: 20px;
+        transform: rotate(-6deg);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 10px 10px 0 var(--gold), 10px 10px 0 4px var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PLATE 1: COVER / HERO NOEL -->
+    <section class="plate" id="plate-1">
+      <div class="grid-bg"></div>
+      <svg class="snow-layer" viewBox="0 0 1920 1080" fill="none">
+        <!-- Subtle geometric snowflakes behind UI -->
+        <g opacity="0.34" stroke="#14231B" stroke-width="3" stroke-linecap="round">
+          <g transform="translate(150 140)">
+            <line x1="-18" y1="0" x2="18" y2="0"/><line x1="0" y1="-18" x2="0" y2="18"/>
+            <line x1="-13" y1="-13" x2="13" y2="13"/><line x1="-13" y1="13" x2="13" y2="-13"/>
+          </g>
+          <g transform="translate(1080 180)">
+            <line x1="-14" y1="0" x2="14" y2="0"/><line x1="0" y1="-14" x2="0" y2="14"/>
+            <line x1="-10" y1="-10" x2="10" y2="10"/><line x1="-10" y1="10" x2="10" y2="-10"/>
+          </g>
+          <g transform="translate(1740 880)">
+            <line x1="-20" y1="0" x2="20" y2="0"/><line x1="0" y1="-20" x2="0" y2="20"/>
+            <line x1="-14" y1="-14" x2="14" y2="14"/><line x1="-14" y1="14" x2="14" y2="-14"/>
+          </g>
+          <circle cx="910" cy="860" r="8" fill="#D6EAF8"/>
+          <circle cx="1770" cy="180" r="10" fill="#D6EAF8"/>
+          <circle cx="240" cy="900" r="9" fill="#D6EAF8"/>
+        </g>
+      </svg>
+      <div class="content">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span class="pill">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#C62828" stroke="#14231B" stroke-width="2"/>
+            </svg>
+            CREATIVE MODE NOEL · HOLIDAY EDITION
+          </span>
+          <!-- Geometric SVG Holly Sprig -->
+          <svg width="110" height="64" viewBox="0 0 110 64" fill="none">
+            <path d="M48 34C30 14 14 22 10 38C26 42 40 42 48 34Z" fill="#1E7A46" stroke="#14231B" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M58 32C76 10 94 18 100 34C82 40 68 40 58 32Z" fill="#145A32" stroke="#14231B" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="48" cy="36" r="8" fill="#C62828" stroke="#14231B" stroke-width="3.5"/>
+            <circle cx="60" cy="37" r="8" fill="#C62828" stroke="#14231B" stroke-width="3.5"/>
+            <circle cx="54" cy="26" r="8" fill="#C62828" stroke="#14231B" stroke-width="3.5"/>
+          </svg>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">
+              MÙA LỄ HỘI<br />
+              <span class="accent">SIÊU ĐỈNH</span><br />
+              GIÁNG SINH
+            </h1>
+            <p style="margin-top:28px;font-size:28px;font-weight:700;line-height:1.35;color:var(--ink-2);max-width:780px;">
+              Nền giấy tuyết kem <span class="mono" style="background:var(--snow-2);padding:4px 10px;border-radius:8px;border:2px solid var(--ink);">#F7F2E8</span>, viền mực thông xanh đậm, góc bo nhẹ hiện đại — sắc nét tuyệt đối, không chói loà.
+            </p>
+          </div>
+
+          <div class="card-featured">
+            <div class="candy-strip"></div>
+            <div class="marker-box">
+              <span class="badge-rot">ƯU ĐÃI ĐẶC BIỆT NOEL</span>
+              <div style="font-family:var(--num);font-size:108px;line-height:0.95;color:var(--crimson);">
+                -45%
+              </div>
+              <div style="font-size:28px;font-weight:800;line-height:1.25;">
+                Tặng kèm bộ quà công nghệ &amp; voucher giảm sâu trong 7 ngày vàng.
+              </div>
+              <div style="display:flex;gap:12px;margin-top:8px;">
+                <span class="mono" style="background:var(--pine);color:var(--snow);padding:8px 16px;border-radius:12px;font-size:16px;border:3px solid var(--ink);">WCAG AA 7.42:1</span>
+                <span class="mono" style="background:var(--frost);color:var(--ink);padding:8px 16px;border-radius:12px;font-size:16px;border:3px solid var(--ink);">BO GÓC 20PX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:16px;align-items:center;">
+          <span class="mono" style="font-size:16px;color:var(--ink-2);">SQUINT TEST 3–5× · ĐÚNG DẤU TIẾNG VIỆT BE VIETNAM PRO · 1 BÓNG CỨNG ĐỎ THẪM MỖI CẢNH</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATE 2: PALETTE + B-ROLL WINDOW + GIFT PRICE TAG -->
+    <section class="plate" id="plate-2">
+      <div class="grid-bg"></div>
+      <div class="content">
+        <div>
+          <span class="pill" style="background:var(--frost);">BẢNG MÀU NOEL CHUẨN WCAG AA &amp; CÁCH B ĐÓNG KHUNG B-ROLL</span>
+          <h2 class="sec-title" style="margin-top:16px;">KHÔNG CROP MẤT CHỦ THỂ · BO CONG 4 GÓC NHẸ</h2>
+          <div class="swatches">
+            <div class="swatch" style="background:#F7F2E8;color:#14231B;">
+              <span class="mono" style="font-size:15px;">SNOW CREAM</span>
+              <span class="mono" style="font-size:20px;">#F7F2E8</span>
+            </div>
+            <div class="swatch" style="background:#14231B;color:#F7F2E8;">
+              <span class="mono" style="font-size:15px;">PINE INK</span>
+              <span class="mono" style="font-size:20px;">#14231B</span>
+            </div>
+            <div class="swatch" style="background:#C62828;color:#F7F2E8;">
+              <span class="mono" style="font-size:15px;">CRIMSON BERRY</span>
+              <span class="mono" style="font-size:20px;">#C62828</span>
+            </div>
+            <div class="swatch" style="background:#145A32;color:#F7F2E8;">
+              <span class="mono" style="font-size:15px;">EVERGREEN PINE</span>
+              <span class="mono" style="font-size:20px;">#145A32</span>
+            </div>
+            <div class="swatch" style="background:#F2B705;color:#14231B;">
+              <span class="mono" style="font-size:15px;">HOLIDAY GOLD</span>
+              <span class="mono" style="font-size:20px;">#F2B705</span>
+            </div>
+            <div class="swatch" style="background:#D6EAF8;color:#14231B;">
+              <span class="mono" style="font-size:15px;">FROST BLUE</span>
+              <span class="mono" style="font-size:20px;">#D6EAF8</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="plate2-bottom">
+          <div class="broll-mock">
+            <div class="candy-strip"></div>
+            <div class="broll-mock-body">
+              <div style="text-align:center;color:var(--snow);">
+                <div class="mono" style="font-size:22px;color:var(--gold);">CỬA SỔ B-ROLL CÁCH B (CHIẾM 65%–80% KHUNG HÌNH)</div>
+                <div style="font-size:34px;font-weight:800;margin-top:14px;">Giữ trọn sản phẩm &amp; nhân vật trung tâm</div>
+              </div>
+              <div style="position:absolute;right:24px;bottom:24px;background:var(--gold);color:var(--ink);border:4px solid var(--ink);border-radius:14px;padding:12px 20px;font-weight:900;font-size:20px;">
+                ĐÈ NHẸ VIỀN KHUNG (OK)
+              </div>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <span class="mono" style="background:var(--ink);color:var(--snow);padding:8px 14px;border-radius:10px;align-self:flex-start;font-size:15px;">PRICE-SLASH GIFT TAG</span>
+            <div style="font-size:28px;font-weight:700;text-decoration:line-through;color:var(--ink-2);">24.990.000₫</div>
+            <div style="font-family:var(--num);font-size:66px;line-height:1;color:var(--crimson);">16.490.000₫</div>
+            <div style="background:var(--gold);border:3px solid var(--ink);border-radius:12px;padding:14px 18px;font-size:22px;font-weight:800;">
+              TRẢ GÓP 0% + TẶNG TAI NGHE NOEL
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATE 3: ILLUSTRATED NOEL SVG METAPHOR -->
+    <section class="plate" id="plate-3">
+      <div class="grid-bg"></div>
+      <div class="content">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <span class="pill">ẨN DỤ THỊ GIÁC #7: DÂY CHUYỀN XƯỞNG QUÀ NOEL</span>
+            <h2 class="sec-title" style="margin-top:14px;">KIỂM ĐỊNH 3 CHỐT TRƯỚC KHI CHỐT DEAL</h2>
+          </div>
+          <div class="card" style="padding:18px 28px;background:var(--frost);">
+            <div class="mono" style="font-size:15px;">TỶ LỆ ĐẠT CHUẨN</div>
+            <div style="font-family:var(--num);font-size:52px;color:var(--pine);">3 / 3 ✓</div>
+          </div>
+        </div>
+
+        <div class="svg-stage">
+          <svg viewBox="0 0 1680 620" width="100%" height="100%" fill="none" style="font-family:'Be Vietnam Pro',sans-serif;">
+            <!-- Conveyor Base -->
+            <rect x="40" y="380" width="1600" height="72" rx="20" fill="#EAE0CF" stroke="#14231B" stroke-width="5"/>
+            <line x1="80" y1="416" x2="1600" y2="416" stroke="#14231B" stroke-width="5" stroke-dasharray="26 18"/>
+            <circle cx="140" cy="416" r="22" fill="#145A32" stroke="#14231B" stroke-width="4"/>
+            <circle cx="840" cy="416" r="22" fill="#145A32" stroke="#14231B" stroke-width="4"/>
+            <circle cx="1540" cy="416" r="22" fill="#145A32" stroke="#14231B" stroke-width="4"/>
+
+            <!-- Station 1 Arch -->
+            <rect x="170" y="130" width="330" height="250" rx="18" fill="#D6EAF8" stroke="#14231B" stroke-width="5"/>
+            <rect x="200" y="96" width="270" height="52" rx="12" fill="#14231B"/>
+            <text x="335" y="130" text-anchor="middle" fill="#F7F2E8" font-size="20" font-weight="800">CHỐT 01 · CẤU HÌNH</text>
+            <rect x="215" y="210" width="240" height="120" rx="14" fill="#FFFFFF" stroke="#14231B" stroke-width="4"/>
+            <text x="335" y="264" text-anchor="middle" fill="#14231B" font-size="28" font-weight="900">CHIP MẠNH</text>
+            <text x="335" y="302" text-anchor="middle" fill="#145A32" font-size="24" font-weight="800">ĐẠT CHUẨN</text>
+
+            <!-- Station 2 Arch -->
+            <rect x="630" y="130" width="330" height="250" rx="18" fill="#F2B705" stroke="#14231B" stroke-width="5"/>
+            <rect x="660" y="96" width="270" height="52" rx="12" fill="#14231B"/>
+            <text x="795" y="130" text-anchor="middle" fill="#F7F2E8" font-size="20" font-weight="800">CHỐT 02 · GIÁ SALE</text>
+            <rect x="675" y="210" width="240" height="120" rx="14" fill="#FFFFFF" stroke="#14231B" stroke-width="4"/>
+            <text x="795" y="264" text-anchor="middle" fill="#C62828" font-size="32" font-weight="900">-32% OFF</text>
+            <text x="795" y="302" text-anchor="middle" fill="#14231B" font-size="22" font-weight="800">GIÁ ĐÁY NĂM</text>
+
+            <!-- Station 3 Processing Box / Gift Packager -->
+            <g transform="translate(1130 76)">
+              <rect x="0" y="0" width="470" height="310" rx="22" fill="#145A32" stroke="#14231B" stroke-width="5"/>
+              <!-- Ribbon bow on top -->
+              <path d="M235 0C195 -45 155 -10 190 0H280C315 -10 275 -45 235 0Z" fill="#C62828" stroke="#14231B" stroke-width="4"/>
+              <rect x="36" y="42" width="398" height="170" rx="16" fill="#F7F2E8" stroke="#14231B" stroke-width="4"/>
+              <text x="235" y="112" text-anchor="middle" fill="#14231B" font-size="36" font-weight="900">CHỐT QUÀ NOEL</text>
+              <text x="218" y="164" text-anchor="middle" fill="#C62828" font-size="32" font-weight="900">XỨNG ĐÁNG MUA</text>
+              <path d="M362 152L371 161L388 140" stroke="#145A32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="55" y="236" width="360" height="48" rx="999" fill="#F2B705" stroke="#14231B" stroke-width="4"/>
+              <text x="235" y="267" text-anchor="middle" fill="#14231B" font-size="19" font-weight="900">ĐỘC LẬP · MINH HOẠ CODE</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATE 4: CLOSING EVERGREEN PLATE -->
+    <section class="plate plate-pine" id="plate-4">
+      <div class="grid-bg"></div>
+      <div class="content">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="pill" style="background:var(--snow);color:var(--ink);">VERDICT CLOSING PLATE · MẶC ĐỊNH CUỐI VIDEO NOEL</span>
+        </div>
+
+        <div class="closing-center">
+          <svg width="88" height="88" viewBox="0 0 88 88" fill="none">
+            <path d="M44 6L52 34L82 44L52 54L44 82L36 54L6 44L36 34L44 6Z" fill="#F2B705" stroke="#14231B" stroke-width="4" stroke-linejoin="round"/>
+          </svg>
+          <div style="font-family:var(--display);font-weight:900;font-size:108px;line-height:1.15;text-transform:uppercase;color:var(--snow);">
+            CHỐT ĐƠN ĐÓN<br />
+            <span style="color:var(--gold);">GIÁNG SINH AN LÀNH</span>
+          </div>
+          <div style="background:var(--snow);color:var(--ink);border:4px solid var(--ink);border-radius:16px;padding:18px 34px;font-size:26px;font-weight:800;box-shadow:8px 8px 0 var(--crimson);max-width:1060px;">
+            Nền xanh thông thẫm #145A32 + chữ tuyết kem #F7F2E8 (Tương phản AAA 7.42:1)
+          </div>
+
+          <div class="wax-seal" style="right:16px;bottom:8px;">
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <circle cx="28" cy="28" r="22" stroke="#F7F2E8" stroke-width="4" stroke-dasharray="6 4"/>
+              <path d="M18 29L25 36L39 20" stroke="#F2B705" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div style="font-family:var(--num);font-size:32px;color:var(--snow);">NOEL 2026</div>
+            <div class="mono" style="font-size:15px;color:var(--gold);display:flex;align-items:center;gap:6px;">
+              APPROVED
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13L9 17L19 7" stroke="#F2B705" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

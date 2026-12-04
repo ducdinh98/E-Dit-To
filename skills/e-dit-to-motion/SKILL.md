@@ -38,10 +38,9 @@ description: >-
 
 ## 2. NGUYÊN TẮC CREATIVE-MODE BO GÓC NHẸ & ĐỒ HOẠ ĐỘNG (`HTML + INLINE SVG + CSS + GSAP`)
 
-- **Bảng màu & Chất liệu chuẩn Creative-Mode** *(trừ `mode-promo-campaign` dùng tông màu trích xuất trực tiếp từ bộ asset chương trình)*:
-  - Nền giấy kem `#EFE9D9` (cảnh tổng kết cuối dùng nền xanh đậm `#136636`).
-  - Viền mực đen `#0F0F0F` dày `4px–5px`, không `blur`, không `gradient` loang lổ.
-  - Tối đa `2–3` màu nhấn mỗi cảnh (`#1F8A4C`, `#F06CA8`, `#E85A1F`, `#F5C518`), bóng đổ khối cứng lệch góc màu Cam `#E85A1F` tối đa `1` khối tiêu điểm mỗi cảnh.
+- **Bảng màu & Chất liệu chuẩn Creative-Mode** *(mặc định luôn dùng `creative-mode` thường; trừ `mode-promo-campaign` trích màu theo asset chiến dịch, hoặc khi người dùng chủ động yêu cầu tuỳ chọn Giáng Sinh `creative-mode-noel`)*:
+  - **Mặc định (`creative-mode` thường — LUÔN dùng cho mọi video bình thường):** Nền giấy kem `#EFE9D9` (cảnh tổng kết cuối dùng nền xanh đậm `#136636`); viền mực đen `#0F0F0F` dày `4px–5px`, không `blur`, không `gradient` loang lổ; tối đa `2–3` màu nhấn mỗi cảnh (`#1F8A4C`, `#F06CA8`, `#E85A1F`, `#F5C518`), bóng đổ khối cứng lệch góc màu Cam `#E85A1F` tối đa `1` khối tiêu điểm mỗi cảnh.
+  - **Tuỳ chọn riêng giao diện Giáng Sinh (`creative-mode-noel` — CHỈ BẬT KHI ĐƯỢC YÊU CẦU, KHÔNG TỰ ÁP DỤNG MẶC ĐỊNH):** Đây là **option riêng biệt**, **CHỈ** kích hoạt khi người dùng yêu cầu rõ *"giao diện Noel"* / *"creative-mode-noel"* / làm video chủ đề Giáng Sinh (tuyệt đối không tự gắn tuyết hay bảng màu Noel cho các video thông thường). Khi kích hoạt, nạp [creative-mode-noel/FRAME.md](../hyperframes-creative/frame-presets/creative-mode-noel/FRAME.md) (và `caption-skin.html` / `token-lite/shared/creative-mode-noel.css` nếu dùng lite) thay cho bảng màu mặc định — nền tuyết kem `#F7F2E8`, viền mực thông `#14231B`, nhấn Đỏ `#C62828` (bóng cứng tiêu điểm), Xanh thông `#145A32` (cảnh kết), Vàng `#F2B705`, Xanh băng `#D6EAF8`, tuyết SVG GSAP nhẹ (`opacity 0.25–0.45`, không che mặt/chữ) & lá holly/dải kẹo inline `<svg>`, vẫn giữ `100%` 3 cổng duyệt, bo góc nhẹ và quy tắc phân tầng bên dưới.
   - Đảm bảo **Squint Test**: `1` tiêu điểm chính lớn gấp `3–5` lần thành phần phụ.
 - **QUY TẮC BO CONG 4 GÓC NHẸ (GHI ĐÈ QUY TẮC GÓC VUÔNG `0PX` CŨ):**
   - Toàn bộ các khung cho motion, khung đóng cửa sổ video/asset, khung bài báo, khung thẻ text, bảng biểu, badge và thanh đo BẮT BUỘC làm bo cong 4 góc nhẹ:
@@ -80,21 +79,34 @@ description: >-
     27. `fixed-anchor-cycle` (Trụ cố định – Vạn vật xoay vòng)
     28. `chat-debate-thread` (Khung đối thoại / Tranh luận 2 chiều)
   - Tuyệt đối không làm các cảnh chỉ có hộp chữ tĩnh; không lặp lại cùng 1 kiểu minh hoạ ở 2 cảnh liên tiếp; chia nhịp **Time-Coded Shot Sequence** khớp từng giây với lời thoại (không bung hết hình ở đầu cảnh rồi đứng im).
+- **QUY TẮC PHÂN TẦNG 2 LOẠI CẢNH (`TẦNG 1: VIDEO / BÁO CHÍ SẠCH` VS `TẦNG 2: FULL 100% MOTION HYBRID 2.5D + RIGGED SVG`):**
+  1. **Tầng 1 — Cảnh chèn Video B-Roll & Báo Chí / Tư Liệu *(Ưu tiên hiển thị to rõ, sạch tuyệt đối)*:**
+     - Khung Video B-roll hoặc Ảnh báo chí chiếm **`65%–82%` diện tích khung hình**. Tuyệt đối **KHÔNG nhồi nhiều sticker, hình bay hay lớp motion phức tạp đè lên làm rối mắt hoặc che nội dung chính**.
+     - **Với Báo chí / Ảnh chụp trang web / Tweet có chữ ngang:** Hiển thị nguyên khung trọn vẹn (`object-fit: contain` trên nền thẻ trắng/giấy đúng tỷ lệ), **CẤM dùng `object-fit: cover` gây mất chữ hai mép** và **CẤM đặt video/sticker/nhãn xoay đè lên chữ bài báo**. Nếu có thanh tiêu đề/tóm tắt tiếng Việt, đặt ở dải footer tách rời hoàn toàn bên dưới ảnh báo (`padding-bottom` riêng).
+     - **Với Video B-Roll:** Chỉ giữ tối đa `1–2` thẻ pill gọn ở góc ngoài (tránh mặt người nói, bàn tay, sản phẩm trung tâm).
+  2. **Tầng 2 — Cảnh `Full 100% Motion` *(CHỈ bung toàn lực Hybrid 2.5D + Rigged SVG khi cảnh KHÔNG chèn B-Roll hay trang báo lớn)*:**
+     - **Cảnh có cơ học / hoạt động** *(máy ép, đồng hồ áp suất, bàn cân, bánh răng, chip, server, biểu đồ)*: Tách rõ bộ phận động bằng **SVG nhiều lớp có khớp (`Rigged SVG`)** hoặc **PNG nền tĩnh + SVG động chồng lớp** (đèn LED server nháy, tia laser EUV quét, mạch xung chạy, đầu piston dập ép bẹp điện thoại, kim đồng hồ quét vào vùng đỏ rồi rung kèm khói SVG, đĩa cân lắc bập bênh) diễn hành động khớp 100% với lời thoại & SFX.
+     - **Cảnh minh hoạ biểu tượng** *(chồng sách, heo đất, thùng rơi, tên lửa, khiên...)*: Giữ file minh hoạ PNG tách nền (`assets/illustrations/*.png`, đặt bằng thẻ HTML `<img>` kèm `data-layout-allow-overlap data-layout-allow-occlusion`) nhưng **luôn kèm chuyển động vi mô (`Living Idle`)** (lơ lửng bob, rung nhẹ theo nhịp, đồng xu/sao SVG bay parabol, phụ kiện chuyển động quanh) và **chuyển động camera 2.5D nhẹ** (`scale 1.0 → 1.03–1.045` / pan mượt) để khung hình không bao giờ đứng chết quá 2–3 giây.
+     - **Pha trộn phong cách bổ trợ (tuỳ chủ đề ngay trong cảnh Full Motion):**
+       - *Blueprint X-Ray Inset:* Hộp mặt cắt kỹ thuật xanh CAD (`#071426`) + tia quét laser đặt lọt trong khung bo cong `16px–20px` khi phân tích linh kiện/chip/AI.
+       - *Editorial Collage / Detective Board:* Sợi chỉ đỏ SVG tự nối, hoá đơn tự bung cuộn khi tổng hợp nguyên nhân/tài chính (giữ nguyên luật không đè cắt chữ).
+       - *Tuỳ chọn `3D Stylized Matte (Three.js)`* (chỉ bật khi được yêu cầu hoặc minh hoạ hệ thống vĩ mô Data Center / chuỗi cung ứng): dùng `vendor/three.min.js` offline, `preserveDrawingBuffer: true`, đủ ánh sáng nền (`HemisphereLight + DirectionalLight`), đồng bộ `clock` hoàn toàn qua GSAP `onUpdate` (cấm `requestAnimationFrame`).
 
 ---
 
 ## 3. QUY CHUẨN KỸ THUẬT HYPERFRAMES, TIẾNG VIỆT, SFX & GLOBAL CACHE
 
 - **Khung hình sạch tuyệt đối:** Cấm in lên video các chữ metadata/ghi chú edit dư thừa (`SHOT #`, `ARCHIVE`, `EVIDENCE`, `MINH HOẠ ĐỘNG`, `FULL MOTION`, `CÁCH A/B`, `TALK HEAD`). Mọi chữ trên khung hình `100%` chỉ dành cho khán giả xem video. Không vẽ thanh `.cm-topbar` / `.cm-footer` kiểu slide.
-- **Tiếng Việt chuẩn dấu & WCAG AA:**
-  - Nạp Google Fonts `Be Vietnam Pro` (`500–900`), khai báo `font-family: 'Be Vietnam Pro', sans-serif` đồng bộ cho cả HTML lẫn mọi `<text>`/`<div>` bên trong `<svg>`/`<foreignObject>`.
+- **Tiếng Việt chuẩn dấu, Không Emoji & WCAG AA:**
+  - Nạp fonts local `Be Vietnam Pro` (`600–900`) và `JetBrains Mono` (`700–800`) bằng `@font-face` (`font-display: block`) ngay **bên trong `<template><style>` của từng sub-composition** (và trong `index.html`), khai báo `font-family: 'Be Vietnam Pro', sans-serif` đồng bộ cho cả HTML lẫn mọi `<text>`/`<div>` bên trong `<svg>`/`<foreignObject>`.
   - Tiêu đề tiếng Việt in hoa dùng `Be Vietnam Pro` weight `900`, `line-height: 1.12–1.20` và đủ `padding-top` để không cắt/dính dấu mũ (`Ể, Ằ, Ấ, Ứ, Ộ...`).
-  - Không dùng emoji cờ quốc gia (vẽ bằng inline `<svg>`).
-  - Đảm bảo tương phản WCAG AA (dùng xanh đậm `#136636` cho ô nhỏ chữ trắng, cam đậm `#B83B0B` cho chữ cam trên nền kem).
-- **GSAP Seek-Safe & Nhóm phần tử SVG:**
+  - **Không bao giờ dùng Unicode emoji** (`🎄`, `🎁`, `⚡`, `✓`, `🇻🇳`...) vì Windows Chromium fallback/lệch font — luôn vẽ biểu tượng bằng inline `<svg>`.
+  - Đảm bảo tương phản WCAG AA (dùng xanh đậm `#136636` / `#145A32` cho ô nhỏ chữ trắng, cam đậm `#B83B0B` cho chữ cam trên nền kem).
+- **GSAP Seek-Safe, Tâm Xoay SVG (`svgOrigin`) & Tối Ưu Fast-Capture:**
   - Mỗi cảnh có đúng `1` timeline GSAP `paused: true` đăng ký vào `window.__timelines`.
-  - Khi animate hình + chữ nhãn (kim đồng hồ, biểu đồ, tem giá, điện cực...), **gom cả khối hình và chữ nhãn bên trong vào cùng 1 thẻ `<g id="...">`** hoặc container chung để chữ không bị trôi lệch.
-  - Không đặt `transform` trong CSS trên phần tử có GSAP `tl.to()`; gắn `data-layout-allow-overlap` / `data-layout-allow-occlusion` cho xấp thẻ xếp chồng hoặc thẻ đè nhẹ viền khung B-roll.
+  - Khi animate hình + chữ nhãn hoặc các bộ phận đồng thời, gom vào cùng `<g id="...">`; đặt `transform="translate(x,y)"` ở `<g>` bọc ngoài `<g transform="translate(x,y)"><g id="...">` để `popIn` không ghi đè toạ độ.
+  - **Tâm xoay SVG chuẩn xác (`rotation_pivot_drift = 0`):** Mọi chi tiết SVG tự xoay (*kim đồng hồ, bánh răng, đĩa silicon, cánh cân, ngôi sao*) phải vẽ toạ độ trực tiếp quanh tâm gốc `(cx, cy)` (không lồng trong `<g transform="translate(...)">` khi xoay hoặc dịch chuyển cùng lúc) và truyền rõ `svgOrigin: "cx cy"` vào tween GSAP.
+  - Không đặt `transform` trong CSS trên phần tử có GSAP `tl.to()`; **không dùng CSS `filter: blur(...)`** trên layer chính để giữ hiệu năng `--experimental-fast-capture`; gắn `data-layout-allow-overlap` / `data-layout-allow-occlusion` (và `data-layout-allow-overflow` khi camera zoom/pan có chủ đích) + `data-hf-media-start-basis="local"` nếu `<video>` con có `data-start > 0`.
 - **SFX:** Cắt khoảng lặng đầu dưới `-38dB` (`4ms` fade-in). Phân cấp âm lượng dịu theo nhịp chuyển động (`0.07–0.24` cho video Documentary/Khuyến mãi voice dày: `thump ~0.07`, `whoosh ~0.08–0.09`, `click/pop ~0.16`, `chime/ping ~0.22–0.24`; tối đa `0.38` nếu dùng cho mẫu review A-roll/B-roll ngắn).
 - **Global Cache Policy:** Lưu toàn bộ cache/temp/model/frame extract tại `D:\cache` (`TEMP`, `TMP`, `HF_HOME`, `U2NET_HOME`, `Whisper`, `HYPERFRAMES_EXTRACT_CACHE_DIR`), tuyệt đối không dùng ổ `C:`.
 
@@ -104,9 +116,10 @@ description: >-
 
 1. **Chuẩn bị trước render:** Chạy `sync-text.mjs --variables` khớp 100%; **tạm đóng toàn bộ phiên `hyperframes preview` đang mở** để dồn 100% GPU (`RTX NVENC`), CPU đa luồng và RAM cho render.
 2. **Tăng tốc phần cứng tối đa:**
-   - Lệnh render chuẩn:
-     `npx --yes hyperframes@0.8.181 render "<projDir>" --output "<thu-muc-chua-file-dau-vao>\<ten-video-final>.mp4" --gpu --browser-gpu --workers auto --no-low-memory-mode --experimental-fast-capture --frames-cache-dir "D:\cache\hf-render-cache"`
-   - Với video dài / `60fps`: thêm `--fps 60 --quality delivery` và bật `$env:HF_SEGMENTED_CAPTURE = "true"` cùng `--resume`. Chỉ lùi về `--experimental-fast-capture=false --resume` nếu cảnh B-roll nền tối silhouette khiến `drawElement` báo nhầm `suspect small frame`.
+   - Lệnh render chuẩn (máy cấu hình cao `>= 12 luồng / 32GB RAM / RTX 12GB VRAM` ưu tiên `--workers 8`, chỉ hạ `--workers 6` nếu Chrome D3D11/RAM quá tải; các máy nhỏ hơn để `--workers auto`):
+     `npx --yes hyperframes@0.8.181 render "<projDir>" --output "<thu-muc-chua-file-dau-vao>\<ten-video-final>.mp4" --gpu --browser-gpu --workers 8 --no-low-memory-mode --experimental-fast-capture --frames-cache-dir "D:\cache\hf-render-cache"`
+   - Khi xuất song song cả bản `16:9` và `9:16` dùng chung pool B-roll, trỏ **cùng 1 `--frames-cache-dir`** để tái sử dụng toàn bộ frame video đã trích xuất.
+   - Với video dài / `60fps`: thêm `--fps 60 --quality delivery --browser-timeout 120 --protocol-timeout 600000 --player-ready-timeout 120000` và bật `$env:HF_SEGMENTED_CAPTURE = "true"` cùng `--resume`. Chỉ lùi về `--experimental-fast-capture=false --resume` nếu cảnh B-roll nền tối silhouette khiến `drawElement` báo nhầm `suspect small frame`.
    - Khi cắt / re-encode B-roll bằng FFmpeg, ưu tiên GPU `NVENC`: `-c:v h264_nvenc -preset p4 -cq 18 -r 30 -g 30 -keyint_min 30 -movflags +faststart` (fallback `libx264 -threads 0`).
 3. **Chỉ xuất duy nhất 1 file MP4 vào đúng thư mục của file đầu vào:**
    - **Tuyệt đối không nhân bản**, không giữ bản sao trong `renders/` hay copy sang bất kỳ nơi nào khác.
