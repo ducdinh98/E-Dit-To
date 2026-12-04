@@ -84,7 +84,7 @@ components:
     border: "5px solid {colors.ink}"
     rounded: "20px"
     shadow: "10px 10px 0 {colors.crimson}, 10px 10px 0 3px {colors.ink}"
-    description: "Framed B-Roll / Press window (65%–82% on 16:9; non-crop subject framing, max 1–2 concise corner pills; horizontal press/tweets use object-fit: contain with separate footer strip below and zero stickers overlapping text), optional subtle 10px candy-cane top accent bar inside frame."
+    description: "Framed B-Roll / Press window (65%–82% on 16:9; non-crop subject framing, max 1–2 concise corner pills; horizontal press/tweets use object-fit: contain with animated holiday-gold yellow highlighter sweep across spoken headlines/passages, separate footer strip below and zero stickers overlapping text), optional subtle 10px candy-cane top accent bar inside frame."
   kicker-block:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.snow}"
@@ -195,12 +195,13 @@ Instead of clichéd dark gradients or cluttered clipart, every frame pairs **war
 
 ## Two-Tier Scene Architecture (Same as Standard Creative Mode)
 
-1. **Tier 1 — B-Roll, Press & Articles *(Clean, Large, Zero Clutter)*:**
+1. **Tier 1 — B-Roll, Press & Articles *(Clean, Large, Zero Clutter + Animated Yellow Highlighter)*:**
    - Media/B-roll frame occupies **`65%–82%`** of canvas (never crop main subject); allow at most **`1–2`** concise corner pills outside faces/products.
    - **Horizontal press / webpage / tweet screenshots MUST use `object-fit: contain`** on a clean paper/white card inside the rounded frame — **never `object-fit: cover` cropping text sides**, and **never overlay stickers, videos, or rotated badges on top of headlines**; place any Vietnamese summary text in a dedicated footer strip below the image.
-2. **Tier 2 — `Full 100% Motion` *(Hybrid 2.5D + Rigged SVG)*:**
+   - **Mandatory Press Yellow Highlighter Sweep:** Highlight the exact headline or sentence/figure referenced in narration with an animated holiday-gold band (`#F2B705`, `mix-blend-mode: multiply` or translucent `rgba(242, 183, 5, 0.45)`, `border-radius: 4px–6px`, `data-layout-allow-overlap data-layout-allow-occlusion`) sweeping left-to-right via GSAP `clipPath` (`t >= start_of_phrase + 0.05s`); inspect the image via `read_file` to measure exact line coordinates and verify alignment on `hyperframes snapshot` settled frames.
+2. **Tier 2 — `Full 100% Motion` *(Hybrid 2.5D + Rigged SVG + Auto-Generated Living Illustrations)*:**
    - **Mechanical / Measurement Scenes** (presses, gauges, scales, gears, chips, servers, charts): Build multi-layer **Rigged SVG** joints or static PNG + animated `<svg>` overlays that match narration & SFX frame-for-frame.
-   - **Symbolic Illustrations:** Render transparent PNG illustrations (`assets/illustrations/*.png` via `<img>` with `data-layout-allow-overlap data-layout-allow-occlusion`) paired with **Living Idle** micro-motion + gentle **2.5D camera breathing (`scale 1.0 → 1.03–1.045`)**.
+   - **Auto-Generated Living PNG Illustrations:** Proactively generate flat pine-ink (`#14231B`) holiday editorial illustrations via `image-generator` (matching the Noel palette on solid white background, zero stray text) → GPU CUDA background removal (`npx --yes hyperframes@0.8.181 remove-background "<raw>" --output "<projDir>/assets/illustrations/<name>.png" --device cuda`, cache in `D:\cache`) → verify edges via `read_file` → render via `<img>` (`data-layout-allow-overlap data-layout-allow-occlusion`) **always paired with Living Idle micro-motion + 2.5D camera breathing (`scale 1.0 → 1.03–1.045`) + interactive overlaid SVG motion** (blinking rack LEDs, arcing parabolic gold coins, X-Ray laser beams, puffing valve steam, rigged dials).
    - **Optional Blends:** *Blueprint X-Ray Inset* (`#071426` CAD panel inside `16px–20px` rounded frame), *Red Ribbon Editorial Collage*, or *3D Stylized Matte (Three.js offline `vendor/three.min.js`, `preserveDrawingBuffer: true`, `HemisphereLight + DirectionalLight`, synced via GSAP `onUpdate` — never `requestAnimationFrame`)*.
 
 ---
