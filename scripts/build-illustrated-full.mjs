@@ -1,8 +1,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { mediaTools } from 'file:///C:/Users/Cong%20Duc/.gemini/config/skills/motion-studio/scripts/lib.mjs';
-import { SR, renderEffects, wav } from 'file:///C:/Users/Cong%20Duc/.gemini/config/skills/motion-studio/scripts/sound.js';
+import { mediaTools } from '../.agents/skills/motion-studio/scripts/lib.mjs';
+import { SR, renderEffects, wav } from '../.agents/skills/motion-studio/scripts/sound.js';
 
 const proj = 'F:/App nha lam/motion-video-demo/videos/viesnap-illustrated';
 const compDir = join(proj, 'compositions');
@@ -13,7 +13,7 @@ mkdirSync(assetsDir, { recursive: true });
 // ============================================================================
 // 1. GENERATE 10 VOICE-LOCKED SUBTLE SFX WAV TRACKS (sfx-s01.wav .. sfx-s10.wav)
 // ============================================================================
-const sfxDir = 'C:/Users/Cong Duc/.gemini/config/skills/media-use/audio/assets/sfx';
+const sfxDir = '.agents/skills/media-use/audio/assets/sfx';
 const { ffmpeg } = mediaTools();
 const db = (x) => Math.pow(10, x / 20);
 

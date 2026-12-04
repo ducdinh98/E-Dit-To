@@ -6,7 +6,7 @@ description: >-
 
 # Motion Video: Thuần 100% Voice-Off + B-Roll (`16:9`) — Bản Độc Lập Đầy Đủ
 
-> Đọc kỹ `FRAME.md` (`skills/hyperframes-creative/frame-presets/creative-mode/FRAME.md`) và `LESSONS_LEARNED.md` trong workspace (nếu có) để áp dụng đồng bộ cùng toàn bộ quy chuẩn dưới đây.
+> Đọc kỹ `FRAME.md` (`.agents/skills/hyperframes-creative/frame-presets/creative-mode/FRAME.md`) và `LESSONS_LEARNED.md` trong workspace (nếu có) để áp dụng đồng bộ cùng toàn bộ quy chuẩn dưới đây.
 
 ## 1. QUY TRÌNH KIỂM TRA & DUYỆT 3 BƯỚC BẮT BUỘC (TUYỆT ĐỐI KHÔNG TỰ Ý NHẢY CÓC RENDER THẲNG VIDEO FINAL)
 - **Bước 1 (Phân tích & Duyệt Brief phân cảnh):** Dùng `ffprobe` + `ffmpeg` xuất contact sheet và bóc băng lời thoại ra `D:\cache` (**CẤM dùng `read_file` trực tiếp lên `.mp4` lớn**). Lập bảng Brief & Kế hoạch phân cảnh chi tiết (ghi rõ từng mốc giây, đoạn nào không có B-roll dựng Full Motion, đoạn nào có B-roll dùng Cách A tràn viền hay Cách B đóng khung hình chữ nhật, dùng cơ chế ẩn dụ nào trong **28 Nhóm Ẩn Dụ Thị Giác**) rồi **DỪNG LẠI** trình bày cho người dùng xác nhận trước khi tạo `BRIEF.md`.

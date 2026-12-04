@@ -6,7 +6,7 @@ description: >-
 
 # Motion Video: Chương Trình Khuyến Mãi (Talking Head Intro/Outro + Voice-Off 100% Motion) — Bản Độc Lập Đầy Đủ
 
-> Đọc kỹ `FRAME.md` (`skills/hyperframes-creative/frame-presets/creative-mode/FRAME.md`) và `LESSONS_LEARNED.md` trong workspace (nếu có) để áp dụng đồng bộ cùng toàn bộ quy chuẩn dưới đây. Đầu vào gồm: **(1) File video gốc** (Intro/Outro Talking Head + Thân Voice-Off), **(2) File kịch bản**, và **(3) Thư mục asset khuyến mãi** (có thể thiếu một phần).
+> Đọc kỹ `FRAME.md` (`.agents/skills/hyperframes-creative/frame-presets/creative-mode/FRAME.md`) và `LESSONS_LEARNED.md` trong workspace (nếu có) để áp dụng đồng bộ cùng toàn bộ quy chuẩn dưới đây. Đầu vào gồm: **(1) File video gốc** (Intro/Outro Talking Head + Thân Voice-Off), **(2) File kịch bản**, và **(3) Thư mục asset khuyến mãi** (có thể thiếu một phần).
 
 ## 1. QUY TRÌNH KIỂM TRA & DUYỆT 3 BƯỚC BẮT BUỘC (TUYỆT ĐỐI KHÔNG TỰ Ý NHẢY CÓC RENDER THẲNG VIDEO FINAL)
 - **Bước 1 (Quét Asset Trích Màu, Bóc Voice & Duyệt Brief phân cảnh):**

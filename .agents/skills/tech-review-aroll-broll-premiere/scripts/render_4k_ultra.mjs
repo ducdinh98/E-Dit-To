@@ -3,7 +3,7 @@ import { join, extname, basename, dirname, resolve } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import http from 'node:http';
-import { SR, wav } from 'file:///C:/Users/Cong%20Duc/.gemini/config/skills/motion-studio/scripts/sound.js';
+import { SR, wav } from '../../motion-studio/scripts/sound.js';
 
 function getArg(name, defVal = null) {
   const idx = process.argv.indexOf(name);

@@ -2,8 +2,8 @@ import { mkdirSync, rmSync, readFileSync, writeFileSync, linkSync, copyFileSync,
 import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { mediaTools } from 'file:///C:/Users/Cong%20Duc/.gemini/config/skills/motion-studio/scripts/lib.mjs';
-import { SR, wav } from 'file:///C:/Users/Cong%20Duc/.gemini/config/skills/motion-studio/scripts/sound.js';
+import { mediaTools } from '../.agents/skills/motion-studio/scripts/lib.mjs';
+import { SR, wav } from '../.agents/skills/motion-studio/scripts/sound.js';
 
 const require = createRequire(import.meta.url);
 const puppeteer = require('C:/Users/Cong Duc/AppData/Local/npm-cache/_npx/ac3b1248114d4dbf/node_modules/puppeteer-core');

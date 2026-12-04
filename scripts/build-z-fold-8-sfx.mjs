@@ -1,10 +1,10 @@
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { mediaTools } from 'file:///C:/Users/Cong%20Duc/.gemini/config/skills/motion-studio/scripts/lib.mjs';
-import { SR, renderEffects, wav } from 'file:///C:/Users/Cong%20Duc/.gemini/config/skills/motion-studio/scripts/sound.js';
+import { mediaTools } from '../.agents/skills/motion-studio/scripts/lib.mjs';
+import { SR, renderEffects, wav } from '../.agents/skills/motion-studio/scripts/sound.js';
 
-const srcDir = 'C:/Users/Cong Duc/.gemini/config/skills/media-use/audio/assets/sfx';
+const srcDir = '.agents/skills/media-use/audio/assets/sfx';
 const outDir = 'videos/z-fold-8/assets/sfx';
 mkdirSync(outDir, { recursive: true });
 

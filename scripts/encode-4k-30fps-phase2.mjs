@@ -13,7 +13,7 @@ const framesDir = join(cacheDir, 'frames');
 const progressPath = join(cacheDir, 'progress.json');
 const concatListPath = join(cacheDir, 'ffconcat.txt');
 const sfxMasterPath = join(cacheDir, 'sfx-master-v2.wav');
-const ffmpeg = 'C:/Users/Cong Duc/.gemini/config/skills/motion-studio/node_modules/ffmpeg-static/ffmpeg.exe';
+const ffmpeg = '.agents/skills/motion-studio/node_modules/ffmpeg-static/ffmpeg.exe';
 
 const FPS = 30;
 const TOTAL_DURATION = 1744;

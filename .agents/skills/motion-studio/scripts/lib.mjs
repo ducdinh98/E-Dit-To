@@ -36,14 +36,12 @@ export function userInstall() {
 export const claudeDir = () => {
   const skills = dirname(SKILL);
   if (basename(skills) === 'skills') {
-    const parent = resolve(dirname(skills));
-    if (parent === userGeminiDir()) return userGeminiDir();
-    if (parent === userClaudeDir()) return userClaudeDir();
+    return resolve(dirname(skills));
   }
-  return join(root(), '.claude');
+  return join(root(), '.agents');
 };
-// the style library: with the skill in a user install (so it follows the user to every folder), else in the videos folder
-export const styleLib = () => (userInstall() ? join(SKILL, 'styles') : join(root(), 'styles'));
+// the style library: always inside this skill's styles/ directory
+export const styleLib = () => join(SKILL, 'styles');
 // a private Node.js that install.sh put in the skill (when the computer had no Node.js 22 or newer)
 export const privateNode = () => resolve(process.execPath).startsWith(join(SKILL, '.tools') + sep);
 

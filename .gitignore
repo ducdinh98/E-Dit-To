@@ -7,6 +7,7 @@ node_modules/
 *.mkv
 *.avi
 *.webm
-skills/motion-studio/styles/_refs/
+.agents/skills/motion-studio/styles/_refs/
+__pycache__/
 .DS_Store
 Thumbs.db

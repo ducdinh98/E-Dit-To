@@ -1,8 +1,8 @@
 import { mkdirSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { mediaTools } from 'file:///C:/Users/Cong%20Duc/.gemini/config/skills/motion-studio/scripts/lib.mjs';
-import { SR, renderEffects, wav } from 'file:///C:/Users/Cong%20Duc/.gemini/config/skills/motion-studio/scripts/sound.js';
+import { mediaTools } from '../.agents/skills/motion-studio/scripts/lib.mjs';
+import { SR, renderEffects, wav } from '../.agents/skills/motion-studio/scripts/sound.js';
 
 const work = 'F:/App nha lam/motion-video-demo/videos/oppo-a7-pro';
 const assetsDir = join(work, 'assets');
@@ -11,7 +11,7 @@ for (const f of readdirSync(assetsDir)) {
   if (f.startsWith('sfx-s') && f.endsWith('.wav')) unlinkSync(join(assetsDir, f));
 }
 
-const sfxDir = 'C:/Users/Cong Duc/.gemini/config/skills/media-use/audio/assets/sfx';
+const sfxDir = '.agents/skills/media-use/audio/assets/sfx';
 const { ffmpeg } = mediaTools();
 const db = (x) => Math.pow(10, x / 20);
 

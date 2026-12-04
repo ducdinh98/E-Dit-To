@@ -17,12 +17,13 @@ Kho lưu trữ trọn bộ **30 kỹ năng (`e-dit-to-motion`, bộ `motion-*` �
   - `token-lite/shared/creative-mode.css`, `creative-mode-noel.css` & `cm-helpers.js`: Thư viện CSS/GSAP dùng chung (giao diện mặc định & tuỳ chọn Noel riêng, tất cả khung bo cong nhẹ 4 góc, chống lỗi `gsap_css_transform_conflict`)
   - `token-lite/scripts/prep-video.mjs` & `proof-sheet.mjs`: Tự động chuẩn bị dự án, tách âm, xuất 1 ảnh contact sheet & ghép 1 ảnh lưới nghiệm thu
 - **[LESSONS_LEARNED.md](LESSONS_LEARNED.md)**: Tổng hợp toàn bộ lỗi thực tế và quy tắc vàng rút ra từ các dự án thực chiến (WCAG AA, font `Be Vietnam Pro`, SVG cờ, xử lý `gsap_css_transform_conflict`, tâm xoay `svgOrigin`, phân tầng `Tầng 1 sạch` vs `Tầng 2 Hybrid 2.5D + Rigged SVG`, TikTok Safe Zone, xác minh tư liệu Documentary...).
-- **[skills/](skills/)**: Trọn bộ **30 kỹ năng** (`e-dit-to-motion`, 6 skill `motion-*` độc lập, `tech-review-aroll-broll-premiere`, `motion-studio`, `hyperframes`, `hyperframes-creative` với preset `creative-mode/FRAME.md` và tuỳ chọn Giáng Sinh `creative-mode-noel/FRAME.md` nâng cấp **28 Nhóm Ẩn Dụ Thị Giác**, phân tầng `Tầng 1 sạch / Tầng 2 Hybrid 2.5D + Rigged SVG` & quy tắc bo góc nhẹ, `hyperframes-animation`, `hyperframes-core`, `hyperframes-audio`, `hyperframes-keyframes`, `hyperframes-registry`, `faceless-explainer`, `embedded-captions`, v.v.).
+- **[AGENTS.md](AGENTS.md)**: Luật workspace cố định nguyên tắc **1 Nguồn Duy Nhất tại `.agents/skills/`** (không cài hay phân mảnh skill video ra Global) và chính sách cache `D:\cache`.
+- **[.agents/skills/](.agents/skills/)**: Trọn bộ **30 kỹ năng** (`e-dit-to-motion`, 6 skill `motion-*` độc lập, `tech-review-aroll-broll-premiere`, `motion-studio`, `hyperframes`, `hyperframes-creative` với preset `creative-mode/FRAME.md` và tuỳ chọn Giáng Sinh `creative-mode-noel/FRAME.md` nâng cấp **28 Nhóm Ẩn Dụ Thị Giác**, phân tầng `Tầng 1 sạch / Tầng 2 Hybrid 2.5D + Rigged SVG` & quy tắc bo góc nhẹ, `hyperframes-animation`, `hyperframes-core`, `hyperframes-audio`, `hyperframes-keyframes`, `hyperframes-registry`, `faceless-explainer`, `embedded-captions`, v.v.).
 - **[assets/](assets/)**:
   - `assets/TikTok+Safe+Zone.png`: Sơ đồ vùng an toàn `1080×1920` cho YouTube Shorts & TikTok
   - `assets/sfx/`: Bộ âm thanh hiệu ứng (`.wav`) đã cắt khoảng lặng đầu (`trim` / `fade`) để trộn trực tiếp vào timeline
 - **[scripts/](scripts/)**: Các script tham khảo từ các dự án mẫu (`analyze-vo-beats.mjs`, `build-sfx.mjs`, `render-4k-30fps-ultra.mjs`, v.v.).
-- **[install-skills.ps1](install-skills.ps1)**: Script PowerShell cài đặt/khôi phục nhanh toàn bộ thư mục kỹ năng trên máy mới.
+- **[setup-workspace.ps1](setup-workspace.ps1)**: Script PowerShell kiểm tra bộ skill trong `.agents\skills\` và tự chạy `npm install` cho `motion-studio` khi clone repo về máy mới (không cài ra Global).
 
 ---
 
@@ -31,10 +32,10 @@ Kho lưu trữ trọn bộ **30 kỹ năng (`e-dit-to-motion`, bộ `motion-*` �
 ```powershell
 git clone https://github.com/ducdinh98/E-Dit-To.git
 cd E-Dit-To
-.\install-skills.ps1
+.\setup-workspace.ps1
 ```
 
-Lệnh trên sẽ tự động sao chép toàn bộ thư mục kỹ năng trong `skills\` vào `%USERPROFILE%\.gemini\config\skills\`.
+Mở trực tiếp thư mục `E-Dit-To` làm workspace trong Antigravity — toàn bộ **30 kỹ năng** sẽ được tự động nạp từ **`.agents\skills\`** (không cần chép vào `%USERPROFILE%\.gemini\config\skills\`).
 
 ### Lưu ý khi dùng `motion-studio`
-Thư mục `.tools/` và `node_modules/` của `motion-studio` không được đẩy lên GitHub để giữ repo gọn nhẹ. Nếu cần chạy các script bên trong `motion-studio`, chạy `npm install` tại `%USERPROFILE%\.gemini\config\skills\motion-studio` hoặc làm theo `skills/motion-studio/INSTALL.md`.
+Thư mục `.tools/` và `node_modules/` của `motion-studio` không được đẩy lên GitHub để giữ repo gọn nhẹ. Script `.\setup-workspace.ps1` (hoặc chạy `npm install` tại `.agents\skills\motion-studio`) sẽ tự cài các gói cần thiết ngay trong workspace; xem thêm `.agents/skills/motion-studio/INSTALL.md`.

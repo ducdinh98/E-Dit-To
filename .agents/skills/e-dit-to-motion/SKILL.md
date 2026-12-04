@@ -6,7 +6,7 @@ description: >-
 
 # Ê Đít Tơ Motion Video — Lõi Quy Chuẩn Chung (100% Full Logic)
 
-> Đọc kỹ `FRAME.md` (`skills/hyperframes-creative/frame-presets/creative-mode/FRAME.md`) và `LESSONS_LEARNED.md` trong workspace (nếu có), sau đó **đọc thêm đúng 1 file chế độ tương ứng** trong bảng dưới đây trước khi bắt tay vào phân tích:
+> Đọc kỹ `FRAME.md` (`.agents/skills/hyperframes-creative/frame-presets/creative-mode/FRAME.md`) và `LESSONS_LEARNED.md` trong workspace (nếu có), sau đó **đọc thêm đúng 1 file chế độ tương ứng** trong bảng dưới đây trước khi bắt tay vào phân tích:
 
 | Chế độ (`mode`) | Loại video & định dạng | File quy tắc riêng cần đọc |
 |---|---|---|

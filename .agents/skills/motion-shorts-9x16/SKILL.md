@@ -6,7 +6,7 @@ description: >-
 
 # Motion Video Dọc `9:16` (`1080×1920`) YouTube Shorts & TikTok — Bản Độc Lập Đầy Đủ
 
-> Đọc kỹ `FRAME.md`, `LESSONS_LEARNED.md` và ảnh quy chuẩn `"F:\Work\Tài nguyên công việc\TikTok+Safe+Zone.png"` (hoặc `assets/TikTok+Safe+Zone.png` trong repo) trước khi thực hiện.
+> Đọc kỹ `FRAME.md` (`.agents/skills/hyperframes-creative/frame-presets/creative-mode/FRAME.md`), `LESSONS_LEARNED.md` và ảnh quy chuẩn `"F:\Work\Tài nguyên công việc\TikTok+Safe+Zone.png"` (hoặc `assets/TikTok+Safe+Zone.png` trong repo) trước khi thực hiện.
 
 ## 1. QUY TRÌNH KIỂM TRA & DUYỆT 3 BƯỚC BẮT BUỘC (TUYỆT ĐỐI KHÔNG TỰ Ý NHẢY CÓC RENDER THẲNG VIDEO FINAL)
 - **Bước 1 (Phân tích & Duyệt Brief phân cảnh):** Dùng `ffprobe` + `ffmpeg` xuất contact sheet và bóc băng lời thoại ra `D:\cache` (**CẤM dùng `read_file` trực tiếp lên `.mp4`**). Dựa trên lời thoại và hình ảnh B-roll, lập bảng Brief & Kế hoạch phân cảnh chi tiết (ghi rõ từng mốc giây, cảnh nào không có B-roll dựng Full Motion, cảnh nào có B-roll dùng Cách A tràn viền hay Cách B đóng khung hình chữ nhật, chọn cơ chế nào trong **28 Nhóm Ẩn Dụ Thị Giác**) rồi **DỪNG LẠI** trình bày cho người dùng xác nhận trước khi tạo `BRIEF.md`.

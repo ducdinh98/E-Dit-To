@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
-import { mediaTools } from 'file:///C:/Users/Cong%20Duc/.gemini/config/skills/motion-studio/scripts/lib.mjs';
-import { SR, wav } from 'file:///C:/Users/Cong%20Duc/.gemini/config/skills/motion-studio/scripts/sound.js';
+import { mediaTools } from '../.agents/skills/motion-studio/scripts/lib.mjs';
+import { SR, wav } from '../.agents/skills/motion-studio/scripts/sound.js';
 
 const { ffmpeg } = mediaTools();
 const voPath = 'F:/App nha lam/motion-video-demo/videos/viesnap-illustrated/assets/voiceover.mp3';

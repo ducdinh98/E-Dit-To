@@ -3,7 +3,7 @@ import { join, extname } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import http from 'node:http';
-import { SR, wav } from 'file:///C:/Users/Cong%20Duc/.gemini/config/skills/motion-studio/scripts/sound.js';
+import { SR, wav } from '../.agents/skills/motion-studio/scripts/sound.js';
 
 const require = createRequire(import.meta.url);
 const puppeteer = require('D:/cache/npm-cache/_npx/ac3b1248114d4dbf/node_modules/puppeteer-core');

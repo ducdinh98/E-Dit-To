@@ -6,7 +6,7 @@ description: >-
 
 # Motion Documentary (`16:9 @ 60fps` & Tuỳ Chọn `9:16`) — Bản Độc Lập Đầy Đủ
 
-> Đọc kỹ `FRAME.md` (`skills/hyperframes-creative/frame-presets/creative-mode/FRAME.md`) và `LESSONS_LEARNED.md` trong workspace (nếu có) để thực hiện đúng 100% quy trình 2 giai đoạn dưới đây.
+> Đọc kỹ `FRAME.md` (`.agents/skills/hyperframes-creative/frame-presets/creative-mode/FRAME.md`) và `LESSONS_LEARNED.md` trong workspace (nếu có) để thực hiện đúng 100% quy trình 2 giai đoạn dưới đây.
 
 ## NGUYÊN TẮC CỐT LÕI VỀ VOICE & KIỂM CHỨNG TƯ LIỆU DOCUMENTARY (BẮT BUỘC TUÂN THỦ 100%)
 - **Lấy VOICE THỰC TẾ làm chuẩn tuyệt đối:** Tuyệt đối KHÔNG tự ý cắt lời, đổi thứ tự câu, tăng/giảm tốc độ đọc, viết lại nội dung hay tạo giọng AI thay thế nếu chưa được người dùng đồng ý.

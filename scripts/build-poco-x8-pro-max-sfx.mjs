@@ -1,8 +1,8 @@
 import { mkdirSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { mediaTools } from 'file:///C:/Users/Cong%20Duc/.gemini/config/skills/motion-studio/scripts/lib.mjs';
-import { SR, renderEffects, wav } from 'file:///C:/Users/Cong%20Duc/.gemini/config/skills/motion-studio/scripts/sound.js';
+import { mediaTools } from '../.agents/skills/motion-studio/scripts/lib.mjs';
+import { SR, renderEffects, wav } from '../.agents/skills/motion-studio/scripts/sound.js';
 
 const work = 'F:/App nha lam/motion-video-demo/videos/poco-x8-pro-max';
 const assetsDir = join(work, 'assets');
