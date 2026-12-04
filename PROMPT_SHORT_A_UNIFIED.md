@@ -10,7 +10,7 @@
 ```text
 Áp dụng skill `e-dit-to-motion` (chế độ `mode-1-talking-head`) để dựng video:
 - Video đầu vào: "F:\Thu-muc\video-goc.mp4"
-Làm đúng quy trình 3 cổng duyệt (Brief -> Storyboard -> Studio Preview), phong cách Creative Mode bo góc nhẹ + 28 Nhóm Ẩn Dụ SVG, tận dụng tối đa GPU/CPU và chỉ xuất duy nhất 1 file MP4 vào lại đúng thư mục chứa video đầu vào.
+Làm đúng quy trình 3 cổng duyệt (Brief -> Storyboard -> Studio Preview), phong cách Creative Mode bo góc nhẹ + 28 Nhóm Ẩn Dụ SVG, phân tầng 2 loại cảnh (Tầng 1 B-Roll/Báo chí sạch 65%–82% & object-fit: contain cấm cắt chữ/đè sticker; Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG + Living Idle), svgOrigin & @font-face trong sub-comp, tận dụng tối đa GPU/CPU (--workers 8) và chỉ xuất duy nhất 1 file MP4 vào lại đúng thư mục chứa video đầu vào.
 ```
 
 ---
@@ -20,7 +20,7 @@ Làm đúng quy trình 3 cổng duyệt (Brief -> Storyboard -> Studio Preview),
 ```text
 Áp dụng skill `e-dit-to-motion` (chế độ `mode-2-hands-on`) để dựng video:
 - Video đầu vào: "F:\Thu-muc\video-goc.mp4"
-Làm đúng quy trình 3 cổng duyệt (Brief -> Storyboard -> Studio Preview), phong cách Creative Mode bo góc nhẹ + 28 Nhóm Ẩn Dụ SVG, tận dụng tối đa GPU/CPU và chỉ xuất duy nhất 1 file MP4 vào lại đúng thư mục chứa video đầu vào.
+Làm đúng quy trình 3 cổng duyệt (Brief -> Storyboard -> Studio Preview), phong cách Creative Mode bo góc nhẹ + 28 Nhóm Ẩn Dụ SVG, phân tầng 2 loại cảnh (Tầng 1 B-Roll/Báo chí sạch 65%–82% & object-fit: contain không che tay/sản phẩm; Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG + Living Idle + Blueprint X-Ray), svgOrigin & @font-face trong sub-comp, tận dụng tối đa GPU/CPU (--workers 8) và chỉ xuất duy nhất 1 file MP4 vào lại đúng thư mục chứa video đầu vào.
 ```
 
 ---
@@ -30,7 +30,7 @@ Làm đúng quy trình 3 cổng duyệt (Brief -> Storyboard -> Studio Preview),
 ```text
 Áp dụng skill `e-dit-to-motion` (chế độ `mode-3-voice-off-16x9`) để dựng video:
 - Video đầu vào: "F:\Thu-muc\video-goc.mp4"
-Làm đúng quy trình 3 cổng duyệt (Brief -> Storyboard -> Studio Preview), linh hoạt Cách A/Cách B đóng khung lớn không crop mất chủ thể + bo góc nhẹ, tận dụng tối đa GPU/CPU và chỉ xuất duy nhất 1 file MP4 vào lại đúng thư mục chứa video đầu vào.
+Làm đúng quy trình 3 cổng duyệt (Brief -> Storyboard -> Studio Preview), bo góc nhẹ, phân tầng 2 loại cảnh (Tầng 1 B-Roll/Báo chí sạch 65%–82% & object-fit: contain cấm cắt chữ/đè sticker; Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG + Living Idle + Camera 2.5D), svgOrigin & @font-face trong sub-comp, tận dụng tối đa GPU/CPU (--workers 8) và chỉ xuất duy nhất 1 file MP4 vào lại đúng thư mục chứa video đầu vào.
 ```
 
 ---
@@ -40,7 +40,7 @@ Làm đúng quy trình 3 cổng duyệt (Brief -> Storyboard -> Studio Preview),
 ```text
 Áp dụng skill `e-dit-to-motion` (chế độ `mode-4-shorts-9x16`) để dựng video dọc 9:16:
 - Video đầu vào: "F:\Thu-muc\video-goc.mp4"
-Tuân thủ tuyệt đối TikTok Safe Zone (`F:\Work\Tài nguyên công việc\TikTok+Safe+Zone.png`), làm đúng 3 cổng duyệt (Brief -> Storyboard -> Studio Preview), bo góc nhẹ + chống crop, tận dụng tối đa GPU/CPU và chỉ xuất duy nhất 1 file MP4 vào lại đúng thư mục chứa video đầu vào.
+Tuân thủ tuyệt đối TikTok Safe Zone (`F:\Work\Tài nguyên công việc\TikTok+Safe+Zone.png`), làm đúng 3 cổng duyệt (Brief -> Storyboard -> Studio Preview), bo góc nhẹ, phân tầng 2 loại cảnh (Tầng 1 B-Roll/Báo chí sạch & object-fit: contain rộng ~95% cấm cắt chữ/đè sticker; Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG + Living Idle), svgOrigin & @font-face trong sub-comp, tận dụng tối đa GPU/CPU (--workers 8) và chỉ xuất duy nhất 1 file MP4 vào lại đúng thư mục chứa video đầu vào.
 ```
 
 ---
@@ -52,7 +52,7 @@ Tuân thủ tuyệt đối TikTok Safe Zone (`F:\Work\Tài nguyên công việc\
 - Kịch bản: "F:\Thu-muc\kich-ban.docx"
 - Voice gốc: "F:\Thu-muc\voice.mp3"
 - Làm thêm phiên bản dọc 9:16 TikTok/Reels/Shorts (cắt đoạn kêu gọi link sản phẩm & Outro): [Không / Có]
-Đối chiếu voice thực tế cấp cụm từ, xuất `B_ROLL_SHEET.md` duyệt trước rồi đi qua 3 cổng duyệt (Brief -> Storyboard PNG -> Studio Preview), tận dụng tối đa GPU/CPU và chỉ xuất duy nhất 1 file MP4 (mỗi bản) vào đúng thư mục chứa voice gốc.
+Đối chiếu voice thực tế cấp cụm từ, xuất `B_ROLL_SHEET.md` duyệt trước rồi đi qua 3 cổng duyệt (Brief -> Storyboard PNG -> Studio Preview), áp dụng phân tầng 2 loại cảnh (Tầng 1 B-Roll/Báo chí sạch 65%–82% & object-fit: contain cấm cắt chữ/đè sticker; Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG + Living Idle + Camera 2.5D), svgOrigin & @font-face trong sub-comp, tận dụng tối đa GPU/CPU (--workers 8 + chung --frames-cache-dir) và chỉ xuất duy nhất 1 file MP4 (mỗi bản) vào đúng thư mục chứa voice gốc.
 ```
 
 ---
@@ -64,7 +64,7 @@ Tuân thủ tuyệt đối TikTok Safe Zone (`F:\Work\Tài nguyên công việc\
 - A-roll: "F:\Thu-muc-moi\a-roll.mp4"
 - B-roll: "F:\Thu-muc-moi\b-roll"
 - Ảnh/Video test camera (nếu có): "F:\Thu-muc-moi\cam-samples"
-Làm đúng quy trình 3 cổng duyệt (Brief/EDL -> Storyboard -> Studio Preview) theo phong cách Creative Mode bo góc nhẹ + nhịp A/B-roll đã chuẩn hoá; nếu thiếu B-roll thì tự tìm YouTube cắt chèn đúng nội dung; khi xong xuất 1 bản 4K 30fps tận dụng tối đa GPU và đóng gói bộ Project Adobe Premiere Pro (phương án 1: giữ S-Log3 kèm LUT .cube + ProRes 4444 Alpha).
+Làm đúng quy trình 3 cổng duyệt (Brief/EDL -> Storyboard -> Studio Preview) theo phong cách Creative Mode bo góc nhẹ + nhịp A/B-roll đã chuẩn hoá, phân tầng 2 loại cảnh (Tầng 1 B-Roll/Báo chí sạch 65%–82% & object-fit: contain cấm cắt chữ/đè sticker; Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG + Living Idle), svgOrigin & @font-face trong sub-comp; nếu thiếu B-roll thì tự tìm YouTube cắt chèn đúng nội dung; khi xong xuất 1 bản 4K 30fps tận dụng tối đa GPU và đóng gói bộ Project Adobe Premiere Pro (phương án 1: giữ S-Log3 kèm LUT .cube + ProRes 4444 Alpha).
 ```
 
 ---
@@ -76,5 +76,5 @@ Làm đúng quy trình 3 cổng duyệt (Brief/EDL -> Storyboard -> Studio Previ
 - Video gốc (Intro/Outro Talking Head + Thân Voice-Off): "F:\Thu-muc\video-goc.mp4"
 - Kịch bản: "F:\Thu-muc\kich-ban.docx"
 - Thư mục asset khuyến mãi: "F:\Thu-muc\assets-khuyen-mai\"
-Trích tông màu chủ đạo từ chính asset khuyến mãi, Talking Head gọn nhẹ không che mặt, thân Voice-Off 100% Motion (tải & tách nền điện thoại/sản phẩm còn thiếu), đi qua 3 cổng duyệt và chỉ xuất duy nhất 1 file MP4 về lại đúng thư mục chứa video gốc bằng tối đa phần cứng.
+Trích tông màu chủ đạo từ chính asset khuyến mãi, Talking Head gọn nhẹ không che mặt, thân Voice-Off phân tầng (Lớp A/Tầng 1 B-Roll & banner sạch 65%–82% object-fit: contain cấm cắt chữ/đè sticker; Lớp B/Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG; Lớp C sản phẩm tách nền Living Idle + Camera 2.5D), svgOrigin & @font-face trong sub-comp, đi qua 3 cổng duyệt và chỉ xuất duy nhất 1 file MP4 về lại đúng thư mục chứa video gốc bằng tối đa phần cứng (--workers 8).
 ```

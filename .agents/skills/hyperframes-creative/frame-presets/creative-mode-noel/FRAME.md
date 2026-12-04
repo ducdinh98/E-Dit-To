@@ -84,7 +84,7 @@ components:
     border: "5px solid {colors.ink}"
     rounded: "20px"
     shadow: "10px 10px 0 {colors.crimson}, 10px 10px 0 3px {colors.ink}"
-    description: "Framed B-Roll window (65%–80% on 16:9; non-crop subject framing), optional subtle 10px candy-cane top accent bar inside frame."
+    description: "Framed B-Roll / Press window (65%–82% on 16:9; non-crop subject framing, max 1–2 concise corner pills; horizontal press/tweets use object-fit: contain with separate footer strip below and zero stickers overlapping text), optional subtle 10px candy-cane top accent bar inside frame."
   kicker-block:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.snow}"
@@ -193,9 +193,25 @@ Instead of clichéd dark gradients or cluttered clipart, every frame pairs **war
 
 ---
 
-## Video Guardrails (Vietnamese, Talking Head, B-Roll & `9:16` Safe Zone)
+## Two-Tier Scene Architecture (Same as Standard Creative Mode)
 
-- **Vietnamese Typography:** Always load `Be Vietnam Pro` (`500–900`, uppercase display `line-height: 1.14–1.20` + adequate `padding-top`) for BOTH HTML and inline `<svg>` `<text>`/`<div>` so stacked accents (`Ể, Ằ, Ấ, Ữ, Ộ, Ệ`) never clip.
-- **No Slide Chrome & No Technical Labels:** Never render `.cm-topbar`, `.cm-footer`, or editor notes (`SHOT #`, `NOEL SCENE`, `FULL MOTION`, `CÁCH A/B`).
+1. **Tier 1 — B-Roll, Press & Articles *(Clean, Large, Zero Clutter)*:**
+   - Media/B-roll frame occupies **`65%–82%`** of canvas (never crop main subject); allow at most **`1–2`** concise corner pills outside faces/products.
+   - **Horizontal press / webpage / tweet screenshots MUST use `object-fit: contain`** on a clean paper/white card inside the rounded frame — **never `object-fit: cover` cropping text sides**, and **never overlay stickers, videos, or rotated badges on top of headlines**; place any Vietnamese summary text in a dedicated footer strip below the image.
+2. **Tier 2 — `Full 100% Motion` *(Hybrid 2.5D + Rigged SVG)*:**
+   - **Mechanical / Measurement Scenes** (presses, gauges, scales, gears, chips, servers, charts): Build multi-layer **Rigged SVG** joints or static PNG + animated `<svg>` overlays that match narration & SFX frame-for-frame.
+   - **Symbolic Illustrations:** Render transparent PNG illustrations (`assets/illustrations/*.png` via `<img>` with `data-layout-allow-overlap data-layout-allow-occlusion`) paired with **Living Idle** micro-motion + gentle **2.5D camera breathing (`scale 1.0 → 1.03–1.045`)**.
+   - **Optional Blends:** *Blueprint X-Ray Inset* (`#071426` CAD panel inside `16px–20px` rounded frame), *Red Ribbon Editorial Collage*, or *3D Stylized Matte (Three.js offline `vendor/three.min.js`, `preserveDrawingBuffer: true`, `HemisphereLight + DirectionalLight`, synced via GSAP `onUpdate` — never `requestAnimationFrame`)*.
+
+---
+
+## Video Guardrails (Vietnamese, Fonts, SVG Pivots, B-Roll & Hardware Render)
+
+- **Vietnamese Typography & Sub-Composition `@font-face`:** Embed `@font-face` (`font-display: block`) for local `Be Vietnam Pro` (`600–900`, uppercase `line-height: 1.14–1.20` + adequate `padding-top`) and `JetBrains Mono` (`700–800`) directly **inside each sub-composition's `<template><style>`** (as well as `index.html`) for BOTH HTML and inline `<svg>` `<text>`/`<div>` so stacked diacritics (`Ể, Ằ, Ấ, Ữ, Ộ, Ệ`) never clip or fall back.
+- **Zero Unicode Emoji:** Never render any Unicode emoji (`🎄`, `🎅`, `🎁`, `❄️`, `⚡`, `✓`, `🇻🇳`) — always author crisp inline `<svg>` icons.
+- **SVG Pivot Accuracy (`svgOrigin: "cx cy"`):** Draw every rotating SVG part (*gauge needles, gears, snow stars, scale arms*) directly centered on SVG `(cx, cy)` (put `translate` offsets on an outer wrapper `<g>`) and pass explicit `svgOrigin: "cx cy"` on GSAP rotation tweens (`rotation_pivot_drift = 0`).
+- **HyperFrames Engine Rules:** No CSS `filter: blur(...)` on main layers; no CSS `transform` on GSAP-animated elements; attach `data-layout-allow-overflow` on intentional camera zoom/pan containers and `data-hf-media-start-basis="local"` when child `<video>` clips have `data-start > 0`.
+- **No Slide Chrome & No Technical Labels:** Never render `.cm-topbar`, `.cm-footer`, or editor notes (`SHOT #`, `NOEL SCENE`, `ARCHIVE`, `EVIDENCE`, `FULL MOTION`, `CÁCH A/B`).
 - **A-Roll & Talking Head Restraint:** Keep snowfall subtle (`opacity <= 0.35`) and cards in side rails (`16:9`: `x: 56..460` or `x: 1420..1864`) — **never cover the speaker's face, eyes, hands, or center subject**.
 - **9:16 TikTok / Shorts Safe Zone (`1080×1920`):** Keep all key text/diagrams inside `Top y >= 160px`, `Bottom y <= 1440px` (above `~425px` subtitle zone when subtitles are present), `Left x >= 120px`, `Right top <= 960px`, `Right bottom <= 760px` (`~164px+` clear of right icons).
+- **Render Hardware Default:** Render with `--gpu --browser-gpu --workers 8 --no-low-memory-mode --experimental-fast-capture --frames-cache-dir "D:\cache\hf-render-cache"` (fall back to `--workers 6`/`auto` on smaller machines), and share the exact same `--frames-cache-dir` across `16:9` and `9:16` builds.
