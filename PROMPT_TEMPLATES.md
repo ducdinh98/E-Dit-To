@@ -224,13 +224,14 @@ GIAI ĐOẠN 2 — TẢI/CẮT B-ROLL & ÁP DỤNG QUY TRÌNH EDIT MOTION VIDEO 
 
 ---
 
-## MẪU 6: Video Review Công Nghệ Trọn Gói (A-Roll + B-Roll Sony S-Log3 + Camera Samples → `4K 30fps` & Project Adobe Premiere Pro)
-*(Sử dụng trực tiếp skill `tech-review-aroll-broll-premiere` vừa đóng gói từ dự án POCO X8 Pro Max — có đủ nhịp cắt Đức Biết Tech, LUT Sony S-Log3, Creative Mode, xuất 4K GPU và xuất XML + ProRes 4444 Alpha mở trên Adobe Premiere Pro)*
+## MẪU 6: Video Review Công Nghệ Trọn Gói (A-Roll / Premiere XML + B-Roll Sony S-Log3 + Camera Samples → Project Adobe Premiere Pro — Không Xuất Video 4K MP4)
+*(Sử dụng trực tiếp skill `tech-review-aroll-broll-premiere` — hỗ trợ cả 1 file `a-roll.mp4` lẫn file Final Cut Pro XML `.xml` đã cắt thô từ Adobe Premiere Pro, bảo toàn 100% điểm cắt V1/A1, LUT Sony S-Log3, Creative Mode và chỉ xuất bộ Project Premiere Pro gồm XML + ProRes 4444 Alpha, không xuất MP4 4K)*
 
 ```text
 Áp dụng skill `tech-review-aroll-broll-premiere` để edit video review mới:
-- A-roll: "F:\Thu-muc-moi\a-roll.mp4"
+- A-roll (chọn 1 — 1 file MP4 hoặc file Final Cut Pro XML đã cắt từ Premiere): "F:\Thu-muc-moi\aroll-cut.xml"
+- Voice WAV đã xử lý rời (tuỳ chọn, bỏ trống nếu lấy tiếng theo XML/A-roll): ""
 - B-roll: "F:\Thu-muc-moi\b-roll"
 - Ảnh/Video test camera (nếu có): "F:\Thu-muc-moi\cam-samples"
-Làm đúng quy trình 3 cổng duyệt (Brief/EDL -> Storyboard -> Studio Preview) theo phong cách Creative Mode bo góc nhẹ + nhịp A/B-roll đã chuẩn hoá, phân tầng 2 loại cảnh (Tầng 1 B-Roll/Báo chí sạch 65%–82%, báo chí object-fit: contain + tô vàng highlight đúng tiêu đề/đoạn liên quan theo voice; Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG + tự sinh bản vẽ PNG tách nền sống động Living Idle & SVG tương tác), svgOrigin & @font-face trong sub-comp; nếu thiếu B-roll thì tự tìm YouTube cắt chèn đúng nội dung; khi xong xuất 1 bản 4K 30fps tận dụng tối đa GPU và đóng gói bộ Project Adobe Premiere Pro (phương án 1: giữ S-Log3 kèm LUT .cube + ProRes 4444 Alpha).
+Làm đúng quy trình 3 cổng duyệt (Brief/EDL -> Storyboard -> Studio Preview) theo phong cách Creative Mode bo góc nhẹ + nhịp A/B-roll đã chuẩn hoá (nếu đầu vào là Premiere XML thì giữ nguyên 100% các điểm cắt A-roll gốc trên V1/A1), phân tầng 2 loại cảnh (Tầng 1 B-Roll/Báo chí sạch 65%–82%, báo chí object-fit: contain + tô vàng highlight đúng tiêu đề/đoạn liên quan theo voice; Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG + tự sinh bản vẽ PNG tách nền sống động Living Idle & SVG tương tác), svgOrigin & @font-face trong sub-comp; nếu thiếu B-roll thì tự tìm YouTube cắt chèn đúng nội dung; khi xong KHÔNG xuất file video 4K MP4 mà chỉ đóng gói và xuất bộ Project Adobe Premiere Pro (phương án 1: giữ S-Log3 kèm LUT .cube + ProRes 4444 Alpha + bảo toàn 100% điểm cắt A-roll gốc) vào thư mục chứa A-roll/XML đầu vào.
 ```

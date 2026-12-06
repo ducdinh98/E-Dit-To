@@ -2,38 +2,48 @@
 name: tech-review-aroll-broll-premiere
 description: >-
   End-to-end tech review video editing pipeline combining Đức Biết Tech A-roll + B-roll rhythm,
-  Sony S-Log3 to Rec.709 color grading, HyperFrames Creative Mode motion graphics, 4K 30fps
-  GPU hardware rendering, and Adobe Premiere Pro FCP7 XML + ProRes 4444 Alpha export.
-  Use when the user provides A-roll + B-roll folders (or asks to edit a tech product review
-  video, grade Sony S-Log3 B-roll, render 4K 30fps fast on GPU, or export an editable Premiere Pro
-  project).
+  Sony S-Log3 to Rec.709 color grading, HyperFrames Creative Mode motion graphics, and
+  Adobe Premiere Pro FCP7 XML + 4K ProRes 4444 Alpha export (default deliverable is the editable
+  Premiere Pro project bundle only; does NOT render a 4K MP4 unless explicitly requested).
+  Supports BOTH single A-roll MP4 input AND pre-cut Adobe Premiere Pro Final Cut Pro XML (.xml)
+  A-roll input (preserving 100% original cut points on V1/A1) plus optional processed .wav master audio.
+  Use when the user provides A-roll + B-roll folders (or pre-cut Premiere XML + B-roll folders) or
+  asks to edit a tech product review video, grade Sony S-Log3 B-roll, or export an editable Premiere Pro project.
 ---
 
-# Tech Review A-Roll + B-Roll + Creative Mode → 4K & Premiere Pro
+# Tech Review A-Roll + B-Roll + Creative Mode → Project Adobe Premiere Pro
 
-Quy trình tự động hoá dựng video review công nghệ **4K 30fps** theo nhịp edit thực chiến (học từ `9BIyTozK6IU`) kết hợp **Creative Mode** (`HTML + Inline SVG + GSAP`), tuân thủ **3 cổng duyệt bắt buộc** (Brief → Storyboard → Studio Preview) và **Global Cache Policy (`D:\cache`)**.
+Quy trình tự động hoá biên tập review công nghệ **4K 30fps** theo nhịp edit thực chiến (học từ `9BIyTozK6IU`) kết hợp **Creative Mode** (`HTML + Inline SVG + GSAP`), tuân thủ **3 cổng duyệt bắt buộc** (Brief → Storyboard → Studio Preview) và **Global Cache Policy (`D:\cache`)**. **Đầu ra duy nhất mặc định là bộ Project Adobe Premiere Pro (FCP7 XML + 4K ProRes 4444 Alpha + LUT `.cube`) — KHÔNG xuất video 4K MP4 mặc định.**
+
+> **BẮT BUỘC:** Đọc kỹ `LESSONS_LEARNED.md` (đặc biệt Mục 8 & Mục 9 về font tiếng Việt, CUDA `-reinit_filter 0`, Hybrid pipeline tránh OOM, `data-composition-id`, phân tầng Video/Báo chí + tô vàng highlight dạ quang, `Hybrid 2.5D + Rigged SVG`, `svgOrigin`) và `FRAME.md` (`.agents/skills/hyperframes-creative/frame-presets/creative-mode/FRAME.md`) trước khi bắt đầu Giai đoạn 1.
 
 ## Tham chiếu & Tài nguyên đi kèm
 
 - Phong cách edit & tỷ lệ nhịp cắt: [editing-style-guide.md](./references/editing-style-guide.md)
-- Cấu trúc JSON cho EDL đa năng: [edl-schema.example.json](./references/edl-schema.example.json)
+- Cấu trúc JSON cho EDL đa năng: [edl-schema.example.json](./references/edl-schema.example.json) & bản đầu vào Premiere XML: [edl-schema-premiere-xml.example.json](./references/edl-schema-premiere-xml.example.json)
 - LUT Sony A7IV S-Log3 → Rec.709 sẵn dùng: [sony_slog3_to_rec709_v2.cube](./resources/sony_slog3_to_rec709_v2.cube)
 - Script tự động hoá:
-  - Dựng base 4K song song 3 GPU NVENC: [build_base_4k.py](./scripts/build_base_4k.py)
-  - Render 4K Final (8 Chrome GPU + CPU overlay + NVENC): [render_4k_ultra.mjs](./scripts/render_4k_ultra.mjs)
+  - Phân tích & chuẩn hoá XML đã cắt từ Premiere Pro (`File → Export → Final Cut Pro XML`): [parse_premiere_xml.py](./scripts/parse_premiere_xml.py)
   - Xuất 20 clip Motion 4K ProRes 4444 Alpha: [export_premiere_alpha.mjs](./scripts/export_premiere_alpha.mjs)
-  - Tạo XML Premiere 4 track video + 2 track audio stereo + kiểm tra tự động: [build_premiere_xml.py](./scripts/build_premiere_xml.py)
+  - Tạo XML Premiere 4 track video + track audio stereo + kiểm tra tự động: [build_premiere_xml.py](./scripts/build_premiere_xml.py)
+  - Dựng base 4K song song 3 GPU NVENC *(Tuỳ chọn — KHÔNG chạy mặc định, chỉ dùng khi được yêu cầu riêng xuất MP4 4K)*: [build_base_4k.py](./scripts/build_base_4k.py)
+  - Render 4K Final *(Tuỳ chọn — KHÔNG chạy mặc định, chỉ dùng khi được yêu cầu riêng xuất MP4 4K)*: [render_4k_ultra.mjs](./scripts/render_4k_ultra.mjs)
 
 ---
 
-## Quy trình 5 giai đoạn
+## Quy trình 4 giai đoạn (Chỉ Xuất Project Premiere Pro)
 
 ### Giai đoạn 1 — Kiểm kê tài nguyên, Bóc băng & Duyệt Brief (CỔNG DUYỆT 1)
-1. **Không bao giờ dùng `read_file` trực tiếp lên `.mp4` lớn.** Kiểm tra thông số toàn bộ A-Roll, B-Roll, tư liệu bổ sung bằng `ffprobe` và trích xuất contact sheet vào `D:\cache\<project>\`.
-2. Bóc băng word/phrase timestamps từ A-Roll bằng Whisper (`D:\cache\whisper`) để bám nhịp từng câu nói.
-3. Kiểm tra không gian màu B-Roll (`color_transfer` / `bt709` vs raw Sony `S-Log3`). Nếu là S-Log3, áp thử LUT [sony_slog3_to_rec709_v2.cube](./resources/sony_slog3_to_rec709_v2.cube) xuất 1 ảnh so sánh Before/After kiểm tra bằng mắt trước khi dùng.
-4. Nếu thiếu B-Roll minh hoạ (màu sắc, phụ kiện trong hộp...), tải clip YouTube HD/4K về `D:\cache\<project>\ext\` bằng `yt-dlp` và lấy chính xác `SOURCE IN–OUT`.
-5. Lập bảng kế hoạch phân cảnh (`VOICE IN–OUT`, A-Roll / Punch-in 120–125% / B-Roll / Full Motion / Pass-through) thành `edl.json` + `BRIEF.md`. **DỪNG LẠI** trình bày cho người dùng duyệt trước khi dựng Storyboard.
+Hỗ trợ **2 chế độ đầu vào A-Roll** *(luôn không bao giờ dùng `read_file` trực tiếp lên `.mp4` lớn)*:
+- **Chế độ A — A-Roll 1 file nguyên bản (`a-roll.mp4`):** Dùng `ffprobe` kiểm tra thông số, trích contact sheet & tách âm bằng `ffmpeg` vào `D:\cache\<project>\`, bóc băng Whisper (`D:\cache\whisper`), lập `edl.json` theo [edl-schema.example.json](./references/edl-schema.example.json).
+- **Chế độ B — A-Roll đã cắt thô bằng Adobe Premiere Pro (`File → Export → Final Cut Pro XML` ra `.xml`, có thể kèm 1 file `.wav` voice đã EQ/DeNoise sẵn nếu muốn):**
+  1. Chạy `python .agents/skills/tech-review-aroll-broll-premiere/scripts/parse_premiere_xml.py --xml "<aroll-cut.xml>" --out-json "D:\cache\<project>\aroll_cuts.json" --extract-audio "D:\cache\<project>\aroll_voice.wav" --contact-sheet "D:\cache\<project>\aroll_contact.jpg"` (nếu người dùng đã đưa sẵn file `.wav` master thì có thể bỏ `--extract-audio` và điền đường dẫn `.wav` đó vào `"audio_override"` trong `edl.json`).
+  2. Bóc băng Whisper từ `aroll_voice.wav` (hoặc `audio_override`) vào `D:\cache\whisper`, đọc `aroll_contact.jpg` bằng `read_file` để kiểm tra bố cục thực tế từng cú cắt.
+  3. Lập `edl.json` theo [edl-schema-premiere-xml.example.json](./references/edl-schema-premiere-xml.example.json) với `"aroll_xml"`, `"aroll_cuts"`, `"ntsc"` (theo sequence), `"audio_override"` (nếu có). Với các đoạn `"aroll"` / `"punch20"` / `"punch25"` trong `edl[]`, **không cần tự chia nhỏ theo từng jump-cut** — script sẽ tự cắt khớp chính xác 100% theo mọi điểm cắt có sẵn trong XML gốc!
+- Sau đó tiếp tục:
+  1. Kiểm tra không gian màu B-Roll (`color_transfer` / `bt709` vs raw Sony `S-Log3`). Nếu là S-Log3, áp thử LUT [sony_slog3_to_rec709_v2.cube](./resources/sony_slog3_to_rec709_v2.cube) xuất 1 ảnh so sánh Before/After kiểm tra bằng mắt trước khi dùng.
+  2. Nếu thiếu B-Roll minh hoạ (màu sắc, phụ kiện trong hộp...), tải clip YouTube HD/4K về `D:\cache\<project>\ext\` bằng `yt-dlp` và lấy chính xác `SOURCE IN–OUT`.
+  3. Lập bảng kế hoạch phân cảnh (`VOICE IN–OUT`, A-Roll / Punch-in 120–125% / B-Roll / Full Motion / Pass-through) thành `edl.json` + `BRIEF.md`. **DỪNG LẠI** trình bày cho người dùng duyệt trước khi dựng Storyboard.
 
 ### Giai đoạn 2 — Dựng & Duyệt Storyboard trực quan (CỔNG DUYỆT 2)
 1. Sao chép bộ font offline (`Be Vietnam Pro` 500–900 + `JetBrains Mono` 700–800) vào `assets/fonts/` của project và đảm bảo CSS:
@@ -51,22 +61,21 @@ Quy trình tự động hoá dựng video review công nghệ **4K 30fps** theo 
    - Khởi tạo trạng thái ẩn ban đầu bằng `gsap.set(...)` bên ngoài timeline (tránh `gsap_timeline_set_initial_hide`).
 2. Chạy nghiệm thu kỹ thuật (đều hướng biến môi trường cache sang `D:\cache`):
    - `npx --yes hyperframes@0.8.181 check "<projDir>"` → **0 errors, 0 warnings, WCAG AA 100%**.
-   - `node token-lite/scripts/sync-text.mjs "<projDir>" --variables`.
+   - `node .agents/skills/motion-studio/scripts/sync-text.mjs "<projDir>" --variables`.
    - Chụp `hyperframes snapshot` các cảnh chữ tiêu biểu, crop ở **tỷ lệ 100% pixel gốc** bằng Pillow và soi bằng `read_file` để chắc chắn 0 lỗi dấu tiếng Việt.
 3. Chạy Studio Preview ở chế độ gắn chặt tiến trình:
    `npx --yes hyperframes@0.8.181 preview "<projDir>" --foreground --port=4310 --no-open --no-proxy`
-   và kiểm tra `Invoke-WebRequest http://localhost:4310/` trả về `200 OK`. **DỪNG LẠI** chờ người dùng xác nhận xuất video.
+   và kiểm tra `Invoke-WebRequest http://localhost:4310/` trả về `200 OK`. **DỪNG LẠI** chờ người dùng xác nhận xuất bộ Project Adobe Premiere Pro.
 
-### Giai đoạn 4 — Xuất Video 4K 30fps Final (Khi người dùng chốt xuất)
-1. Tắt `hyperframes preview` đang chạy để giải phóng 100% GPU/RAM, chạy `sync-text.mjs "<projDir>"` nếu người dùng có sửa chữ trên Studio.
-2. Chạy [build_base_4k.py](./scripts/build_base_4k.py) dựng video nền `source_4k.mp4` (`3840×2160 @ 30fps`) bằng 3 luồng GPU `h264_nvenc`.
-3. Chạy [render_4k_ultra.mjs](./scripts/render_4k_ultra.mjs) để 8 luồng Chrome GPU (`deviceScaleFactor: 2`) chụp toàn bộ frame motion 4K qua local HTTP font server (`document.fonts.check` assert), rồi ghép bằng pipeline hybrid (`-reinit_filter 0 -hwaccel cuda -thread_queue_size 64` + CPU `overlay=0:0:eof_action=pass` + `h264_nvenc`) ra **DUY NHẤT 1 file MP4 cuối cùng** ngay trong thư mục đầu vào (không giữ bản sao ở `renders/`).
-4. Kiểm chứng file thành phẩm bằng `ffprobe`, `volumedetect`, trích xuất contact sheet & **crop 100% pixel gốc 4K** đọc lại qua `read_file`, sau đó dọn file cache nặng trong `D:\cache`.
-
-### Giai đoạn 5 — Xuất Bộ Project Adobe Premiere Pro (Khi người dùng yêu cầu)
+### Giai đoạn 4 — Xuất Bộ Project Adobe Premiere Pro (Đầu ra duy nhất mặc định — KHÔNG xuất MP4 4K)
 Mặc định dùng **Phương án 1** (liên kết trực tiếp A-Roll & B-Roll S-Log3 gốc + đính kèm `.cube` LUT để nhẹ ổ và giữ nguyên chất lượng chỉnh màu gốc):
-1. Chạy [export_premiere_alpha.mjs](./scripts/export_premiere_alpha.mjs) xuất toàn bộ cảnh motion HTML thành clip **4K ProRes 4444 Alpha `.mov`** (`yuva444p10le`/`yuva444p12le`) có kênh trong suốt thực.
-2. Chạy [build_premiere_xml.py](./scripts/build_premiere_xml.py) với cờ `--prep-media --validate` để:
+1. Tắt `hyperframes preview` đang chạy để giải phóng 100% GPU/RAM, chạy `node .agents/skills/motion-studio/scripts/sync-text.mjs "<projDir>"` nếu người dùng có sửa chữ trên Studio.
+2. Chạy [export_premiere_alpha.mjs](./scripts/export_premiere_alpha.mjs) xuất toàn bộ cảnh motion HTML thành clip **4K ProRes 4444 Alpha `.mov`** (`yuva444p10le`/`yuva444p12le`) có kênh trong suốt thực (thêm `--ntsc` nếu sequence là `29.97`).
+3. Chạy [build_premiere_xml.py](./scripts/build_premiere_xml.py) với cờ `--prep-media --validate` xuất trọn bộ vào thư mục `Premiere-Project/` ngay cạnh `a-roll.mp4` hoặc `aroll-cut.xml` đầu vào để:
    - Chép LUT + SFX + chuẩn hoá clip phụ (TVC, YouTube, Video/Ảnh camera kèm viền dot-grid) sang chuẩn 4K30 CFR đặt vào `Media/`.
-   - Sinh file `Poco-*.xml` (`xmeml version="4"`) phân tách 4 track Video (`V1` A-Roll+Punch-in, `V2` Sony S-Log3 B-Roll, `V3` Tư liệu + Transition Slide 4 frame, `V4` Motion 4K Alpha) và 2 track Audio Stereo (`A1` Voice 0dB, `A2` SFX -9.1dB) + `HUONG-DAN-MO-PREMIERE.txt`.
-   - Tự động kiểm tra XML (parse, đủ 100% file tồn tại, 0 trùng `<file id>`, 0 đè clip, khớp từng frame) và test alpha thực tế trên nền caro.
+   - Sinh file `<project>-Premiere.xml` (`xmeml version="4"`) phân tách 4 track Video (`V1` A-Roll+Punch-in **bảo toàn 100% toàn bộ ranh giới cut & file gốc từ XML đầu vào nếu dùng Chế độ B**, `V2` Sony S-Log3 B-Roll, `V3` Tư liệu + Transition Slide 4 frame, `V4` Motion 4K Alpha) và track Audio Stereo (`A1..` Voice giữ nguyên các đoạn cut gốc hoặc dùng `audio_override`, track cuối SFX -9.1dB) + `HUONG-DAN-MO-PREMIERE.txt`.
+   - Tự động kiểm tra XML (parse, đủ 100% file tồn tại, 0 trùng `<file id>`, 0 đè clip, khớp từng frame) và test alpha thực tế trên nền caro qua `read_file`.
+4. Dọn file cache tạm nặng trong `D:\cache`.
+
+### Tuỳ chọn riêng: Xuất thêm MP4 4K (KHÔNG chạy mặc định)
+Chỉ chạy khi người dùng yêu cầu rõ xuất thêm bản MP4 4K: đóng `hyperframes preview`, chạy [build_base_4k.py](./scripts/build_base_4k.py) dựng `source_4k.mp4`, rồi chạy [render_4k_ultra.mjs](./scripts/render_4k_ultra.mjs) để ghép thành 1 file MP4 4K duy nhất vào thư mục đầu vào.

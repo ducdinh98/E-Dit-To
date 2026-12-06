@@ -10,7 +10,7 @@ function getArg(name, defVal = null) {
 }
 
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
-  console.log('Usage: node export_premiere_alpha.mjs --project <dir> --out-dir <Motion-4K-Alpha> [--cache-dir <D:\\cache\\...>] [--cap-workers 8] [--enc-workers 4]');
+  console.log('Usage: node export_premiere_alpha.mjs --project <dir> --out-dir <Motion-4K-Alpha> [--cache-dir <D:\\cache\\...>] [--cap-workers 8] [--enc-workers 4] [--fps 30] [--ntsc]');
   process.exit(0);
 }
 
@@ -34,7 +34,10 @@ const chromeCandidates = [
 const chromePath = chromeCandidates.find((p) => existsSync(p));
 if (!chromePath) throw new Error('Chrome executable not found!');
 
-const FPS = 30;
+const fpsNum = parseInt(getArg('--fps', '30'), 10);
+const isNtsc = process.argv.includes('--ntsc');
+const FPS = isNtsc ? (fpsNum * 1000) / 1001 : fpsNum;
+const FPS_EXPR = isNtsc ? `${fpsNum * 1000}/1001` : String(fpsNum);
 mkdirSync(outAlphaDir, { recursive: true });
 rmSync(workCacheDir, { recursive: true, force: true });
 mkdirSync(workCacheDir, { recursive: true });
@@ -167,11 +170,11 @@ await Promise.all(Array.from({ length: encWorkers }, async () => {
       const p = spawn('ffmpeg', [
         '-y', '-hide_banner', '-loglevel', 'error', '-threads', '3',
         '-f', 'concat', '-safe', '0', '-i', sc.ffconcatPath,
-        '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuva444p10le,fps=30',
+        '-vf', `scale=out_color_matrix=bt709:out_range=tv,format=yuva444p10le,fps=${FPS_EXPR}`,
         '-frames:v', String(sc.frames),
         '-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le',
         '-alpha_bits', '16', '-qscale:v', '11', '-vendor', 'apl0',
-        '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-r', '30', '-an', outMov,
+        '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-r', FPS_EXPR, '-an', outMov,
       ], { stdio: ['ignore', 'pipe', 'pipe'] });
       let err = '';
       p.stderr.on('data', (c) => { err += c.toString(); });

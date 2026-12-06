@@ -48,7 +48,9 @@ const probe = spawnSync('ffprobe', [
 ], { encoding: 'utf8' });
 if (probe.status !== 0) throw new Error('ffprobe failed on ' + masterSourceVideo);
 const vStream = JSON.parse(probe.stdout).streams[0];
-const FPS = Math.round(eval(vStream.r_frame_rate || '30/1'));
+const [rNum, rDen = 1] = String(vStream.r_frame_rate || '30/1').split('/').map(Number);
+const FPS_EXPR = rDen === 1 ? String(rNum) : `${rNum}/${rDen}`;
+const FPS = rNum / rDen;
 const TOTAL_FRAMES = parseInt(vStream.nb_frames, 10) || Math.round(parseFloat(vStream.duration) * FPS);
 const TOTAL_DUR = TOTAL_FRAMES / FPS;
 
@@ -215,10 +217,10 @@ const ffArgs = [
   '-y', '-reinit_filter', '0', '-hwaccel', 'cuda', '-thread_queue_size', '64', '-i', masterSourceVideo,
   '-reinit_filter', '0', '-threads', '12', '-thread_queue_size', '64', '-f', 'concat', '-safe', '0', '-i', concatListPath,
   '-thread_queue_size', '64', '-i', sfxMasterPath,
-  '-filter_complex', `[0:v]format=yuv420p[bg];[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuva420p,fps=${FPS}[ov];[bg][ov]overlay=0:0:eof_action=pass,format=yuv420p[vout];[0:a]aresample=48000,volume=1.0[a0];[2:a]aresample=48000,volume=1.0[a1];[a0][a1]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]`,
+  '-filter_complex', `[0:v]format=yuv420p[bg];[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuva420p,fps=${FPS_EXPR}[ov];[bg][ov]overlay=0:0:eof_action=pass,format=yuv420p[vout];[0:a]aresample=48000,volume=1.0[a0];[2:a]aresample=48000,volume=1.0[a1];[a0][a1]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]`,
   '-map', '[vout]', '-map', '[aout]',
   '-c:v', 'h264_nvenc', '-preset', 'p5', '-tune', 'hq', '-rc', 'vbr', '-cq', '17', '-b:v', '45M', '-maxrate', '68M', '-bufsize', '96M', '-profile:v', 'high',
-  '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-r', String(FPS),
+  '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-r', FPS_EXPR,
   '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-ac', '2', '-shortest', '-movflags', '+faststart', outFinalPath,
 ];
 

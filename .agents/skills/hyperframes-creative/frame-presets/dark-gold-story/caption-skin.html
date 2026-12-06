@@ -1,0 +1,94 @@
+<!--
+  Dark-Gold Storytelling — caption skin (preset-local source).
+
+  Literary serif captions (Lora 700) on dark obsidian ground (#12100E) with warm
+  cream-white text (#F5F0E6) and glowing gold (#E5A93C) emphasis on active/key words.
+  Vietnamese diacritic-safe, zero blur, zero mix-blend-mode.
+-->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+<!-- captions.mjs injects the project's :root tokens here -->
+<style data-brand-tokens></style>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=JetBrains+Mono:wght@700;800&family=Lora:wght@600;700&display=swap');
+
+  #captions-root {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .caption-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    pointer-events: none;
+  }
+  .caption-stage {
+    position: absolute;
+    left: 120px;
+    right: 120px;
+    top: var(--cap-band-top, 1180px);
+    height: var(--cap-band-height, 190px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .caption-group {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+  }
+
+  /* Box-free floating narrative text with crisp multi-layer dark shadow */
+  .caption-pill {
+    max-width: 100%;
+    padding: 4px 12px;
+    background: transparent;
+    border: none;
+  }
+  .caption-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.14em 0.26em;
+    font-family: var(--font-serif, "Lora"), Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(36px, 4.1vw, 46px);
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    text-align: center;
+    text-shadow: 0 2px 6px #000000, 0 5px 18px rgba(0, 0, 0, 0.94);
+  }
+
+  /* upcoming — soft warm sand */
+  .caption-word {
+    display: inline-block;
+    color: var(--cap-cream, #F5F0E6);
+  }
+  /* active word — warm gold highlight */
+  .caption-word.is-active {
+    color: var(--cap-gold, #E5A93C);
+  }
+  /* already spoken — crisp cream */
+  .caption-word.is-spoken {
+    color: var(--cap-cream, #F5F0E6);
+  }
+  /* key narrative keyword */
+  .caption-word.cap-gold,
+  .caption-word.cap-brand {
+    color: var(--cap-gold, #E5A93C);
+  }
+  .caption-word.cap-num {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 800;
+    color: var(--cap-gold-bright, #F2C14E);
+  }
+</style>
+
+<div class="caption-layer">
+  <div class="caption-stage" id="captions-stage"></div>
+</div>

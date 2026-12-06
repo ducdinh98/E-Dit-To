@@ -1,0 +1,16 @@
+{
+  "project_name": "review-xml-mode-demo",
+  "sequence_name": "Tech Review 4K 30fps (Creative Mode)",
+  "fps": 30,
+  "ntsc": false,
+  "aroll_xml": "F:/Thu-muc-moi/aroll-cut.xml",
+  "aroll_cuts": "D:/cache/review-xml-mode-demo/aroll_cuts.json",
+  "audio_override": "F:/Thu-muc-moi/voice-eq.wav",
+  "lut": "D:/cache/review-xml-mode-demo/sony_slog3_to_rec709_v2.cube",
+  "edl": [
+    { "start": 0.0,  "end": 8.0,  "kind": "aroll" },
+    { "start": 8.0,  "end": 14.5, "kind": "broll",   "src": "F:/Thu-muc-moi/b-roll/C0012.MP4", "ss": 2.0 },
+    { "start": 14.5, "end": 22.0, "kind": "punch25" },
+    { "start": 22.0, "end": 30.0, "kind": "aroll" }
+  ]
+}

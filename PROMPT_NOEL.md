@@ -59,14 +59,15 @@ Giữ nguyên 100% chất liệu Documentary (đối chiếu voice cấp cụm t
 
 ---
 
-## MẪU 6 (NOEL): Video Review Công Nghệ `4K 30fps` & Premiere Pro (`tech-review-aroll-broll-premiere`)
+## MẪU 6 (NOEL): Video Review Công Nghệ → Project Adobe Premiere Pro (`tech-review-aroll-broll-premiere`)
 
 ```text
 Áp dụng skill `tech-review-aroll-broll-premiere` kết hợp giao diện Giáng Sinh `creative-mode-noel` (`.agents/skills/hyperframes-creative/frame-presets/creative-mode-noel/FRAME.md`) để edit video review mới:
-- A-roll: "F:\Thu-muc-moi\a-roll.mp4"
+- A-roll (chọn 1 — 1 file MP4 hoặc file Final Cut Pro XML đã cắt từ Premiere): "F:\Thu-muc-moi\aroll-cut.xml"
+- Voice WAV đã xử lý rời (tuỳ chọn, bỏ trống nếu lấy tiếng theo XML/A-roll): ""
 - B-roll: "F:\Thu-muc-moi\b-roll"
 - Ảnh/Video test camera (nếu có): "F:\Thu-muc-moi\cam-samples"
-Giữ nguyên nhịp cắt A/B-roll, LUT Sony S-Log3 và quy trình 3 cổng duyệt; dùng bộ màu & hoạ tiết Giáng Sinh `creative-mode-noel` bo góc nhẹ (không che mặt/tay), phân tầng 2 loại cảnh (Tầng 1 B-Roll/Báo chí sạch 65%–82%, báo chí object-fit: contain + tô vàng highlight đúng tiêu đề/đoạn liên quan theo voice; Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG + tự sinh bản vẽ PNG tách nền sống động Living Idle & SVG tương tác), svgOrigin & @font-face trong sub-comp; khi xong xuất 1 bản 4K 30fps tối đa GPU vào thư mục chứa A-roll và đóng gói bộ Project Adobe Premiere Pro (phương án 1: giữ S-Log3 kèm LUT .cube + ProRes 4444 Alpha).
+Giữ nguyên nhịp cắt A/B-roll (nếu đầu vào là Premiere XML thì bảo toàn 100% các điểm cắt A-roll gốc trên V1/A1), LUT Sony S-Log3 và quy trình 3 cổng duyệt; dùng bộ màu & hoạ tiết Giáng Sinh `creative-mode-noel` bo góc nhẹ (không che mặt/tay), phân tầng 2 loại cảnh (Tầng 1 B-Roll/Báo chí sạch 65%–82%, báo chí object-fit: contain + tô vàng highlight đúng tiêu đề/đoạn liên quan theo voice; Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG + tự sinh bản vẽ PNG tách nền sống động Living Idle & SVG tương tác), svgOrigin & @font-face trong sub-comp; khi xong KHÔNG xuất file video 4K MP4 mà chỉ đóng gói và xuất bộ Project Adobe Premiere Pro (phương án 1: giữ S-Log3 kèm LUT .cube + ProRes 4444 Alpha + bảo toàn 100% điểm cắt A-roll gốc) vào thư mục chứa A-roll/XML đầu vào.
 ```
 
 ---
@@ -80,8 +81,3 @@ Giữ nguyên nhịp cắt A/B-roll, LUT Sony S-Log3 và quy trình 3 cổng duy
 - Thư mục asset khuyến mãi Noel: "F:\Thu-muc\assets-khuyen-mai\"
 Ưu tiên phối hợp tông màu nhận diện Giáng Sinh từ chính bộ asset khuyến mãi (hoặc mặc định `creative-mode-noel`), Talking Head gọn nhẹ không che mặt kèm tuyết rơi SVG dịu, thân Voice-Off phân tầng (Lớp A/Tầng 1 B-Roll & banner/báo chí sạch 65%–82% object-fit: contain + tô vàng highlight đúng đoạn ưu đãi liên quan theo voice; Lớp B/Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG + tự sinh bản vẽ PNG tách nền sống động Living Idle & SVG tương tác; Lớp C sản phẩm tách nền Living Idle + Camera 2.5D), svgOrigin & @font-face trong sub-comp, qua 3 cổng duyệt và chỉ xuất duy nhất 1 file MP4 về lại đúng thư mục chứa video gốc bằng tối đa phần cứng (--workers 8).
 ```
-
----
-
-### Mẹo cho bản Token-Lite (`creative-mode-noel.css`)
-Nếu bạn dựng nhanh theo quy trình `token-lite`, chỉ cần thay `<link rel="stylesheet" href="assets/creative-mode.css">` bằng **[creative-mode-noel.css](token-lite/shared/creative-mode-noel.css)** — toàn bộ `.cm-card`, `.cm-card-featured`, `.cm-pill`, `.cm-broll-window`, `.cm-stage-verdict` sẽ tự động chuyển sang giao diện Noel.

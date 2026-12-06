@@ -473,11 +473,11 @@ function buildScene02() {
   const vRank  = regVar("s02_rank",  "Cảnh 02 — Hạng", "#1 CẢM ỨNG");
 
   const bodyHtml = `
-    <div id="s02-stage" data-layout-allow-overlap style="position:absolute;inset:0;z-index:4;">
+    <div id="s02-stage" data-layout-allow-overlap data-layout-allow-overflow style="position:absolute;inset:0;z-index:4;">
       <img id="s02-trophy" class="ill-img" src="../assets/illustrations/trophy_iphone_222m.png" alt="" data-layout-allow-overlap data-layout-allow-occlusion style="left:64px;top:96px;width:680px;height:900px;"/>
       <div class="cm-card-feat" id="s02-card" data-layout-allow-overlap data-layout-allow-occlusion style="left:780px;top:126px;width:1060px;height:820px;">
         <div class="candy-strip"></div>
-        <svg viewBox="0 0 1060 808" width="1060" height="808" data-layout-allow-overlap data-layout-allow-occlusion style="display:block;">
+        <svg viewBox="0 0 1060 808" data-layout-allow-overlap data-layout-allow-occlusion style="width:100%;height:calc(100% - 12px);display:block;">
           <g id="s02-g1" data-cx="110" data-cy="118">${svgGearMarkup("s02-gear-l", 110, 118, 54, "#D6EAF8")}</g>
           <g id="s02-g2" data-cx="950" data-cy="118">${svgGearMarkup("s02-gear-r", 950, 118, 54, "#F2B705")}</g>
           <text id="s02-lbl" x="530" y="132" text-anchor="middle" font-size="40" font-weight="900" fill="#14231B" data-var-text="${vTitle}">KỶ LỤC NĂM 2014</text>
@@ -547,7 +547,7 @@ function buildScene03() {
   const vR   = regVar("s03_right", "Cảnh 03 — Hồ sơ 2", "VÌ SAO 222M BẤT TỬ?");
 
   const bodyHtml = `
-    <div id="s03-stage" data-layout-allow-overlap style="position:absolute;inset:0;z-index:4;">
+    <div id="s03-stage" data-layout-allow-overlap data-layout-allow-overflow style="position:absolute;inset:0;z-index:4;">
       <svg viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-allow-overlap data-layout-allow-occlusion style="position:absolute;inset:0;z-index:3;">
         <defs>
           <clipPath id="s03-clip-l"><rect id="s03-crect-l" x="960" y="0" width="0" height="1080"/></clipPath>
@@ -609,9 +609,9 @@ function buildScene11() {
   const vJack = regVar("s11_jack", "Cảnh 11 — Cổng 3.5mm", "JACK 3.5MM CUỐI CÙNG");
 
   const bodyHtml = `
-    <div id="s11-stage" data-layout-allow-overlap style="position:absolute;inset:0;z-index:4;">
+    <div id="s11-stage" data-layout-allow-overlap data-layout-allow-overflow style="position:absolute;inset:0;z-index:4;">
       <div id="s11-box" data-layout-allow-overlap data-layout-allow-occlusion style="position:absolute;left:64px;top:72px;width:1104px;height:936px;border-radius:28px;border:5px solid #14231B;background:#071426;box-shadow:12px 12px 0 #14231B;overflow:hidden;z-index:4;">
-        <svg viewBox="0 0 1104 936" width="1104" height="936" data-layout-allow-overlap data-layout-allow-occlusion style="display:block;">
+        <svg viewBox="0 0 1104 936" data-layout-allow-overlap data-layout-allow-occlusion style="width:100%;height:100%;display:block;">
           <path d="M0,190 H1104 M0,380 H1104 M0,570 H1104 M0,760 H1104 M220,0 V936 M440,0 V936 M660,0 V936 M880,0 V936" stroke="#38BDF8" stroke-width="2" opacity="0.16"/>
           <text id="s11-hdr" x="56" y="88" font-family="JetBrains Mono" font-size="33" font-weight="800" fill="#38BDF8" data-var-text="${vHdr}">iPHONE 6S (2015) • NÂNG CẤP PHẦN CỨNG</text>
           <g id="s11-ram">
@@ -629,7 +629,7 @@ function buildScene11() {
             <text x="552" y="628" text-anchor="middle" font-size="66" font-weight="900" fill="#F7F2E8">CAMERA 12MP • QUAY 4K</text>
             <text x="552" y="704" text-anchor="middle" font-size="34" font-weight="800" fill="#38BDF8">LẦN ĐẦU TRÊN iPHONE</text>
           </g>
-          <rect id="s11-laser" x="32" y="460" width="1040" height="8" rx="4" fill="#38BDF8" opacity="0.88"/>
+          <rect id="s11-laser" x="32" y="460" width="1040" height="5" rx="2.5" fill="#38BDF8" opacity="0.38"/>
         </svg>
       </div>
 
@@ -675,7 +675,7 @@ function buildScene16() {
   const v102 = regVar("s16_102", "Cảnh 16 — Nhãn 102M", "102 TRIỆU iPHONE 11 THƯỜNG");
 
   const bodyHtml = `
-    <div id="s16-stage" data-layout-allow-overlap style="position:absolute;inset:0;z-index:4;">
+    <div id="s16-stage" data-layout-allow-overlap data-layout-allow-overflow style="position:absolute;inset:0;z-index:4;">
       <img id="s16-gift" class="ill-img" src="../assets/illustrations/gift_tag_scissors_iphone11.png" alt="" data-layout-allow-overlap data-layout-allow-occlusion style="left:46px;top:110px;width:740px;height:590px;"/>
       <div class="cm-hpill pine" id="s16-102" data-layout-allow-overlap data-layout-allow-occlusion style="position:absolute;left:76px;bottom:88px;font-size:34px;padding:20px 34px;z-index:9;">
         ${ICONS.crown}<span data-var-text="${v102}">102 TRIỆU iPHONE 11 THƯỜNG</span>
@@ -683,7 +683,7 @@ function buildScene16() {
 
       <div class="cm-card-feat" id="s16-card" data-layout-allow-overlap data-layout-allow-occlusion style="right:68px;top:76px;width:1010px;height:920px;">
         <div class="candy-strip"></div>
-        <svg viewBox="0 0 1010 908" width="1010" height="908" data-layout-allow-overlap data-layout-allow-occlusion style="display:block;">
+        <svg viewBox="0 0 1010 908" data-layout-allow-overlap data-layout-allow-occlusion style="width:100%;height:calc(100% - 12px);display:block;">
           <polygon points="505,216 456,458 554,458" fill="#14231B"/>
           <rect x="372" y="446" width="266" height="36" rx="18" fill="#14231B"/>
           <g id="s16-beam">
@@ -747,7 +747,7 @@ function buildScene20() {
   const vMax = regVar("s20_max", "Cảnh 20 — Ngưỡng $1.000", "$1.000 → PHÁ VỠ (2026)");
 
   const bodyHtml = `
-    <div id="s20-stage" data-layout-allow-overlap style="position:absolute;inset:0;z-index:4;">
+    <div id="s20-stage" data-layout-allow-overlap data-layout-allow-overflow style="position:absolute;inset:0;z-index:4;">
       <div class="cm-card" id="s20-left" data-layout-allow-overlap data-layout-allow-occlusion style="left:72px;top:84px;width:854px;height:912px;background:#D6EAF8;overflow:hidden;">
         <img id="s20-img" class="ill-img" src="../assets/illustrations/iphonex_cracked_halo.png" alt="" data-layout-allow-overlap data-layout-allow-occlusion style="left:64px;top:64px;width:726px;height:564px;"/>
         <div class="cm-hpill crimson" id="s20-err" data-layout-allow-overlap data-layout-allow-occlusion style="position:absolute;left:50%;bottom:54px;margin-left:-340px;width:680px;justify-content:center;font-size:32px;padding:20px 32px;">
@@ -756,7 +756,7 @@ function buildScene20() {
       </div>
 
       <div class="cm-card-feat" id="s20-right" data-layout-allow-overlap data-layout-allow-occlusion style="right:72px;top:84px;width:854px;height:912px;">
-        <svg viewBox="0 0 854 912" width="854" height="912" data-layout-allow-overlap data-layout-allow-occlusion style="display:block;">
+        <svg viewBox="0 0 854 912" data-layout-allow-overlap data-layout-allow-occlusion style="width:100%;height:100%;display:block;">
           ${svgGearMarkup("s20-gear1", 168, 194, 58, "#D6EAF8")}
           ${svgGearMarkup("s20-gear2", 686, 566, 58, "#F2B705")}
           <circle cx="427" cy="392" r="260" fill="#F2B705" stroke="#14231B" stroke-width="10"/>
@@ -806,10 +806,10 @@ function buildScene23() {
   queueSfx(st, 18.80, "ding");
 
   const bodyHtml = `
-    <div id="s23-stage" data-layout-allow-overlap style="position:absolute;inset:0;z-index:4;">
+    <div id="s23-stage" data-layout-allow-overlap data-layout-allow-overflow style="position:absolute;inset:0;z-index:4;">
       <img id="s23-img" class="ill-img" src="../assets/illustrations/overheated_battery_mini.png" alt="" data-layout-allow-overlap data-layout-allow-occlusion style="left:52px;top:64px;width:740px;height:910px;"/>
       <div class="cm-card-feat" id="s23-card" data-layout-allow-overlap data-layout-allow-occlusion style="right:68px;top:82px;width:990px;height:912px;">
-        <svg viewBox="0 0 990 912" width="990" height="912" data-layout-allow-overlap data-layout-allow-occlusion style="display:block;">
+        <svg viewBox="0 0 990 912" data-layout-allow-overlap data-layout-allow-occlusion style="width:100%;height:100%;display:block;">
           <g id="s23-therm">
             <rect x="64" y="60" width="862" height="360" rx="34" fill="#EAE0CF" stroke="#14231B" stroke-width="7"/>
             <text x="495" y="136" text-anchor="middle" font-size="38" font-weight="900" fill="#14231B">MÁY CŨ iPHONE 12</text>
@@ -866,7 +866,7 @@ function buildScene27() {
   const vTitle = regVar("s27_title", "Cảnh 27 — Hoá đơn", "BẢNG TỔNG KẾT LỢI NHUẬN");
 
   const bodyHtml = `
-    <div id="s27-stage" data-layout-allow-overlap style="position:absolute;inset:0;z-index:4;">
+    <div id="s27-stage" data-layout-allow-overlap data-layout-allow-overflow style="position:absolute;inset:0;z-index:4;">
       <img id="s27-printer" class="ill-img" src="../assets/illustrations/money_printer_pro_max.png" alt="" data-layout-allow-overlap data-layout-allow-occlusion style="left:48px;top:98px;width:740px;height:886px;"/>
 
       <svg viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-allow-overlap data-layout-allow-occlusion style="position:absolute;inset:0;z-index:8;pointer-events:none;">
@@ -928,7 +928,7 @@ function buildScene28() {
   const vEnd = regVar("s28_end", "Cảnh 28 — Chốt cơn bão", "> 222M • KHÔNG LẶP LẠI");
 
   const bodyHtml = `
-    <div id="s28-stage" data-layout-allow-overlap style="position:absolute;inset:0;z-index:4;">
+    <div id="s28-stage" data-layout-allow-overlap data-layout-allow-overflow style="position:absolute;inset:0;z-index:4;">
       <div class="cm-hpill gold" id="s28-top" data-layout-allow-overlap data-layout-allow-occlusion style="position:absolute;left:50%;top:48px;margin-left:-470px;width:940px;justify-content:center;font-size:32px;padding:18px 34px;z-index:9;">
         ${ICONS.bolt}<span data-var-text="${vTop}">VÌ SAO KỶ LỤC 222M KHÔNG THỂ PHÁ VỠ?</span>
       </div>
@@ -992,33 +992,33 @@ function buildScene30() {
   const vGoal  = regVar("s30_goal",  "Cảnh 30 — Mục tiêu cuối", "PHÁ KỶ LỤC LỢI NHUẬN / KHÁCH");
 
   const bodyHtml = `
-    <div id="s30-stage" data-layout-allow-overlap style="position:absolute;inset:0;z-index:4;">
+    <div id="s30-stage" data-layout-allow-overlap data-layout-allow-overflow style="position:absolute;inset:0;z-index:4;">
       <img id="s30-hg" class="ill-img" src="../assets/illustrations/hourglass_asp_lever.png" alt="" data-layout-allow-overlap data-layout-allow-occlusion style="left:58px;top:88px;width:710px;height:756px;"/>
       <div class="cm-hpill pine" id="s30-cycle" data-layout-allow-overlap data-layout-allow-occlusion style="position:absolute;left:98px;bottom:78px;font-size:34px;padding:20px 36px;z-index:9;">
         ${ICONS.clock}<span data-var-text="${vCycle}">2 NĂM → 3–4 NĂM ĐỔI MÁY</span>
       </div>
 
       <div class="cm-card-feat" id="s30-card" data-layout-allow-overlap data-layout-allow-occlusion style="right:68px;top:82px;width:1010px;height:912px;">
-        <svg viewBox="0 0 1010 912" width="1010" height="912" data-layout-allow-overlap data-layout-allow-occlusion style="display:block;">
-          ${svgGearMarkup("s30-gear", 168, 168, 54, "#D6EAF8")}
-          <text id="s30-hdr" x="560" y="182" text-anchor="middle" font-size="42" font-weight="900" fill="#14231B">MỤC TIÊU APPLE 2026</text>
+        <svg viewBox="0 0 1010 912" data-layout-allow-overlap data-layout-allow-occlusion style="width:100%;height:100%;display:block;">
+          ${svgGearMarkup("s30-gear", 156, 118, 48, "#D6EAF8")}
+          <text id="s30-hdr" x="560" y="132" text-anchor="middle" font-size="42" font-weight="900" fill="#14231B">MỤC TIÊU APPLE 2026</text>
 
-          <polygon points="505,436 452,684 558,684" fill="#14231B"/>
-          <rect x="356" y="668" width="298" height="42" rx="21" fill="#14231B"/>
+          <polygon points="505,492 452,698 558,698" fill="#14231B"/>
+          <rect x="356" y="682" width="298" height="40" rx="20" fill="#14231B"/>
 
           <g id="s30-lever">
-            <line x1="126" y1="436" x2="884" y2="436" stroke="#14231B" stroke-width="26" stroke-linecap="round"/>
-            <circle cx="505" cy="436" r="32" fill="#F2B705" stroke="#14231B" stroke-width="8"/>
-            <rect x="58" y="264" width="340" height="146" rx="30" fill="#EAE0CF" stroke="#14231B" stroke-width="7"/>
-            <text x="228" y="354" text-anchor="middle" font-size="36" font-weight="900" fill="#C62828">SỐ LƯỢNG ↓</text>
-            <rect x="590" y="242" width="360" height="168" rx="30" fill="#F2B705" stroke="#14231B" stroke-width="8"/>
-            <text x="770" y="316" text-anchor="middle" font-size="38" font-weight="900" fill="#14231B">GIÁ ASP ↑</text>
-            <text x="770" y="370" text-anchor="middle" font-size="32" font-weight="900" fill="#C62828">LỢI NHUẬN ↑</text>
+            <line x1="126" y1="492" x2="884" y2="492" stroke="#14231B" stroke-width="26" stroke-linecap="round"/>
+            <circle cx="505" cy="492" r="32" fill="#F2B705" stroke="#14231B" stroke-width="8"/>
+            <rect x="58" y="324" width="340" height="142" rx="30" fill="#EAE0CF" stroke="#14231B" stroke-width="7"/>
+            <text x="228" y="410" text-anchor="middle" font-size="36" font-weight="900" fill="#C62828">SỐ LƯỢNG ↓</text>
+            <rect x="590" y="302" width="360" height="164" rx="30" fill="#F2B705" stroke="#14231B" stroke-width="8"/>
+            <text x="770" y="374" text-anchor="middle" font-size="38" font-weight="900" fill="#14231B">GIÁ ASP ↑</text>
+            <text x="770" y="428" text-anchor="middle" font-size="32" font-weight="900" fill="#C62828">LỢI NHUẬN ↑</text>
           </g>
 
           <g id="s30-foot">
-            <rect x="92" y="748" width="826" height="114" rx="30" fill="#145A32"/>
-            <text x="505" y="820" text-anchor="middle" font-size="38" font-weight="900" fill="#F7F2E8" data-var-text="${vGoal}">PHÁ KỶ LỤC LỢI NHUẬN / KHÁCH</text>
+            <rect x="92" y="756" width="826" height="110" rx="30" fill="#145A32"/>
+            <text x="505" y="826" text-anchor="middle" font-size="38" font-weight="900" fill="#F7F2E8" data-var-text="${vGoal}">PHÁ KỶ LỤC LỢI NHUẬN / KHÁCH</text>
           </g>
         </svg>
       </div>
@@ -1029,10 +1029,10 @@ function buildScene30() {
   popIn('#s30-hg', 0.25, { x: -50, scale: 0.9 }, { x: 0, scale: 1 }, 0.45);
   livingBob('#s30-hg', 1.0, -8, 1.2, 3.0);
   popIn('#s30-card', 0.30, { x: 50, scale: 0.94 }, { x: 0, scale: 1 }, 0.45);
-  tl.to(q('#s30-gear'), { rotation: 360, duration: dur, ease: 'none', svgOrigin: '168 168' }, 0);
+  tl.to(q('#s30-gear'), { rotation: 360, duration: dur, ease: 'none', svgOrigin: '156 118' }, 0);
   popIn('#s30-cycle', 3.30, { y: 24, scale: 0.9 }, { y: 0, scale: 1 }, 0.40);
   popIn('#s30-hdr', 5.60, { y: -18 }, { y: 0 }, 0.35);
-  tl.to(q('#s30-lever'), { rotation: -12, duration: 0.90, ease: 'back.out(1.6)', svgOrigin: '505 436' }, 9.90);
+  tl.to(q('#s30-lever'), { rotation: -10, duration: 0.90, ease: 'back.out(1.6)', svgOrigin: '505 492' }, 9.90);
   popIn('#s30-foot', 11.80, { y: 24, scale: 0.92 }, { y: 0, scale: 1 }, 0.40);
   `;
 
@@ -1056,7 +1056,7 @@ function buildScene31() {
   const vSeal = regVar("s31_seal", "Cảnh 31 — Con dấu Outro", "HẸN GẶP LẠI!");
 
   const bodyHtml = `
-    <div id="s31-stage" data-layout-allow-overlap style="position:absolute;inset:0;z-index:4;">
+    <div id="s31-stage" data-layout-allow-overlap data-layout-allow-overflow style="position:absolute;inset:0;z-index:4;">
       <div id="s31-sum" data-layout-allow-overlap data-layout-allow-occlusion style="position:absolute;left:72px;top:68px;width:1130px;background:#F7F2E8;border:6px solid #14231B;border-radius:30px;padding:32px 42px;z-index:5;box-shadow:10px 10px 0 #14231B;">
         <div style="font-size:32px;font-weight:900;color:#C62828;margin-bottom:10px;">TOP 7 iPHONE HUYỀN THOẠI</div>
         <div style="font-size:34px;font-weight:900;color:#14231B;line-height:1.38;">6 (222M) • 6s (174M) • 7 (160M) • 11 (159,2M)<br/>X/XR (151,1M) • 12 &amp; 13 (&gt;100M) • 15–17 (Doanh thu)</div>

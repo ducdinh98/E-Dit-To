@@ -1,6 +1,6 @@
-# Bộ 7 Mẫu Câu Ngắn Gọn — PHƯƠNG ÁN B (Mỗi Mẫu 1 Skill Độc Lập)
+# Bộ 8 Mẫu Câu Ngắn Gọn — PHƯƠNG ÁN B (Mỗi Mẫu 1 Skill Độc Lập)
 
-> **100% logic của bản dài** (`PROMPT_TEMPLATES.md` & `PROMPT_KHUYEN_MAI.md`) đã được đóng gói độc lập vào **6 Skill riêng biệt** (`motion-talking-head`, `motion-hands-on`, `motion-voice-off`, `motion-shorts-9x16`, `motion-documentary`, `motion-promo-campaign`) giống hệt cấu trúc của Mẫu 6 (`tech-review-aroll-broll-premiere`).
+> **100% logic của bản dài** (`PROMPT_TEMPLATES.md`, `PROMPT_KHUYEN_MAI.md`, `PROMPT_DARK_STORY.md`) đã được đóng gói độc lập vào **7 Skill riêng biệt** (`motion-talking-head`, `motion-hands-on`, `motion-voice-off`, `motion-shorts-9x16`, `motion-documentary`, `motion-promo-campaign`, `motion-dark-story`) giống hệt cấu trúc của Mẫu 6 (`tech-review-aroll-broll-premiere`).
 > Bạn chỉ cần copy đúng mẫu mình cần (dài `4–6` dòng), thay đường dẫn file đầu vào rồi chạy.
 
 ---
@@ -61,10 +61,11 @@ Tuân thủ tuyệt đối TikTok Safe Zone (`F:\Work\Tài nguyên công việc\
 
 ```text
 Áp dụng skill `tech-review-aroll-broll-premiere` để edit video review mới:
-- A-roll: "F:\Thu-muc-moi\a-roll.mp4"
+- A-roll (chọn 1 — 1 file MP4 hoặc file Final Cut Pro XML đã cắt từ Premiere): "F:\Thu-muc-moi\aroll-cut.xml"
+- Voice WAV đã xử lý rời (tuỳ chọn, bỏ trống nếu lấy tiếng theo XML/A-roll): ""
 - B-roll: "F:\Thu-muc-moi\b-roll"
 - Ảnh/Video test camera (nếu có): "F:\Thu-muc-moi\cam-samples"
-Làm đúng quy trình 3 cổng duyệt (Brief/EDL -> Storyboard -> Studio Preview) theo phong cách Creative Mode bo góc nhẹ + nhịp A/B-roll đã chuẩn hoá, phân tầng 2 loại cảnh (Tầng 1 B-Roll/Báo chí sạch 65%–82%, báo chí object-fit: contain + tô vàng highlight đúng tiêu đề/đoạn liên quan theo voice; Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG + tự sinh bản vẽ PNG tách nền sống động Living Idle & SVG tương tác), svgOrigin & @font-face trong sub-comp; nếu thiếu B-roll thì tự tìm YouTube cắt chèn đúng nội dung; khi xong xuất 1 bản 4K 30fps tận dụng tối đa GPU và đóng gói bộ Project Adobe Premiere Pro (phương án 1: giữ S-Log3 kèm LUT .cube + ProRes 4444 Alpha).
+Làm đúng quy trình 3 cổng duyệt (Brief/EDL -> Storyboard -> Studio Preview) theo phong cách Creative Mode bo góc nhẹ + nhịp A/B-roll đã chuẩn hoá (nếu đầu vào là Premiere XML thì giữ nguyên 100% các điểm cắt A-roll gốc trên V1/A1), phân tầng 2 loại cảnh (Tầng 1 B-Roll/Báo chí sạch 65%–82%, báo chí object-fit: contain + tô vàng highlight đúng tiêu đề/đoạn liên quan theo voice; Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG + tự sinh bản vẽ PNG tách nền sống động Living Idle & SVG tương tác), svgOrigin & @font-face trong sub-comp; nếu thiếu B-roll thì tự tìm YouTube cắt chèn đúng nội dung; khi xong KHÔNG xuất file video 4K MP4 mà chỉ đóng gói và xuất bộ Project Adobe Premiere Pro (phương án 1: giữ S-Log3 kèm LUT .cube + ProRes 4444 Alpha + bảo toàn 100% điểm cắt A-roll gốc) vào thư mục chứa A-roll/XML đầu vào.
 ```
 
 ---
@@ -77,4 +78,14 @@ Làm đúng quy trình 3 cổng duyệt (Brief/EDL -> Storyboard -> Studio Previ
 - Kịch bản: "F:\Thu-muc\kich-ban.docx"
 - Thư mục asset khuyến mãi: "F:\Thu-muc\assets-khuyen-mai\"
 Trích tông màu chủ đạo từ chính asset khuyến mãi, Talking Head gọn nhẹ không che mặt, thân Voice-Off phân tầng (Lớp A/Tầng 1 B-Roll & banner/báo chí sạch 65%–82% object-fit: contain + tô vàng highlight đúng đoạn ưu đãi liên quan theo voice; Lớp B/Tầng 2 Full Motion Hybrid 2.5D + Rigged SVG + tự sinh bản vẽ PNG tách nền sống động Living Idle & SVG tương tác; Lớp C sản phẩm tách nền Living Idle + Camera 2.5D), svgOrigin & @font-face trong sub-comp, đi qua 3 cổng duyệt và chỉ xuất duy nhất 1 file MP4 về lại đúng thư mục chứa video gốc bằng tối đa phần cứng (--workers 8).
+```
+
+---
+
+## MẪU 8 (Gọn): Kể Chuyện Ẩn Dụ Nền Tối Điểm Vàng (`motion-dark-story`)
+
+```text
+Áp dụng skill `motion-dark-story` để dựng video kể chuyện ẩn dụ 9:16 phong cách Dark-Gold Storytelling:
+- Đầu vào (Voice / Video / Kịch bản): "F:\Thu-muc\voice-hoac-video.mp4"
+Làm đúng quy trình 3 cổng duyệt (Brief -> Storyboard PNG -> Studio Preview), nền #12100E, ánh sáng SVG gradient (0 blur, 0 mix-blend-mode), nhân vật 2D Rigged SVG viền vàng #E5A93C, phụ đề Lora tô vàng khớp từng cụm thoại Whisper, tuân thủ TikTok Safe Zone, svgOrigin & @font-face trong sub-comp, tận dụng GPU/CPU (--workers 8) và chỉ xuất duy nhất 1 file MP4 về lại đúng thư mục chứa file đầu vào.
 ```

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dark-Gold Storytelling — Showcase Giao Diện 9:16</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=JetBrains+Mono:wght@700;800&family=Lora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --obsidian: #12100E;
+        --walnut: #1B1713;
+        --umber: #26201A;
+        --cream: #F5F0E6;
+        --gold: #E5A93C;
+        --gold-bright: #F2C14E;
+        --parchment: #EAE2CE;
+        --bronze: #3B2808;
+        --coral: #E56B55;
+        --sand: #C7BEB0;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: #0A0907;
+        color: var(--cream);
+        font-family: "Be Vietnam Pro", sans-serif;
+        padding: 40px 28px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+      }
+      .hdr {
+        text-align: center;
+        max-width: 1120px;
+      }
+      .hdr h1 {
+        font-family: "Lora", serif;
+        font-size: 34px;
+        color: var(--gold);
+        margin-bottom: 8px;
+      }
+      .hdr p {
+        color: var(--sand);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 340px);
+        gap: 24px;
+      }
+      .card {
+        width: 340px;
+        height: 604px;
+        background: var(--obsidian);
+        border: 2px solid rgba(229, 169, 60, 0.32);
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .tag-top {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: #1D1813;
+        border: 1.5px solid var(--gold);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--gold);
+        z-index: 4;
+      }
+      .cap-box {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        bottom: 84px;
+        background: rgba(18, 16, 14, 0.88);
+        border: 1.5px solid rgba(229, 169, 60, 0.25);
+        border-radius: 12px;
+        padding: 10px 14px;
+        text-align: center;
+        font-family: "Lora", serif;
+        font-weight: 700;
+        font-size: 17px;
+        line-height: 1.35;
+        color: var(--cream);
+        z-index: 5;
+      }
+      .cap-box .g { color: var(--gold); }
+      .cap-box .c { color: var(--coral); }
+      .footer-meta {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        font-size: 12px;
+        color: var(--sand);
+        text-align: center;
+        z-index: 5;
+      }
+      svg.scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hdr">
+      <h1>Dark-Gold Storytelling (9:16) — Bộ Giao Diện Kể Chuyện Ẩn Dụ</h1>
+      <p>Nền đêm #12100E · Ánh đèn SVG Gradient (0 blur) · Nhân vật trắng viền vàng #E5A93C · Phụ đề Lora chuẩn dấu tiếng Việt</p>
+    </div>
+
+    <div class="grid">
+      <!-- Khung 1 -->
+      <div class="card">
+        <span class="tag-top">KHUNG 1 • NGÀY 1 → 67</span>
+        <svg class="scene" viewBox="0 0 340 604">
+          <defs>
+            <linearGradient id="spot1" x1="0.5" y1="0" x2="0.5" y2="1">
+              <stop offset="0%" stop-color="#E5A93C" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#E5A93C" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="rice1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#EFE6CF"/>
+              <stop offset="100%" stop-color="#766850"/>
+            </linearGradient>
+          </defs>
+          <rect width="340" height="604" fill="#12100E"/>
+          <rect x="0" y="420" width="340" height="184" fill="#1B1713"/>
+          <rect x="235" y="75" width="75" height="90" rx="6" fill="#162133" stroke="#3A3126" stroke-width="3"/>
+          <circle cx="285" cy="105" r="14" fill="#F5F0E6"/>
+          <circle cx="290" cy="102" r="12" fill="#162133"/>
+          <polygon points="170,42 52,425 288,425" fill="url(#spot1)"/>
+          <polygon points="148,46 192,46 182,30 158,30" fill="#2A2218" stroke="#E5A93C" stroke-width="1.5"/>
+          <rect x="225" y="34" width="94" height="30" rx="10" fill="#1D1813" stroke="#E5A93C" stroke-width="1.5"/>
+          <text x="272" y="54" text-anchor="middle" fill="#E5A93C" font-family="Lora, serif" font-weight="700" font-size="13">NGÀY 67</text>
+          <!-- Glass jar + lowered rice -->
+          <rect x="92" y="185" width="156" height="235" rx="12" fill="rgba(255,255,255,0.03)" stroke="#A79B86" stroke-width="2"/>
+          <rect x="95" y="300" width="150" height="118" rx="8" fill="url(#rice1)"/>
+          <ellipse cx="170" cy="300" rx="75" ry="12" fill="#F5EEDB"/>
+          <!-- Ghost rat at top -->
+          <g opacity="0.25">
+            <ellipse cx="170" cy="180" rx="18" ry="24" fill="#F5F0E6"/>
+            <circle cx="178" cy="152" r="13" fill="#F5F0E6"/>
+          </g>
+          <!-- Real rat lower -->
+          <ellipse cx="170" cy="272" rx="20" ry="26" fill="#F5F0E6" stroke="#E5A93C" stroke-width="2.5"/>
+          <circle cx="179" cy="242" r="14" fill="#F5F0E6" stroke="#E5A93C" stroke-width="2.5"/>
+          <circle cx="168" cy="233" r="7" fill="#F5F0E6" stroke="#E5A93C" stroke-width="2"/>
+          <!-- Plaque -->
+          <rect x="108" y="210" width="84" height="26" rx="8" fill="#EAE2CE" stroke="#C8922A" stroke-width="2"/>
+          <text x="150" y="228" text-anchor="middle" fill="#3B2808" font-family="Lora, serif" font-weight="700" font-size="13">HŨ GẠO</text>
+        </svg>
+        <div class="cap-box">Thoát ra từ <span class="g">một bước dễ</span> thành cú nhảy bất khả thi</div>
+        <div class="footer-meta">Ẩn dụ mức gạo tụt dần &amp; bóng ma quá khứ</div>
+      </div>
+
+      <!-- Khung 2 -->
+      <div class="card">
+        <span class="tag-top">KHUNG 2 • VÙNG AN TOÀN</span>
+        <svg class="scene" viewBox="0 0 340 604">
+          <defs>
+            <linearGradient id="spot2" x1="0.5" y1="0" x2="0.5" y2="1">
+              <stop offset="0%" stop-color="#E5A93C" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#E5A93C" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="340" height="604" fill="#12100E"/>
+          <rect x="0" y="410" width="340" height="194" fill="#1B1713"/>
+          <polygon points="170,35 30,420 310,420" fill="url(#spot2)"/>
+          <!-- Plaque -->
+          <rect x="75" y="138" width="190" height="34" rx="10" fill="#EAE2CE" stroke="#C8922A" stroke-width="2"/>
+          <text x="170" y="160" text-anchor="middle" fill="#3B2808" font-family="Lora, serif" font-weight="700" font-size="14">VÙNG AN TOÀN</text>
+          <!-- Sofa inside jar -->
+          <rect x="64" y="268" width="212" height="72" rx="14" fill="#46283D" stroke="#261320" stroke-width="2"/>
+          <rect x="52" y="216" width="236" height="130" rx="18" fill="rgba(255,255,255,0.03)" stroke="#C7BEB0" stroke-width="2"/>
+          <!-- Cobweb lines -->
+          <path d="M54,225 L95,225 M54,225 L82,258 M54,225 L54,272" stroke="#C7BEB0" stroke-width="1.2" opacity="0.5"/>
+          <path d="M286,225 L245,225 M286,225 L258,258 M286,225 L286,272" stroke="#C7BEB0" stroke-width="1.2" opacity="0.5"/>
+          <!-- Stick figure scrolling phone -->
+          <circle cx="166" cy="244" r="17" fill="#F5F0E6" stroke="#E5A93C" stroke-width="2.5"/>
+          <path d="M166,261 L162,302 L195,302 L195,335" fill="none" stroke="#F5F0E6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="180" y="248" width="12" height="20" rx="3" fill="#D8ECFF" stroke="#E5A93C" stroke-width="1.5"/>
+        </svg>
+        <div class="cap-box">Chỗ nghỉ <span class="g">êm ái</span>, nhưng là nơi <span class="c">tệ nhất</span> để ở lại</div>
+        <div class="footer-meta">Lồng kính vô hình &amp; mạng nhện SVG</div>
+      </div>
+
+      <!-- Khung 3 -->
+      <div class="card">
+        <span class="tag-top">KHUNG 3 • +1% MỖI NGÀY</span>
+        <svg class="scene" viewBox="0 0 340 604">
+          <defs>
+            <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E2028"/>
+              <stop offset="65%" stop-color="#6B4C24"/>
+              <stop offset="100%" stop-color="#1A1510"/>
+            </linearGradient>
+          </defs>
+          <rect width="340" height="604" fill="url(#dawn)"/>
+          <circle cx="240" cy="340" r="36" fill="#F2C14E" opacity="0.88"/>
+          <rect x="0" y="340" width="340" height="264" fill="#181410"/>
+          <text x="170" y="105" text-anchor="middle" fill="#F2C14E" font-family="JetBrains Mono, monospace" font-weight="800" font-size="38">+1%</text>
+          <rect x="92" y="122" width="156" height="28" rx="999" fill="#1D1813" stroke="#E5A93C" stroke-width="1.5"/>
+          <text x="170" y="141" text-anchor="middle" fill="#F5F0E6" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="12">CHẠY BỘ SÁNG SỚM</text>
+          <!-- Whiteboard preview -->
+          <rect x="44" y="176" width="252" height="122" rx="14" fill="#EAE2CE" stroke="#C8922A" stroke-width="2.5"/>
+          <path d="M72,272 L120,256 L168,248 L218,220 L268,196" fill="none" stroke="#E5A93C" stroke-width="4" stroke-linecap="round"/>
+          <!-- Running figure -->
+          <circle cx="160" cy="330" r="16" fill="#F5F0E6" stroke="#E5A93C" stroke-width="2.5"/>
+          <path d="M160,346 L156,386 L136,416 M156,386 L182,412" fill="none" stroke="#F5F0E6" stroke-width="9" stroke-linecap="round"/>
+          <path d="M158,358 L184,344 M158,358 L136,374" fill="none" stroke="#F5F0E6" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+        <div class="cap-box">Làm điều giúp bạn <span class="g">tốt hơn 1%</span> so với hôm qua</div>
+        <div class="footer-meta">Montage hành động &amp; biểu đồ tự vẽ</div>
+      </div>
+
+      <!-- Khung 4 -->
+      <div class="card">
+        <span class="tag-top">KHUNG 4 • BỨT PHÁ &amp; CTA</span>
+        <svg class="scene" viewBox="0 0 340 604">
+          <rect width="340" height="604" fill="#12100E"/>
+          <!-- Sunburst rays -->
+          <g opacity="0.16" fill="#F2C14E">
+            <polygon points="170,270 60,40 120,40"/>
+            <polygon points="170,270 220,40 280,40"/>
+            <polygon points="170,270 340,150 340,210"/>
+            <polygon points="170,270 0,150 0,210"/>
+          </g>
+          <!-- End Card -->
+          <rect x="34" y="185" width="272" height="132" rx="18" fill="#1A1510" stroke="#E5A93C" stroke-width="2"/>
+          <circle cx="80" cy="251" r="28" fill="#12100E" stroke="#E5A93C" stroke-width="2"/>
+          <!-- Inline SVG Crown -->
+          <path d="M68,258 L71,244 L80,251 L89,244 L92,258 Z" fill="#F2C14E"/>
+          <text x="122" y="236" fill="#F5F0E6" font-family="Lora, serif" font-weight="700" font-size="14">Kể Chuyện Ẩn Dụ</text>
+          <rect x="122" y="252" width="150" height="36" rx="999" fill="#E5A93C"/>
+          <text x="184" y="275" text-anchor="middle" fill="#12100E" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="13">Đang theo dõi</text>
+          <!-- Inline SVG Checkmark -->
+          <path d="M244,270 L249,275 L258,264" fill="none" stroke="#12100E" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="cap-box">Theo dõi để xem thêm <span class="g">những câu chuyện</span> giúp bạn bước ra</div>
+        <div class="footer-meta">End-Card + Con trỏ SVG bấm Theo dõi</div>
+      </div>
+    </div>
+  </body>
+</html>
