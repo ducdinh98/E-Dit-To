@@ -1,0 +1,131 @@
+# Mẫu Câu Chuyên Dụng (Mẫu 5B): Documentary YouTube `16:9 @ 60fps` Kết Hợp Vẽ Minh Hoạ Kể Chuyện `creative-mode` (+ Tuỳ Chọn `9:16`)
+
+> **Hướng dẫn sử dụng:** Đây là phiên bản nâng cấp của **MẪU 5 (Video Documentary YouTube)** kết hợp trực tiếp động cơ **Vẽ Minh Hoạ Kể Chuyện Neo-Brutalist `creative-mode`** (`character-puppet-rig` + `motion-design` + tách nền sprite đa tư thế `extract-cm-illustrations.py` + nhân vật 2D giàn xương 3 lớp `svgOrigin: '0 0'`).
+> - Phù hợp cho video tài liệu, giải thích chuyên sâu, phóng sự kinh tế/công nghệ/tâm lý/lịch sử cần xen kẽ **B-Roll/Báo chí thật đã xác minh** với **những phân đoạn được vẽ minh hoạ hoạt hình sống động bám sát từng câu thoại**.
+> - Tuân thủ 100% quy tắc lưu trữ dự án tại `D:\Youtube HDD\<ten-du-an>\` và cache tại `D:\cache`.
+>
+> *Chọn 1 trong 3 bản dưới đây (Phương án A, Phương án B, hoặc Bản Đầy Đủ Độc Lập), thay đường dẫn thực tế rồi chạy.*
+
+---
+
+## PHƯƠNG ÁN A (Gọn — `e-dit-to-motion` + `character-puppet-rig` + `motion-design`)
+
+```text
+Áp dụng đồng thời các skill `e-dit-to-motion` (chế độ `mode-5-documentary`), `character-puppet-rig` và `motion-design` để dựng video Documentary 16:9 @ 60fps kết hợp vẽ minh hoạ kể chuyện Creative Mode:
+- Kịch bản: "D:\Youtube HDD\ten-du-an\kich-ban.docx"
+- Voice gốc: "D:\Youtube HDD\ten-du-an\voice.wav"
+- Tỷ lệ đoạn vẽ minh hoạ kể chuyện gợi ý: [20%–35% / theo đúng các đoạn ẩn dụ, tái hiện & giải thích trong kịch bản]
+- Làm thêm phiên bản dọc 9:16 TikTok/Reels/Shorts (cắt đoạn kêu gọi link sản phẩm & Outro): [Không / Có]
+Đọc kỹ `LESSONS_LEARNED.md` và `FRAME.md` trước khi thực hiện. Đối chiếu voice thực tế cấp cụm từ bằng Whisper (`D:\cache\whisper`), xuất `B_ROLL_SHEET.md` (phân tách rõ 3 lớp: Tầng 1 B-Roll/Báo chí sạch 65%–82% object-fit: contain + tô vàng highlight theo voice; Tầng 2A 60+ Nhóm Ẩn Dụ SVG + chủ động gợi ý thêm 2–4 ẩn dụ/mô-đun SVG tương tác mới theo chủ đề, trộn mới + cũ và cập nhật vào FRAME.md & SKILL.md; Tầng 2B Minh Hoạ Kể Chuyện 2.5D Cel-Shaded `creative-mode` kèm danh sách nhân vật/tư thế/đạo cụ cần vẽ, tối giản chữ 6–12 từ/cảnh) duyệt trước, rồi đi qua đủ 3 cổng duyệt (Brief -> Storyboard PNG -> Studio Preview). Với các đoạn vẽ minh hoạ: CẤM vẽ thô MS-Paint; sinh sprite/đạo cụ nền #FFFFFF nét mực #0F0F0F dày 6–8px đổ khối cel-shaded 2 tầng 0 chữ bằng `image-generator`, tách nền khử viền trắng bằng `extract-cm-illustrations.py` và kiểm chứng `illos_qa.png` trên 2 nền `#EFE9D9` & `#136636` trước khi code; nhân vật 2D dùng giàn xương 3 lớp (`shadow #C8BFA8 + ink #0F0F0F + body`), bắt buộc `svgOrigin: '0 0'` ở `t=0`, đúng dấu góc tay giơ cao, gắn Sân khấu 2.5D 5 tầng + 8 Living Idles + 24+ mô-đun SVG tương tác + 7 Camera 2.5D + Disney 60fps, `<clipPath>` & pill `rx=ry=height/2`, 0 CSS `blur`/`drop-shadow`/`mix-blend-mode`, `hyperframes check --browser-gpu` 0/0 + snapshot từng tư thế, tận dụng GPU (`--workers 8 --sdr --fps 60`) và chỉ xuất duy nhất 1 file MP4 (mỗi bản) vào đúng thư mục chứa voice gốc.
+```
+
+---
+
+## PHƯƠNG ÁN B (Gọn — Skill Độc Lập `motion-documentary` + `character-puppet-rig` + `motion-design`)
+
+```text
+Áp dụng đồng thời các skill `motion-documentary`, `character-puppet-rig` và `motion-design` để dựng video Documentary 16:9 @ 60fps kết hợp vẽ minh hoạ kể chuyện Creative Mode:
+- Kịch bản: "D:\Youtube HDD\ten-du-an\kich-ban.docx"
+- Voice gốc: "D:\Youtube HDD\ten-du-an\voice.wav"
+- Tỷ lệ đoạn vẽ minh hoạ kể chuyện gợi ý: [20%–35% / theo đúng các đoạn ẩn dụ, tái hiện & giải thích trong kịch bản]
+- Làm thêm phiên bản dọc 9:16 TikTok/Reels/Shorts (cắt đoạn kêu gọi link sản phẩm & Outro): [Không / Có]
+Đọc kỹ `LESSONS_LEARNED.md` và `FRAME.md` trước khi thực hiện. Đối chiếu voice thực tế cấp cụm từ bằng Whisper (`D:\cache\whisper`), xuất `B_ROLL_SHEET.md` (phân tách Tầng 1 B-Roll/Báo chí sạch + tô vàng highlight theo voice; Tầng 2A 60+ Nhóm Ẩn Dụ SVG + chủ động gợi ý thêm 2–4 ẩn dụ/mô-đun mới theo chủ đề, trộn mới + cũ và cập nhật vào FRAME.md & SKILL.md; Tầng 2B Minh Hoạ Kể Chuyện 2.5D Cel-Shaded Creative Mode ghi rõ tư thế/nhân vật/đạo cụ cần vẽ, tối giản chữ 6–12 từ/cảnh) duyệt trước, rồi qua đủ 3 cổng duyệt (Brief -> Storyboard PNG -> Studio Preview). Ở Tầng 2B: CẤM vẽ thô MS-Paint; sinh sprite/đạo cụ nền #FFFFFF nét mực #0F0F0F khép kín 0 chữ bằng `image-generator`, tách nền khử viền trắng & kiểm tra `illos_qa.png` trên 2 nền `#EFE9D9`/`#136636`; nhân vật 2D dùng giàn xương 3 lớp `svgOrigin: '0 0'`, đúng dấu góc tay giơ cao, gắn Sân khấu 2.5D 5 tầng + 8 Living Idles + 24+ mô-đun SVG tương tác + Disney 60fps + `<clipPath>` + SVG pill `rx=ry=height/2`, 0 CSS `blur`/`mix-blend-mode`, `hyperframes check --browser-gpu` 0/0 + snapshot kiểm chứng tư thế, render GPU (`--workers 8 --sdr --fps 60`) và chỉ xuất duy nhất 1 MP4 (mỗi bản) vào đúng thư mục chứa voice gốc.
+```
+
+---
+
+## BẢN ĐẦY ĐỦ CHI TIẾT (Standalone — Tự Chứa 100% Quy Tắc Không Cần Gọi Skill)
+
+```text
+Hãy thực hiện dự án video Documentary định dạng YouTube 16:9 (`1920x1080 @ 60fps`) kết hợp **Vẽ Minh Hoạ Kể Chuyện Phong Cách Neo-Brutalist `creative-mode`** từ:
+- **File kịch bản**: `"D:\Youtube HDD\ten-du-an\kich-ban.docx"`
+- **File thu âm giọng đọc (Voice gốc)**: `"D:\Youtube HDD\ten-du-an\voice.wav"`
+- **Tỷ lệ phân đoạn vẽ minh hoạ kể chuyện gợi ý**: `[20%–35% / toàn bộ các đoạn ẩn dụ, tái hiện sự kiện không có footage, giải thích cơ chế & hành vi con người]`
+- **Làm thêm phiên bản dọc 9:16 TikTok/Reels/Shorts (cắt đoạn kêu gọi link sản phẩm & Outro)**: `[Không / Có]`
+
+Bắt buộc đọc kỹ `.agents/skills/hyperframes-creative/frame-presets/creative-mode/FRAME.md`, `.agents/skills/character-puppet-rig/SKILL.md` và `LESSONS_LEARNED.md` ở thư mục gốc workspace trước khi thực hiện. Toàn bộ cache, model Whisper (`D:\cache\whisper`), trình duyệt tạm và frame cache render đặt tại `D:\cache` (tuyệt đối không lưu tạm sang ổ `C:`).
+
+---
+
+### I. NGUYÊN TẮC CỐT LÕI VỀ VOICE & KIỂM CHỨNG TƯ LIỆU DOCUMENTARY (BẮT BUỘC TUÂN THỦ 100%)
+1. **Lấy VOICE THỰC TẾ làm chuẩn tuyệt đối:** Tuyệt đối KHÔNG tự ý cắt lời, đổi thứ tự câu, tăng/giảm tốc độ đọc, viết lại nội dung hay tạo giọng AI thay thế nếu chưa được tôi đồng ý.
+2. **Phân biệt rõ 2 hệ Timecode trong toàn bộ dự án:**
+   - `VOICE IN–OUT`: Vị trí chèn hình trên timeline video của tôi (tính theo mốc giây thực tế của file voice).
+   - `SOURCE IN–OUT`: Khoảng thời gian cần cắt lấy ở trong video nguồn (VD: lấy từ `01:12.0` đến `01:20.5` của video YouTube gốc).
+3. **Xác minh thực tế & Không bịa đặt:**
+   - Mọi gợi ý ban đầu chỉ là đề xuất: bắt buộc phải bóc băng đối chiếu trực tiếp với file voice, kiểm tra trực tiếp video nguồn và căn lại điểm cắt chuẩn xác.
+   - Ưu tiên tư liệu đúng nhân vật, sự kiện, địa điểm, thời kỳ lịch sử. Video bổ sung ưu tiên YouTube có link thật và `SOURCE IN–OUT` rõ ràng. **TUYỆT ĐỐI KHÔNG bịa link, không bịa tiêu đề báo, không bịa số liệu hoặc cảnh quay.**
+   - Nếu lời đọc trong voice khác kịch bản hoặc có thông tin lệch: phải báo cáo đúng mốc `VOICE IN–OUT` để tôi quyết định. **TUYỆT ĐỐI KHÔNG âm thầm sửa chữ hiển thị trên hình trong khi vẫn giữ nguyên lời đọc gây mâu thuẫn giữa hình và tiếng.**
+
+---
+
+### II. GIAI ĐOẠN 1 — ĐỐI CHIẾU VOICE & KỊCH BẢN, TÌM NGUỒN VÀ XUẤT `B_ROLL_SHEET.md` DUYỆT TRƯỚC
+1. **Đồng bộ Kịch bản & Timestamp Voice cấp cụm từ (`VOICE IN–OUT` & `voice_words.json`):**
+   - Dùng `ffprobe` và Whisper (`D:\cache\whisper`) bóc băng ở cấp **word/phrase timestamp** để đối chiếu từng câu trong kịch bản với file voice thực tế, ghi nhận mọi chỗ đọc khác kịch bản (nếu có) và lưu mốc giây từng cụm từ để đồng bộ `t >= start_of_phrase + 0.05s`.
+2. **Phân bổ hợp lý 3 loại hình ảnh & Xuất bảng `B_ROLL_SHEET.md` (6 cột bắt buộc):**
+   - **Tầng 1 (B-Roll thật / Báo chí thật):** Ưu tiên số 1 cho tư liệu sự kiện, nhân vật, địa danh, bằng chứng báo chí có thật trên YouTube / báo chính thống.
+   - **Tầng 2A (`100% Full Motion` — `60+` Nhóm Ẩn Dụ Thị Giác & Mô-đun mới theo chủ đề):** Dùng cho số liệu so sánh, biểu đồ đường/cột, bản đồ, bảng điều tra nối dây đỏ, phễu dòng tiền, máy ép/bánh răng/két sắt/bể rò rỉ/Lab HUD/mạng nơ-ron/bàn cờ... (đồng thời **chủ động gợi ý thêm `2–4` ẩn dụ hoặc mô-đun SVG tương tác mới phù hợp chủ đề video**, trộn mới + cũ và lưu tích luỹ nhóm hay vào `FRAME.md` & `SKILL.md`).
+   - **Tầng 2B (`Minh Hoạ Kể Chuyện Creative Mode` — ĐỘNG CƠ VẼ HOẠT HÌNH 60fps):** Chủ động đánh dấu cho các phân đoạn:
+     + Câu chuyện ngụ ngôn / ẩn dụ mở đầu hoặc kết nối ý (`parable`, ví von);
+     + Tái hiện tình huống lịch sử/đời sống không có video thật (`historical / behavioral reenactment`);
+     + Tâm lý học, hành vi người tiêu dùng, cuộc đối thoại hay xung đột nhân vật khó diễn đạt bằng biểu đồ khô khan.
+   - Xuất `B_ROLL_SHEET.md` trong thư mục dự án gồm **6 cột**:
+     1. `STT & VOICE IN–OUT` (VD: `00:14.0 – 00:22.5`).
+     2. `Nội dung Voice thực tế & Cảnh báo lệch kịch bản (nếu có)`.
+     3. `Phân loại bản chất tư liệu`: `Video YouTube - Footage thật` / `Video YouTube - Mô hình 3D` / `Ảnh tư liệu thật` / `Tiêu đề bài báo thật` / `100% Full Motion (60+ Nhóm Ẩn Dụ / Mới Theo Chủ Đề)` / `Minh Hoạ Kể Chuyện (2.5D Cel-Shaded Creative Mode)`.
+     4. `Link nguồn đã xác minh (Tầng 1) hoặc Bộ Nhân Vật/Bối Cảnh (Tầng 2B)`.
+     5. `SOURCE IN–OUT trên Video nguồn` (hoặc mô tả diễn biến cảnh vẽ theo từng nhịp câu thoại).
+     6. `Phương án kết hợp Motion & Danh sách Asset/Tư thế cần sinh`: Ghi rõ Cách A / Cách B / Evidence Clipping / Tên nhóm trong `60+` Nhóm Ẩn Dụ (hoặc ẩn dụ/mô-đun mới đề xuất riêng cho chủ đề video), hoặc liệt kê cụ thể **ý tưởng ẩn dụ + các tư thế sprite cần vẽ + hành động nhân vật 2D** cho đoạn Minh Hoạ Kể Chuyện.
+3. **ĐIỂM DỪNG DUYỆT `B_ROLL_SHEET.md` (BẮT BUỘC):**
+   - Trình bày `B_ROLL_SHEET.md` và danh sách điểm lệch voice/kịch bản (nếu có) để tôi duyệt trước — **tuyệt đối chưa tải video hàng loạt hay sinh ảnh hàng loạt khi chưa duyệt.**
+
+---
+
+### III. GIAI ĐOẠN 2 — BỘ 6 NGUYÊN TẮC VÀNG ĐỂ HÌNH VẼ MINH HOẠ ĐẸP, TRỰC QUAN, BÁM SÁT NỘI DUNG (`60fps`)
+
+1. **Nguyên tắc 1 — Bám sát nội dung `1-1` & Tối Giản Chữ (`6–12` Từ / Khung Hình — `Show, Don't Write`):**
+   - Mỗi đoạn `Minh Hoạ Kể Chuyện` phải dịch trực tiếp ý nghĩa cốt lõi của câu nói thành **1 ẩn dụ thị giác hành động cụ thể** (nhân vật bước vào/thoát ra, đặt lên bàn cân, đổ đầy rồi cạn dần, mở cánh cửa, leo dốc `+1%`...), tuyệt đối KHÔNG vẽ ảnh minh hoạ chung chung đứng im, KHÔNG làm cảnh hộp chữ tĩnh, và **KHÔNG nhồi bullet list / hộp chữ tràn lan lên chi tiết**.
+   - Bố trí **nhân vật/hành động chính chiếm `70%–80%` trọng tâm sân khấu** theo kiến trúc **Sân khấu 2.5D 5 Tầng** (kèm `8` Living Idles, `24+` mô-đun SVG tương tác và `7` Camera 2.5D), tuân thủ **Squint Test** (`1` tiêu điểm lớn gấp `3–5×` chi tiết phụ), chừa **`35%–45%` khoảng thở** nền giấy kem `#EFE9D9`, giữ **tối đa `6–12` từ tổng/khung hình** (`1` tiêu đề/số liệu `2–5` từ + `0–2` chip `1–3` từ).
+
+2. **Nguyên tắc 2 — Cấm vẽ thô kiểu MS-Paint (`Ban MS-Paint Primitives`) & Tạo Hình `2.5D Cel-Shaded`:**
+   - **TUYỆT ĐỐI KHÔNG** tự vẽ máy móc, két sắt, thùng chứa, động vật, đồ vật phức tạp hay nội thất (ghế sofa, bàn làm việc, cây cối, xe cộ...) bằng vài thẻ `<ellipse>`, `<circle>`, `<rect>` thô cứng.
+   - Kết hợp nhuần nhuyễn **2 động cơ vẽ chuẩn**:
+     + **Động cơ A — Sprite & Đạo cụ `2.5D Cel-Shaded` (`image-generator`):** Sinh từng tư thế nhân vật/linh vật/đạo cụ riêng biệt trên **nền trắng tinh `#FFFFFF`** chừa biên rộng, **nét viền mực đen `#0F0F0F` dày `6–8px` khép kín 100%**, đổ khối sáng–tối 2 tầng cel-shading có chiều sâu isometric 3/4 trong bảng màu Neo-Brutalist (`#EFE9D9`, `#E4DCC4`, `#6E747C`, `#F06CA8`, `#F5C518`, `#E85A1F`, `#1F8A4C`, `#136636`), **0 gradient loang, 0 bóng mềm, 0 chữ thừa bên trong ảnh sinh ra**. Hỗ trợ **Multi-Pose Sprites** (`2–3` tư thế) & **Multi-Part Illustrated Rigs** (tách thân tĩnh + bộ phận xoay/dập/nhảy), khoá chặt nhận dạng giữa mọi file.
+     + **Động cơ B — Nhân vật Người 2D Giàn Xương 3 Lớp (`shadow + ink + body`):** Vẽ nhân vật tối giản bằng hệ 10 khớp xương phân cấp (`pelvis -> torso -> head + uarmL/R -> farmL/R + thighL/R -> shinL/R`) gồm 3 lớp chồng khít trong cùng `viewBox` `1:1` sân khấu: lớp 1 `shadow` (`#C8BFA8`, lệch `dx=+7, dy=+7`), lớp 2 `ink` (`#0F0F0F`, dày hơn thân `+10px` tạo viền mực liền mạch không lộ ranh giới khớp), lớp 3 `body` (thân `#FFFFFF` không viền, chi sau `#E4DCC4` tạo chiều sâu, tách riêng biểu cảm mắt mở/nhướng/nháy mắt và miệng cười/ngang cùng đạo cụ cầm tay).
+
+3. **Nguyên tắc 3 — Tách nền sạch tuyệt đối & Cổng kiểm định `illos_qa.png` bắt buộc:**
+   - Xử lý toàn bộ ảnh sinh từ `image-generator` qua script tách nền chuẩn (`scripts/extract-cm-illustrations.py`): đóng khe nét mực `< 5px` bằng `MORPH_CLOSE (5×5)` → flood-fill nền trắng bên ngoài từ 4 mép → loại bỏ các hốc trắng trung tính kín (`max(R,G,B)-min(R,G,B) < 10`, diện tích `> 450px` như khe gầm bàn/vòng đuôi cuộn) mà vẫn giữ nguyên màu kem ấm/ánh mắt bên trong → làm mượt biên 1–2px và kéo màu bán trong suốt về mực `#0F0F0F` để không dính viền trắng (halo).
+   - **BẮT BUỘC xuất `D:\cache\<proj>\illos_qa.png` ghép mọi sprite đã tách nền lên nền thử đôi (`#EFE9D9` kem + `#136636` xanh rừng) và mở kiểm tra trực tiếp bằng `read_file` trước khi đưa vào code cảnh.** Ảnh nào thủng ruột hoặc lem viền phải chỉnh/sinh lại ngay.
+
+4. **Nguyên tắc 4 — Giàn Xương Khớp Chính Xác (`svgOrigin: '0 0'`) & Hoạt Hoạ Disney `60fps`:**
+   - **CẤM TUYỆT ĐỐI `transformOrigin: '0px 0px'` trên SVG `<g>` xương khớp** (GSAP tính theo góc trên-trái `getBBox()`, làm lệch lìa thân khỏi hông khi xoay). Mọi thẻ `<g id="...-bone">` lồng trong `<g transform="translate(jx, jy)">` **BẮT BUỘC khởi tạo ở `t = 0` với `{ svgOrigin: '0 0' }`**. Thu gọn ổ khớp vai/hông `±3px`, thêm khớp tròn hông (`pelvisR`) và tâm cổ `(0, -120)`.
+   - **Đúng dấu góc SVG thuận chiều kim đồng hồ:** Chi hướng xuống `+y` quay góc **âm** sang phải (`+x`), góc **dương** sang trái (`-x`); lưng hướng lên `-y` quay góc **dương** nghiêng phải (`+x`). Vì vậy tư thế giơ hai tay nâng tạ / ăn mừng hình chữ V bắt buộc **`uarm-l` dương (`+135°..+146°`)** và **`uarm-r` âm (`-135°..-146°`)** để tay mở rộng, không bắt chéo qua đầu.
+   - Áp dụng đầy đủ nguyên lý **Disney (`motion-design`) ở `60fps`**: Anticipation (nhún gối trước khi bật), Squash & Stretch (neo gót/chân `transformOrigin: 50% 90%`), quỹ đạo parabol + hạt văng khi tiếp đất (`elastic.out(1, 0.5)`), `Living Idle` (thở, nhấp nháy mắt, bay nhẹ), chu kỳ chạy/đi bộ hình sin ngược pha tay-chân, **tách hộp/lọ kính thành 2 lớp (sau & trước nhân vật)** để nhân vật ngồi bên trong và trèo qua thành hộp thật, và luôn dùng `<clipPath>` cắt gọn mọi chi tiết trượt ngang/dọc (sóng, dải mực, vạch kẻ đường, cột mực tăng giảm) không tràn ra khỏi khung bo góc.
+
+5. **Nguyên tắc 5 — Mỹ thuật `Creative Mode`, Bố Cục Phân Tầng Sạch, Tiếng Việt & Tối Ưu GPU Fast-Capture:**
+   - **Mỹ thuật Creative Mode:** Nền giấy kem `#EFE9D9` (nền phụ `#E4DCC4`) kèm lưới kỹ thuật `64×64px` và 4 góc bo khung mực đen `#0F0F0F` (`rx: 14px`, **KHÔNG** vẽ thanh `.cm-topbar` / `.cm-footer`); riêng cảnh kết cuối dùng nền xanh rừng thẫm `#136636` lưới kem. Viền mực `#0F0F0F` dày `4px–6px`, tối đa `2–3` màu nhấn/cảnh (`#1F8A4C`/`#136636`, `#F06CA8`, `#E85A1F`/`#B83B0B`, `#F5C518`), mỗi khung hình chỉ có **tối đa `1` khối tiêu điểm đổ bóng cứng cam `#E85A1F`**.
+   - **Bo góc đúng chuẩn trên cả CSS & SVG:** Khung lớn/B-roll/hũ/bảng (`border-radius / rx: 18px–24px`), thẻ nhỏ (`12px–16px`). **Riêng thẻ pill vẽ bằng `<rect>` trong SVG bắt buộc ghi rõ `rx = ry = height / 2` (CẤM `rx="999"` trên SVG `<rect>` vì dễ méo thành hình elip bầu dục).**
+   - **Tối ưu GPU Fast-Capture:** Tuyệt đối **0 CSS `filter: blur(...)`, 0 CSS `drop-shadow(...)`, 0 CSS `mix-blend-mode`** (với highlight bài báo trên nền sáng, nướng sẵn lát multiply bằng PIL hoặc giữ thuần hình học SVG để `drawelement capture · hardware gpu` đạt tốc độ tối đa `~60s/phút video`).
+   - **Phân tầng sạch Tầng 1 (B-Roll / Báo chí):** Video/Báo chí chiếm `65%–82%` khung `16:9` (bo góc `18px–24px`), giữ trọn chủ thể, tối đa `1–2` pill gọn ở góc ngoài; **Báo chí/Tweet chữ ngang** phải `object-fit: contain`, cấm crop mất chữ hai mép, cấm đè sticker/nhân vật lên mặt báo, footer tách riêng bên dưới, **quét vệt highlight vàng (`#F5C518`)** đúng dòng tiêu đề/số liệu nhắc tới trong voice (đo toạ độ chuẩn bằng `read_file`).
+   - **Tiếng Việt & Sạch Metadata:** Nạp `@font-face` `Be Vietnam Pro` (`600–900`, `line-height: 1.14–1.20`, đủ khoảng hở dấu mũ `Ể, Ằ, Ấ, Ứ, Ộ`) và `JetBrains Mono` (`700–800`) ngay trong `<template><style>` của từng sub-composition & `index.html`; cấm toàn bộ Unicode emoji (`✓`, `⚡`, `🇻🇳` — vẽ bằng inline `<svg>`); cấm in chữ kỹ thuật (`SHOT #`, `ARCHIVE`, `EVIDENCE`, `FULL MOTION`, `CÁCH A/B`) lên khung hình; 100% chữ đạt tương phản WCAG AA (`#136636`, `#B83B0B`).
+
+6. **Nguyên tắc 6 — Đồng bộ theo `voice_words.json`, SFX Dịu & Quy Trình Duyệt 3 Cổng Bắt Buộc:**
+   - **Đồng bộ chặt theo voice (Cấm front-loading):** Mọi sprite, mũi tên, nhãn, đường biểu đồ, hành động nhân vật chỉ kích hoạt tại `t >= start_of_phrase + 0.05s`. SFX cắt khoảng lặng dưới `-38dB` (`4ms` fade-in), âm lượng mềm `0.07–0.24` (`thump ~0.07`, `whoosh ~0.08–0.09`, `click/pop ~0.16`, `chime ~0.22`), `preload="auto"` cho SFX.
+   - **Quy trình 3 Cổng Duyệt (Cấm nhảy cóc render MP4):**
+     + **Cổng 1:** Tải/cắt B-Roll YouTube (`SOURCE IN–OUT` -> NVENC keyframe 30 đều chống `sparse keyframes`), trích xuất & kiểm tra `illos_qa.png`, chốt `BRIEF.md` chi tiết rồi **DỪNG** chờ duyệt.
+     + **Cổng 2:** Dựng `boards/storyboard.html`, `STORYBOARD.md` + **xuất kèm bộ ảnh PNG/JPG qua Chromium** để xem ngay và **DỪNG** chờ duyệt.
+     + **Cổng 3:** Code sub-compositions (`60fps`, `1` timeline `paused: true` / scene), chạy `sync-text.mjs --variables` (`100%`), chạy `npx --yes hyperframes@0.8.181 check --browser-gpu --timeout 15000` đạt **`0 lỗi / 0 cảnh báo`** (kèm `100%` WCAG AA), **chụp snapshot kiểm tra mọi tư thế nhân vật vẽ minh hoạ + settled frame + vị trí highlight báo chí bằng `read_file`**, mở Studio Preview (`http://localhost:4310`), rồi **CHỈ RENDER 1 FILE MP4 CUỐI CÙNG** sau khi tôi xác nhận.
+
+---
+
+### IV. GIAI ĐOẠN 3 — RENDER `60fps` TỐI ĐA PHẦN CỨNG & TUỲ CHỌN BẢN DỌC `9:16`
+1. **Render bản `16:9 @ 60fps`:**
+   - Tạm đóng `hyperframes preview` (dọn `chrome-headless-shell` treo nếu có), chạy:
+     `npx --yes hyperframes@0.8.181 render "<projDir>" --output "<thu-muc-chua-voice>\<ten-final>.mp4" --fps 60 --quality delivery --sdr --gpu --browser-gpu --workers 8 --no-low-memory-mode --experimental-fast-capture --browser-timeout 120 --protocol-timeout 600000 --player-ready-timeout 120000 --frames-cache-dir "D:\cache\hf-render-cache"`
+   - Nếu video dài > 5 phút bật thêm `$env:HF_SEGMENTED_CAPTURE = "true"` + `--resume`; chỉ chuyển `--experimental-fast-capture=false --resume` nếu cảnh tối silhouette báo `suspect small frame`. Chỉ dùng `D:\cache\hf-out\` + `Move-Item` khi thư mục chứa voice là gốc ổ đĩa bị `EPERM: mkdir`.
+   - Xuất duy nhất `1` file MP4 vào đúng thư mục chứa voice gốc (0 bản sao trong `renders/`), kiểm chứng bằng `ffprobe`, `ffmpeg -af ebur128=peak=true` và lưới contact sheet vào `D:\cache` xem bằng `read_file`.
+2. **Nếu có yêu cầu xuất thêm bản dọc `9:16` (`1080×1920 @ 60fps` chuẩn TikTok / Reels / Shorts):**
+   - Cắt đoạn kêu gọi link sản phẩm & Outro; tái sử dụng `100%` B-Roll đã cắt, SFX, `cm_illos/`, `B_ROLL_SHEET.md` và `voice_words.json` qua **NTFS Directory Junction `assets/`**.
+   - B-Roll hành động dùng `object-fit: cover`; báo chí/chữ ngang dùng cửa sổ bo góc rộng `~95%` (`object-fit: contain`) kèm highlight vàng; giữ toàn bộ cảnh vẽ minh hoạ & `60+` Nhóm Ẩn Dụ (cùng ẩn dụ mới theo chủ đề) nằm gọn phía trên vùng phụ đề (`y <= 1300px`, né cột icon phải TikTok `x <= 880px`).
+   - Thêm `1` track phụ đề tiếng Việt chuẩn chính tả (hộp mực `#0F0F0F` viền kem `#EFE9D9` bóng cam `#E85A1F` hoặc hộp đen mờ, `Be Vietnam Pro` 800, tối đa `2` dòng, đặt tại vùng Safe Zone `y: 1320..1450px`, chỉ hiện hộp khi từ đầu tiên bắt đầu để không nháy hộp rỗng), duyệt Storyboard PNG `9:16` → `check` 0/0 → render `1` file MP4 `9:16` duy nhất về thư mục voice gốc (dùng chung `--frames-cache-dir`), kiểm chứng `ffprobe` + contact sheet và bật lại Preview.
+```

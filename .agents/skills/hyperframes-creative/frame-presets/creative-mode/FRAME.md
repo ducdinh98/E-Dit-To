@@ -222,7 +222,7 @@ Zero blur. Two depth devices only:
   - `16px–24px` (`0.85cqw–1.25cqw` @1920) on large motion frames, featured blocks, and B-roll video windows.
   - `12px–16px` (`0.65cqw–0.85cqw` @1920) on text cards, stat cells, badges, comparison tables, and meters.
 - **50%** on decorative circles, stamp inner ring, the meta dot.
-- **999px** on pill chips.
+- **999px** on CSS pill chips *(for SVG `<rect>` pills, always set explicit `rx = ry = height / 2` — never `rx="999"`, which stretches into an oval ellipse)*.
 - **Rotation** only at the fixed brand angles: badge −4deg, stamp −6deg.
 
 ## Components
@@ -242,40 +242,106 @@ Zero blur. Two depth devices only:
 
 > Recipe per plate: ground · container · composes · focal · chrome · accent · silence · Fixed/Free · density.
 > Authored at 1920×1080 or 1080×1920. Lean centered; vary the anchor; one idea per frame.
-> **MANDATORY VISUAL METAPHOR LAW (28 UNIVERSAL ARCHETYPES):** In motion videos, **at least 75%–85% of frames MUST use Code-Driven Illustrated & Interactive Archetypes (`Treatments 7–34` below)** built with `HTML + Inline SVG + CSS + GSAP`. Never chain pure-text frames; every concept, mechanism, comparison, pain point, data breakdown, or documentary narrative beat in the script must be translated into the best-fitting visual metaphor from the 28 universal archetypes below, occupying **50%–65% of the canvas**, with no two consecutive scenes repeating the same visual archetype.
+> **MANDATORY VISUAL METAPHOR LAW (`60+` ARCHETYPES & CONTINUOUS TOPIC EVOLUTION):** In motion videos, **at least 75%–85% of frames MUST use Code-Driven Illustrated & 2.5D Hybrid Archetypes (`#1–#60+` below)** built with **2.5D Cel-Shaded Editorial Illustrations + 5-Layer 2.5D Stage + Interactive Inline SVG + GSAP**. Never chain pure-text frames or raw MS-Paint geometric boxes; every concept, mechanism, comparison, pain point, data breakdown, or documentary narrative beat in the script must map to the best-fitting archetype across **7 Thematic Families (`#1–#60+`)**, occupying **70%–80%** of visual weight on Full Motion frames with **`35%–45%` breathing room**, **max `6–12` words total per frame**, and no two consecutive scenes repeating the same archetype.
 
-### Universal 28-Archetype Visual Metaphor Taxonomy (Select per Script Beat)
+### Universal `60+` Visual Metaphor Taxonomy (7 Thematic Families · `#1–#60`)
 
-| # | Archetype ID | Trigger in Script / Voiceover | Code-Driven Visual Mechanism (`Inline SVG + CSS + GSAP`) |
+> **Rule of `60+ → ∞` (Continuous Topic-Driven Evolution):** For every new video topic *(e.g. Social Media, Crypto/Stocks, E-commerce, Healthcare, Gaming, Psychology...)*, during Step 1 (`BRIEF.md` / `B_ROLL_SHEET.md`), the AI **MUST proactively invent and propose `2–4` brand-new domain-specific Visual Metaphors and/or Interactive SVG Overlay Modules** not yet in this catalog, blend **new + existing** metaphors so visuals never feel repetitive, and **append proven new archetypes (`#61, #62...`) / overlay modules (`#25, #26...`) right into this catalog and `e-dit-to-motion/SKILL.md`**.
+
+#### Họ 1 — Cơ Học, Máy Móc & Biến Đổi Vật Lý (`8 nhóm`)
+
+| # | Archetype ID | Trigger in Script / Voiceover | Code-Driven Visual Mechanism (`2.5D Cel-Shaded + Inline SVG + GSAP`) |
 |---|---|---|---|
-| **7** | `svg-pipeline-machine` | Quy trình, điều kiện lọc, các bước kiểm duyệt, phễu chuyển đổi | Băng tải + cổng quét (`scanner arches`), đường ống van đóng/mở, máy xử lý đóng dấu `ĐẠT ✓` / `LOẠI ✕`. |
-| **8** | `card-sorter-meter` | Phân loại danh sách (Ưu/Nhược, AI/Người, Nên/Không), chấm điểm rủi ro/hiệu quả | Xấp thẻ tự bay vào 2 cột hoặc ma trận 2×2, kết hợp thanh đo `Progress Bar` hoặc đồng hồ kim quay (`Radial Gauge / Speedometer`) tăng/giảm động. |
-| **9** | `svg-cross-section` | Cấu tạo bên trong sản phẩm/thiết bị, phân tầng tổ chức, tháp nhu cầu | Mặt cắt toà nhà nhiều tầng (có đèn chiếu), tia X-Ray quét linh kiện máy (`clip-path`), hoặc tháp `Pyramid`. |
-| **10** | `svg-dataviz-chart` | Số liệu thống kê, tăng trưởng/sụt giảm, thị phần, chấm điểm đa tiêu chí | Biểu đồ đường tự vẽ (`stroke-dashoffset`) & tách nhánh tô vùng chênh lệch, biểu đồ cột đua (`bar race`), biểu đồ mạng nhện 5–6 cạnh (`radar chart`). |
-| **11** | `balance-scale-vs` | So sánh 2 đối thủ, cân nhắc Lợi ích vs Chi phí, cú rơi giá / giảm giá sâu | Chiếc cân đĩa cơ học (`balance scale`) nghiêng theo quả cân, sàn đấu chia đôi `VS Split`, hoặc quả tạ kéo giá rơi từ đỉnh xuống đáy kèm thẻ Voucher cắt kéo. |
-| **12** | `constellation-flowchart` | Hệ sinh thái, kết nối đa công cụ, sơ đồ tư duy, luồng quyết định (`Nếu A → B`) | Nút trung tâm (`Hub`) phát xung năng lượng truyền qua cáp tới các vệ tinh (`Constellation`), hoặc sơ đồ cây (`Decision Flowchart`) tự vẽ nhánh & bật sáng kết quả. |
-| **13** | `ui-cursor-simulator` | Thao tác phần mềm/app, cài đặt máy, gõ lệnh AI (prompt), chỉnh sửa trực tiếp | Khung giao diện app/điện thoại bo góc nhẹ có con trỏ (`cursor`) tự di chuyển bấm nút, gõ câu lệnh (`typewriter`) và bung ra kết quả hoặc `Code Diff`. |
-| **14** | `spatial-timeline-domino` | Lộ trình nâng cấp (OS 15→16→17), các bước sự nghiệp, hiệu ứng dây chuyền | Bậc thang đi lên (`staircase`), trục thời gian cột mốc nảy lần lượt, hoặc chuỗi quân cờ Domino đổ liên hoàn. |
-| **15** | `geo-map-radar` | Thị trường địa lý, độ phủ sóng, xuất xứ, chuỗi cung ứng, định vị | Bản đồ vector (`SVG Map`) tô màu vùng, thả ghim (`pins`) nảy số liệu, đường bay nối các điểm (`dashed arc`), hoặc mặt phẳng quét `Radar Sweep` xoay tròn. |
-| **16** | `physics-stress-test` | Thông số phần cứng: kháng nước IP68/69, sạc nhanh, dung lượng pin, góc rộng camera, 120Hz | Tia nước bắn vào khiên chắn bật ngược ra (`IP69`), viên pin bơm đầy vạch năng lượng xanh + tia sét, chùm tia góc chụp camera mở rộng `75° → 100°` (`SVG wedge`). |
-| **17** | `overwhelm-to-clarity` | Nỗi đau quá tải thông tin/công việc, rối rắm chưa có giải pháp → dọn sạch tối giản | Hàng chục thẻ cảnh báo/icon vây kín giữa màn hình rồi bị đẩy văng ra ngoài (`clutter shove`), hoặc cuộn dây rối (`tangled paths`) kéo căng thành 1 đường thẳng. |
-| **18** | `evidence-clipping-receipt` | Trích dẫn báo chí, nghiên cứu khoa học, bình luận người dùng (MXH), hoá đơn chi phí | Mảnh báo/nghiên cứu ghim nghiêng bo góc nhẹ có bút dạ quang (`marker highlight`) tô đậm, hoặc tờ hoá đơn dài (`receipt`) cộng tổng tiền. |
-| **19** | `spatial-pan-stations` | Chuỗi cung ứng toàn cầu, hành trình lịch sử dài nhiều chặng, liên kết đa mắt xích | Mặt phẳng đại cảnh lớn gấp 3–4× màn hình gồm nhiều trạm nối với nhau; camera ảo trượt ngang/chéo từ trạm A → B → C đồng bộ theo lời đọc. |
-| **20** | `zoom-out-workspace-reveal` | Mở đầu gây tò mò từ chi tiết nhỏ rồi lật mở quy mô đế chế/hệ sinh thái khổng lồ | Mở đầu cận cảnh cực sát vào 1 linh kiện/con số/cửa hàng nhỏ, sau đó camera kéo lùi (zoom-out) mượt mà lộ ra nó chỉ là 1 góc nhỏ trong bức tranh toàn cảnh lớn. |
-| **21** | `transcript-scroll-artifact-reveal` | Bằng chứng pháp lý, điều khoản chữ nhỏ người dùng hay bỏ qua, danh sách dài hàng chục mục | Cuộn dọc qua một văn bản/báo cáo/hợp đồng dài rồi phanh gấp, phóng to (`pop-out`) kèm vệt dạ quang đúng dòng chữ/con số quyết định. |
-| **22** | `funnel-sankey-flow` | Cơ cấu giá thành, dòng tiền doanh thu → chi phí → lợi nhuận, tỷ lệ đào thải qua từng vòng | Dòng hạt đổ vào miệng phễu lớn bị chặn qua từng tầng lọc thu hẹp, hoặc sơ đồ Sankey tách nhánh dòng tiền to/nhỏ khác nhau chảy về từng hạng mục. |
-| **23** | `waffle-grid-proportion` | Thị phần, tỷ lệ người dùng, xác suất thống kê trực quan thay cho biểu đồ tròn | Mạng lưới `10×10` (`100` ô vuông/icon bo góc nhẹ) tự động quét sóng đổi màu đúng theo phần trăm (VD: 82 ô Cam `#E85A1F`, 18 ô Xám). |
-| **24** | `odometer-slot-ticker` | Khối tài sản tăng vọt, khoản lỗ kỷ lục, đếm ngược năm lịch sử, giá bán chốt cuối | Các bánh xe chữ số cuộn dọc tốc độ cao như công-tơ-mét/bảng điện tử chứng khoán trước khi khớp lệnh dừng khựng lại kèm rung nhẹ. |
-| **25** | `iceberg-surface-vs-depth` | Bóc tách sự thật ẩn sau bề nổi hào nhoáng, chi phí ẩn, quyền lực ngầm | Mặt cắt ngang mặt nước: phần nổi nhỏ phía trên hiển thị quảng cáo/bề nổi, camera trượt xuống dưới mặt nước lộ khối băng khổng lồ chứa sự thật ngầm. |
-| **26** | `split-wipe-loupe` | So sánh 2 thế hệ sản phẩm, đối chiếu Quảng cáo vs. Thực tế, soi chi tiết siêu nhỏ | Một thanh gạt dọc quét qua lại trên khung hình (hoặc thấu kính lúp tròn di chuyển), ngăn đôi phần Thế hệ cũ/Quảng cáo và Thế hệ mới/Thực tế. |
-| **27** | `exploded-layer-stack` | Giải phẫu phần cứng smartphone/laptop/bán dẫn, cấu trúc kiến trúc phần mềm đa lớp | Thân máy/khối hệ thống tách rời thành 3–4 lớp xếp chồng chéo (Kính → Màn hình → Chip → Pin) kèm đường chỉ dẫn (`leader lines`) ghim nhãn thông số từng lớp. |
-| **28** | `panel-edit-live-sync` | Mối quan hệ nhân quả trực tiếp ("Tăng thông số A thì B thay đổi ngay thế nào?") | Thanh trượt thông số bên trái kéo thay đổi giá trị (nhiệt độ, xung nhịp, ngân sách) làm biểu đồ/hình ảnh sản phẩm bên phải biến đổi trạng thái tức thì. |
-| **29** | `ticker-takeover-collision` | Cú Twist lật ngược vấn đề, Hook gây sốc, ra mắt sản phẩm "kẻ huỷ diệt phân khúc" | Các thẻ suy đoán đang xếp ở giữa bỗng bị khối nhân vật chính/câu trả lời lao mạnh từ cạnh màn hình vào **húc văng** sang một bên và độc chiếm trung tâm. |
-| **30** | `detective-evidence-board` | Phóng sự điều tra, thương vụ ngầm, gia tộc tài phiệt, cuộc chiến pháp lý (Mẫu 5 Documentary) | Các tấm thẻ ảnh nhân vật, công ty, địa điểm ghim lên bảng, sau đó các sợi dây đỏ/mũi tên SVG tự động vẽ nối A → B → C kèm nhãn mối quan hệ. |
-| **31** | `character-dossier-card` | Giới thiệu nhân vật lịch sử, CEO, "hồ sơ năng lực" của một dòng máy | Tập hồ sơ mở ra với khung ảnh bo góc nhẹ, mốc năm, 3–4 thanh chỉ số đặc trưng và con dấu đóng mạnh xuống góc thẻ (`NHÀ SÁNG LẬP`, `KẺ THÁCH THỨC`). |
-| **32** | `acquisition-tree-merge` | Lịch sử mở rộng đế chế, mua bán sáp nhập (M&A), phân nhánh dòng sản phẩm | Sơ đồ phân nhánh từ 1 công ty gốc ra các nhánh con, hoặc các thẻ công ty nhỏ bị kéo hút hợp nhất vào một khối tập đoàn mẹ lớn ở trung tâm. |
-| **33** | `fixed-anchor-cycle` | Thông điệp "Mọi thứ đều đổi thay, chỉ có 1 giá trị/thương hiệu cốt lõi đứng vững" | Một thẻ/biểu tượng duy nhất đứng bất động ở tâm màn hình trong suốt cả cảnh, trong khi bối cảnh thời gian hoặc đối thủ xoay vòng đổi liên tục xung quanh. |
-| **34** | `chat-debate-thread` | Giải đáp thắc mắc người xem, tái hiện cuộc tranh luận 2 luồng quan điểm trái chiều | Các khung bong bóng tin nhắn bo góc nhẹ nảy lên luân phiên bên trái và bên phải như cuộc đối đáp trực tiếp (Người dùng hỏi ↔ Chuyên gia, Phe khen ↔ Phe chê). |
+| **1** | `svg-pipeline-machine` | Quy trình, điều kiện lọc, các bước kiểm duyệt, phễu chuyển đổi | Băng tải + cổng quét (`scanner arches`), đường ống van đóng/mở, máy xử lý đóng dấu `ĐẠT ✓` / `LOẠI ✕`. |
+| **5** | `balance-scale-vs` | So sánh 2 đối thủ, Lợi ích vs Chi phí, rớt giá / giảm giá sâu | Cân đĩa cơ học nghiêng theo quả cân, sàn đấu `VS Split`, hoặc quả tạ kéo giá rơi + kéo cắt voucher. |
+| **10** | `physics-stress-test` | Kháng nước IP68/69, sạc nhanh, pin, góc rộng camera, 120Hz | Tia nước bật khỏi khiên, pin nạp đầy năng lượng + tia sét, chùm tia mở rộng góc (`75° → 100°`). |
+| **29** | `interlocking-gear-train` | Vận hành ăn khớp, tắc nghẽn dây chuyền, hiệu ứng đòn bẩy | 3–4 bánh răng SVG xoay ngược chiều chuẩn tỷ số truyền (`θ2 = -θ1 × R1/R2`, `svgOrigin`), kẹt chốt thép làm khựng cả hệ thống. |
+| **30** | `hydraulic-press-forge` | Áp lực cạnh tranh, ép biên lợi nhuận, rèn giũa sản phẩm | Trục khuỷu kéo piston ép bẹp khối mục tiêu (`Anchored Squash`), bắn tia lửa parabol + xì khói van + kim áp suất rung vùng đỏ. |
+| **31** | `newtons-cradle-momentum` | Phản ứng dây chuyền qua trung gian ("A đập vào B làm C văng") | Con lắc Newton 5 quả treo từ thanh ngang, truyền chớp sáng xung lực xuyên qua 3 quả giữa. |
+| **32** | `pendulum-metronome-swing` | Đảo chiều chu kỳ kinh tế, tâm lý dao động 2 thái cực | Quả lắc đồng hồ khổng lồ vung qua lại quanh tâm treo trên giữa 2 cực đối lập (`HƯNG PHẤN ↔ HOẢNG LOẠN`). |
+| **33** | `centrifuge-core-separator` | Lọc nhiễu, tách giá trị cốt lõi khỏi tạp chất / tin rác | Lồng quay ly tâm tốc độ cao văng các hạt rác/rủi ro ra vòng ngoài, giữ lại lõi tinh chất phát sáng ở tâm. |
+
+#### Họ 2 — Khoá, Bảo Mật, Bẫy Rủi Ro & Độ Bền Cấu Trúc (`5 nhóm`)
+
+| # | Archetype ID | Trigger in Script / Voiceover | Code-Driven Visual Mechanism (`2.5D Cel-Shaded + Inline SVG + GSAP`) |
+|---|---|---|---|
+| **34** | `vault-combination-lock` | Mở khoá bí mật, tính năng ẩn, bảo mật cấp cao | Két sắt 2.5D Cel-Shaded: đĩa mã xoay trái/phải chuẩn `svgOrigin`, từng chốt thép rút lùi mở cánh lộ lõi bảo vật. |
+| **35** | `shield-dome-deflector` | Tường lửa, chống lừa đảo, vượt giới hạn / vỡ giáp | Vòm khiên năng lượng 2 lớp chịu đựng hoặc nảy bật loạt mũi công kích, hoặc nứt gãy từng mảnh khi quá ngưỡng. |
+| **36** | `house-of-cards-jenga` | Mô hình bong bóng, nền móng mong manh, 1 mắt xích sụp cả đế chế | Tháp Jenga / lâu đài bài: rút đúng 1 khối nền làm tầng trên nghiêng rồi sụp đổ dây chuyền có micro-shake. |
+| **37** | `trojan-gift-unmask` | Chiêu trò khuyến mãi mồi, bẫy phí ẩn, "miễn phí" độc hại | Hộp quà ruy-băng nảy bật nắp tung ra dây xích móc câu hoặc hợp đồng chữ nhỏ còng tay. |
+| **38** | `time-bomb-fuse-countdown` | Rủi ro đếm ngược, deadline gấp, giải cứu phút chót | Sợi ngòi nổ rút ngắn kèm chớp tia lửa chạy dọc `path`, hoặc kéo cắt đúng sợi dây ngăn nổ phút chót. |
+
+#### Họ 3 — Tài Chính, Kinh Tế, Thị Trường & Dòng Giá Trị (`7 nhóm`)
+
+| # | Archetype ID | Trigger in Script / Voiceover | Code-Driven Visual Mechanism (`2.5D Cel-Shaded + Inline SVG + GSAP`) |
+|---|---|---|---|
+| **16** | `funnel-sankey-flow` | Cơ cấu giá thành, doanh thu → lợi nhuận, phễu lọc | Dòng hạt qua các tầng phễu thu hẹp hoặc sơ đồ Sankey tách nhánh dòng tiền to/nhỏ khác nhau. |
+| **18** | `odometer-slot-ticker` | Tài sản tăng vọt, kỷ lục, đếm ngược năm lịch sử, chốt giá | Bánh xe chữ số cuộn dọc tốc độ cao rồi hãm dừng khựng kèm rung nhẹ. |
+| **39** | `leaky-bucket-reservoir` | Thất thoát chi phí, khách rời bỏ (churn), vá lỗ hổng | Thùng chứa 2.5D + mực nước sóng sin: vòi rò xì tiền thành giọt rơi; lần lượt đóng miếng vá xanh đẩy mực nước lên `100%`. |
+| **40** | `tug-of-war-rope` | Giằng co thị phần, cuộc chiến định giá, kéo co quyền lực | Sợi dây thừng có nút cờ đỏ giữa hai phe kéo giật qua lại theo từng luận điểm tăng/giảm tỷ số. |
+| **41** | `magnet-polar-attraction` | Sức hút thương hiệu / hệ sinh thái hoặc đảo cực đuổi khách | Nam châm chữ U phóng sóng từ trường kéo đồng xu/người dùng bay cong vào cực hút, hoặc lật cực đẩy văng ra. |
+| **42** | `candlestick-shockwave-tape` | Biến động cổ phiếu, cú sập sàn, bốc hơi vốn hoá | Dãy nến xanh/đỏ tự dựng tuần tự kèm cú sét giáng nến đỏ khổng lồ làm rung bảng điện tử. |
+| **43** | `auction-gavel-pricetag` | Định giá sản phẩm, xé giá niêm yết, chốt deal bất ngờ | Búa đấu giá gõ xuống tạo vòng sóng xung kích (`ripple`), xé phăng mác giá cũ lộ giá mới bật lò xo. |
+
+#### Họ 4 — Quang Học, Tín Hiệu, Phòng Lab & Giải Phẫu Kỹ Thuật (`9 nhóm`)
+
+| # | Archetype ID | Trigger in Script / Voiceover | Code-Driven Visual Mechanism (`2.5D Cel-Shaded + Inline SVG + GSAP`) |
+|---|---|---|---|
+| **3** | `svg-cross-section` | Cấu tạo bên trong máy, toà nhà nhiều tầng, tháp nhu cầu | Mặt cắt toà nhà 3 tầng có đèn rọi tam giác tuần tự, hoặc mặt cắt phần cứng X-Ray pin/ống đồng tản nhiệt. |
+| **20** | `split-wipe-loupe` | So sánh 2 thế hệ, Quảng cáo vs. Thực tế, soi chi tiết | Thanh gạt dọc trước–sau quét qua lại trên khung hình hoặc thấu kính lúp tròn di chuyển. |
+| **21** | `exploded-layer-stack` | Giải phẫu linh kiện bán dẫn, kiến trúc phần mềm đa tầng | Thân máy tách rời 3–4 lớp xếp chéo (`Glass → OLED → SoC → Battery`) kèm `leader lines` ghim thông số. |
+| **22** | `panel-edit-live-sync` | Nhân quả trực tiếp ("Tăng A → B đổi ngay") | Thanh trượt thông số kéo thay đổi giá trị làm vật thể/biểu đồ bên cạnh biến đổi trạng thái tức thì. |
+| **44** | `oscilloscope-pulse-monitor` | Đo xung nhịp CPU, FPS chơi game, "nhịp tim" công ty | Màn hình Lab HUD (`#071426`) vẽ sóng xung liên tục + điểm sáng chạy đầu bút + báo động vượt ngưỡng. |
+| **45** | `prism-spectrum-split` | 1 nguyên nhân gốc tách thành 4–5 hệ quả / phân khúc | Tia sáng trắng đánh vào lăng kính tam giác khúc xạ tách thành 4–5 luồng màu phóng tới các thẻ kết quả. |
+| **46** | `microscope-petri-zoom` | Soi tiểu tiết vi mạch 3nm, điều khoản ẩn, bóc tách sâu | Kính lúp/khẩu độ từ tính dùng `clipPath` di chuyển số 8 qua lớp vỏ ngoài để soi lớp **Blueprint X-Ray** bên trong. |
+| **47** | `thermal-heatmap-scan` | Quá nhiệt CPU/pin, điểm nóng khủng hoảng, giải nhiệt | Quét thanh scan nhiệt biến vùng quá tải thành đốm đỏ nhấp nháy rồi luồng khí xanh thổi hạ về nhiệt chuẩn. |
+| **48** | `syringe-antidote-inject` | Gói cứu trợ tài chính, bản vá phần mềm, bơm năng lượng | Ống tiêm nhấn pít-tông bơm luồng chất lỏng xanh/vàng chảy dọc ống dẫn vào hệ thống đang cạn kiệt. |
+
+#### Họ 5 — Dữ Liệu, AI, Phần Mềm & Kiến Trúc Số (`9 nhóm`)
+
+| # | Archetype ID | Trigger in Script / Voiceover | Code-Driven Visual Mechanism (`2.5D Cel-Shaded + Inline SVG + GSAP`) |
+|---|---|---|---|
+| **2** | `card-sorter-meter` | Phân loại 2 cột (AI/Người, Nên/Không), chấm điểm rủi ro | Xấp thẻ bay qua cổng phân loại vào 2 cột, kết hợp `Progress Bar` hoặc đồng hồ kim quay tăng/giảm động. |
+| **4** | `svg-dataviz-chart` | Số liệu tăng trưởng/sụt giảm, thị phần, chấm điểm đa tiêu chí | Đồ thị đường `stroke-dashoffset`, vùng chênh lệch, bar race, hoặc radar chart kèm callout số liệu. |
+| **6** | `constellation-flowchart` | Hệ sinh thái, kết nối đa công cụ, sơ đồ cây quyết định | Hub phát xung truyền cáp tới các vệ tinh (`Constellation`) hoặc cây quyết định tự vẽ nhánh. |
+| **7** | `ui-cursor-simulator` | Thao tác app, gõ prompt AI, chỉnh sửa code / cấu hình | Khung giao diện có con trỏ click ripple, typewriter gõ lệnh và bung kết quả / `Code Diff`. |
+| **17** | `waffle-grid-proportion` | Thị phần, tỷ lệ người dùng, xác suất thống kê | Mạng lưới `10×10` (`100` ô bo góc nhẹ) quét sóng đổi màu đúng tỷ lệ %. |
+| **49** | `neural-synapse-network` | Cách AI suy luận, lan truyền thông tin, ma trận phức tạp | Mạng nơ-ron 3 lớp nhiều nút: hạt sáng chạy theo dây liên kết, hội tụ làm bùng sáng đầu ra cuối. |
+| **50** | `git-branch-timeline-fork` | Quyết định rẽ nhánh bước ngoặt, 2 kịch bản tương lai | Đường ray chính tách đôi thành Nhánh A (xanh) & Nhánh B (cam), chạy song song so sánh rồi nhập lại. |
+| **51** | `cloud-client-packet-loop` | Xử lý Cloud vs On-Device, độ trễ mạng `ms`, tường lửa | Gói tin rời điện thoại bay vòng cung lên đám mây, bật qua tường lửa hoặc rớt gói vì nghẽn. |
+| **52** | `tetris-block-packing` | Tối ưu ngân sách, sắp xếp cấu hình / dung lượng / bộ nhớ | Các khối đa giác bo góc rơi xuống, xoay `90°` khớp khít nhau lấp đầy `100%` khung chứa rồi sáng viền. |
+
+#### Họ 6 — Không Gian, Chiến Lược, Điều Hướng & Bàn Cờ (`9 nhóm`)
+
+| # | Archetype ID | Trigger in Script / Voiceover | Code-Driven Visual Mechanism (`2.5D Cel-Shaded + Inline SVG + GSAP`) |
+|---|---|---|---|
+| **8** | `spatial-timeline-domino` | Lộ trình nâng cấp (OS 15→16→17), sự nghiệp, hiệu ứng dây chuyền | Bậc thang đi lên, trục cột mốc nảy lần lượt hoặc chuỗi quân Domino đổ liên hoàn. |
+| **9** | `geo-map-radar` | Thị trường địa lý, độ phủ sóng, chuỗi cung ứng, định vị | Bản đồ SVG thả ghim nảy số, đường bay cong (`dashed arc`) và vòng quét `Radar Sweep`. |
+| **13** | `spatial-pan-stations` | Chuỗi cung ứng nhiều chặng, hành trình lịch sử dài | Đại cảnh rộng `3–4×` màn hình nối nhiều trạm; camera trượt mượt từ trạm A → B → C theo voice. |
+| **14** | `zoom-out-workspace-reveal` | Mở đầu cận nhỏ rồi lật mở quy mô đế chế khổng lồ | Bắt đầu macro `2.4×` ở 1 chi tiết nhỏ rồi camera pullback lộ toàn cảnh hệ sinh thái lớn. |
+| **27** | `fixed-anchor-cycle` | 1 giá trị cốt lõi đứng vững giữa vạn biến | 1 thẻ/chủ thể bất động ở tâm màn hình trong khi bối cảnh/đối thủ xoay vòng xung quanh. |
+| **53** | `chessboard-tactical-move` | Nước đi chiến lược, thế cờ kinh doanh, chiếu tướng đối thủ | Bàn cờ nghiêng `2.5D`: quân Mã nhảy chữ `L` qua hàng rào, hất văng quân địch và bật nhãn kết quả. |
+| **54** | `compass-gyro-wayfinder` | Định hướng giữa khủng hoảng, tìm kim chỉ nam đúng | Mặt la bàn nhiều vòng đồng tâm quay nhiễu loạn rồi hãm phanh khoá chặt hướng Bắc mục tiêu. |
+| **55** | `crossroads-signpost-choice` | Tư vấn chọn mua ("Nên chọn máy nào?"), ngã rẽ chiến lược | Trụ biển chỉ đường nhiều mũi tên bật theo nhóm nhu cầu, luồng hạt rẽ đúng hướng chọn. |
+| **56** | `lighthouse-fog-beam` | Soi sáng tin đồn mập mờ, định hướng thị trường bão tố | Ngọn hải đăng xoay chùm tia sáng hình nón rẽ tan lớp mây mù lộ rõ từng vật thể / sự thật phía sau. |
+
+#### Họ 7 — Tâm Lý, Truyền Thông, Điều Tra & Con Người (`13 nhóm`)
+
+| # | Archetype ID | Trigger in Script / Voiceover | Code-Driven Visual Mechanism (`2.5D Cel-Shaded + Inline SVG + GSAP`) |
+|---|---|---|---|
+| **11** | `overwhelm-to-clarity` | Quá tải thông tin/công việc → dọn sạch tối giản | Hàng chục thẻ vây kín bị đẩy văng ra ngoài, hoặc cuộn dây rối kéo căng thành 1 đường thẳng. |
+| **12** | `evidence-clipping-receipt` | Trích dẫn báo chí, nghiên cứu, bình luận MXH, hoá đơn | Mảnh báo ghim nghiêng + tô vàng dạ quang (`Yellow Highlighter Sweep`), hoặc cuộn hoá đơn cộng tổng. |
+| **15** | `transcript-scroll-artifact-reveal` | Bằng chứng pháp lý, điều khoản chữ nhỏ, danh sách dài | Cuộn dọc văn bản dài rồi phanh gấp phóng to kèm vệt dạ quang đúng dòng chữ quyết định. |
+| **19** | `iceberg-surface-vs-depth` | Bề nổi hào nhoáng vs sự thật ngầm bên dưới | Mặt cắt nước trượt xuống lộ khối băng khổng lồ bên dưới chứa sự thật ẩn. |
+| **23** | `ticker-takeover-collision` | Cú Twist lật ngược vấn đề, "kẻ huỷ diệt phân khúc" | Khối nhân vật chính lao mạnh từ cạnh màn hình húc văng các thẻ suy đoán và chiếm trung tâm. |
+| **24** | `detective-evidence-board` | Phóng sự điều tra, thương vụ ngầm, gia tộc, kiện tụng | Thẻ ảnh ghim bảng + sợi chỉ đỏ SVG tự vẽ nối A → B → C kèm nhãn quan hệ ngắn. |
+| **25** | `character-dossier-card` | Giới thiệu nhân vật lịch sử, CEO, hồ sơ năng lực dòng máy | Tập hồ sơ mở ra với mốc năm, thanh chỉ số và con dấu mực đóng mạnh nghiêng `-6°`. |
+| **26** | `acquisition-tree-merge` | Lịch sử mở rộng đế chế, M&A, phân nhánh dòng máy | Sơ đồ phân nhánh từ công ty gốc hoặc kéo hút nhiều thẻ nhỏ hợp nhất vào tập đoàn mẹ. |
+| **28** | `chat-debate-thread` | Giải đáp thắc mắc người xem, tranh luận 2 luồng quan điểm | Bong bóng tin nhắn nảy luân phiên trái ↔ phải theo giọng đọc. |
+| **57** | `megaphone-ripple-echo` | Tin đồn lan truyền, chiến dịch viral, sức ép dư luận | Loa phóng thanh giật nảy (`scale + rotation`) bắn sóng âm đồng tâm lan toả biểu tượng tin tức. |
+| **58** | `puppet-strings-control` | Thao túng tâm lý, AI điều khiển, thế lực giật dây | Thanh chữ thập gỗ phía trên nghiêng lắc kéo căng 4 dây nối điều khiển con rối/khối bên dưới. |
+| **59** | `comfort-jar-breakout` | Thoát vùng an toàn, vượt ngưỡng giới hạn, bứt phá định kiến | Hũ thuỷ tinh **2 lớp trước–sau**: nhân vật lấy đà co người (`Anticipation`), nhảy vòng parabol qua miệng hũ kèm pháo giấy. |
+| **60** | `trophy-podium-ceremony` | Bảng xếp hạng Top 3, người chiến thắng, trao giải chung cuộc | 3 bục podium trồi lò xo từ đáy theo thứ tự `3 → 2 → 1`, vương miện hạ xuống kèm pháo giấy hình học. |
 
 ### 1 · Wordmark Cover (identity · move: full-frame lockup · centered)
 
@@ -339,17 +405,20 @@ sign-off at `display-lg` in `{colors.cream}`, centered. **Composes** stamp, summ
 
 ### Do
 
-- Compose around **one visual metaphor per frame**, where the **code-authored `<svg>` illustration, interactive diagram, or chart occupies 50%–65% of the frame**.
-- Use **75%–85% Illustrated Treatments (Treatments 7–34)** across every video so the viewer watches living mechanisms, moving vectors, sorting cards, cross-sections, investigative boards, and self-drawing charts — never a wall of text boxes.
-- Style every SVG illustration and container in authentic `creative-mode` Neo-Brutalism with **softly rounded 4 corners (`16px–24px` large frames / video windows, `12px–16px` cards / badges, `999px` pills — never sharp `0px`)**, crisp `4px` (`#0F0F0F`) strokes, flat fills from the approved palette (`cream`, `cream-2`, `green`, `pink`, `orange`, `yellow`), and hard offset drop shadows (`filter: drop-shadow(8px 8px 0 #0F0F0F)`).
+- Compose around **one visual metaphor per frame**, where the **2.5D Cel-Shaded illustration + interactive `<svg>` stage occupies 70%–80% of visual weight** (`35%–45%` clean breathing space).
+- Enforce the **Minimal-Text Ceiling (`Show, Don't Write`)**: cap Full Motion frames at **max `6–12` words total** (`1` focal title/number of `2–5` words + `0–2` micro-tags of `1–3` words).
+- Use **75%–85% Illustrated & 2.5D Archetypes (`#1–#60+`)** across every video — mixing both **proven archetypes (`#1–#60`) and `2–4` newly proposed domain-specific metaphors/overlays** tailored to the video topic — so viewers watch living mechanisms, 2.5D illustrations, moving vectors, and self-drawing charts, never a wall of text boxes.
+- **Ban MS-Paint Primitives:** Never fake machines, vaults, tanks, characters, buildings, or complex props using bare SVG `<rect>/<circle>/<ellipse>` primitives. Generate clean **Neo-Brutalist 2.5D Cel-Shaded** editorial assets (`#FFFFFF` background, `6–8px` closed `#0F0F0F` ink strokes, 2-tone cel-shaded depth, **0 text inside images**), extract clean RGBA via `scripts/extract-cm-illustrations.py` (`illos_qa.png` verified on `#EFE9D9` & `#136636` via `read_file`) or `remove-background --device cuda`.
+- Style every SVG illustration and container in authentic `creative-mode` Neo-Brutalism with **softly rounded 4 corners (`16px–24px` large frames / video windows, `12px–16px` cards / badges, CSS pills `999px` / SVG `<rect>` pills explicit `rx = ry = height / 2` — never sharp `0px`)**, crisp `4px` (`#0F0F0F`) strokes, flat fills from the approved palette (`cream`, `cream-2`, `green`, `pink`, `orange`, `yellow`), and hard offset drop shadows.
 - Use **two or three accents per frame**; reserve `{colors.green-dark}` full-bleed ground for the closing plate.
 - Spend the featured orange+ink hard offset shadow on **one hero callout or card per frame** (structural SVG elements may use ink-only hard offset shadows).
-- Size headlines **fit-to-measure**; keep text concise so the SVG illustration is the star.
+- Size headlines **fit-to-measure**; keep text concise (`6–12` words max) so the 2.5D illustration & SVG motion are the star.
 
 ### Don't
 
-- **Never build a "text-only slide deck" video.** Do not chain text-only cards without an accompanying moving `<svg>` diagram, vector mechanism, or chart.
-- Don't use generic floating bokeh or soft SaaS gradients; keep all SVG graphics crisp, geometric, and Neo-Brutalist (`#0F0F0F` ink strokes + flat fills).
+- **Never build a "text-only slide deck" video or cram bullet lists / multi-line explanations onto machine parts.**
+- **Never draw complex machinery, animals, vaults, barrels, or props out of crude MS-Paint `<rect>/<circle>` primitives.**
+- Don't use generic floating bokeh or soft SaaS gradients; keep all SVG graphics & 2.5D cel-shaded cutouts crisp and Neo-Brutalist (`#0F0F0F` ink strokes + flat 2-tone shading).
 - Don't set Archivo Black in sentence case or letter-space it beyond −0.01em.
 - Don't use all four accents on one frame, a fifth accent, or pure white.
 - Don't center long body paragraphs; prefer short labels attached directly to diagram nodes.
@@ -385,11 +454,11 @@ grid and ledger especially carry placeholders, not fabricated values.
 
 ## Pre-Render Self-Audit
 
-- **Visual Metaphor Ratio** — at least 75%–85% of frames feature a rich code-authored `<svg>` diagram, pipeline rig, card sorter, cross-section, investigative board, or data chart (`Treatments 7–34`) occupying 50%–65% of the canvas.
-- **Squint** — the hero SVG illustration or primary figure dominates at 3–5× its neighbor.
+- **Visual Metaphor & Craft Ratio** — at least 75%–85% of frames feature a 2.5D Cel-Shaded illustration (`#FFFFFF` → clean RGBA `illos_qa.png`) or multi-layer interactive `<svg>` mechanism (`#1–#60+` + newly invented topic metaphors), with **max `6–12` words/frame**, `35%–45%` breathing room, and `0` MS-Paint primitives or bullet lists.
+- **Squint** — the hero 2.5D illustration / SVG mechanism or primary figure dominates at 3–5× its neighbor.
 - **Accents** — two or three per frame, never all four; green ground only on the closer.
-- **Depth** — hard offset shadows (`#0F0F0F` or `#E85A1F` + `#0F0F0F`); color-block contrast otherwise.
-- **Geometry** — bold `4px` `#0F0F0F` strokes and **softly rounded 4 corners (`16px–24px` / `12px–16px` / `999px`)** on all cards, video frames, and SVG containers (never `0px`); rotation at −4/−6deg for stamps/badges.
+- **Depth** — 5-Layer 2.5D Stage separation + hard offset shadows (`#0F0F0F` or `#E85A1F` + `#0F0F0F`); color-block contrast otherwise (`0%` CSS blur).
+- **Geometry** — bold `4px–8px` `#0F0F0F` strokes and **softly rounded 4 corners (`16px–24px` / `12px–16px` / CSS `999px` / SVG `<rect>` pill `rx=ry=height/2`)** on all cards, video frames, and SVG containers (never `0px`); rotation at −4/−6deg for stamps/badges.
 - **Type** — Be Vietnam Pro / Archivo Black uppercase (`1.14` lh for Vietnamese), fit-to-measure, ≥1.4cqw on load-bearing lines.
 - **Fabrication** — every numeral traces to the script, else placeholder.
 
@@ -397,7 +466,7 @@ grid and ledger especially carry placeholders, not fabricated values.
 
 - **Archivo Black requires Google Fonts**; pair with `Be Vietnam Pro` (`weight: 900`) for Vietnamese diacritics.
 - **9:16 / 1:1 are guidance**, not pixel-locked; verify the legibility floor per ratio.
-- All illustrations, mechanical pipelines, cross-sections, and charts are authored 100% in code (`Inline SVG + HTML/CSS + GSAP`); no external raster stock imagery is required unless supplied by the user.
+- Complex editorial objects, machines, and characters are **generated cleanly via `image-generator` (2.5D Cel-Shaded on `#FFFFFF`, 0 stray text) + `extract-cm-illustrations.py` / `remove-background --device cuda`**, paired with crisp inline `<svg>` overlays (`24+` modules), multi-part rigs, and charts — never crude `<rect>/<circle>` drawings.
 
 ## Production Guardrails (Vietnamese, Contrast & Video Canvas)
 
@@ -405,8 +474,19 @@ grid and ledger especially carry placeholders, not fabricated values.
 - **Vietnamese Uppercase Display Line-Height:** When rendering uppercase Vietnamese text with stacked diacritics (`Ể`, `Ẳ`, `Ấ`, `Ữ`, `Ộ`, `Ệ`), use `Be Vietnam Pro` (`weight: 900`) or `Space Grotesk` (`weight: 700`) with `line-height: 1.12 – 1.18` (never `0.90–0.96`, which causes stacked accents to collide with adjacent lines).
 - **No Regional-Indicator Flag Emojis on Windows Headless Chromium:** Never use `🇻🇳` or other flag emojis in HTML text (Chromium on Windows renders them as monochrome two-letter codes `VN`). Always use an inline `<svg>` vector flag/badge.
 - **WCAG AA Contrast on `#1F8A4C` Green:** `#EFE9D9` cream text on `#1F8A4C` green has a `3.61:1` contrast ratio — valid for large display text (`>= 24px` bold), but **fails WCAG AA (`4.5:1`) for small mono labels (`< 24px`)**. Wrap small mono labels on green cards inside an `#0F0F0F` ink pill (`color: #EFE9D9`, `16.4:1`), and use `{colors.green-dark}` (`#136636`, `5.86:1`) for full-bleed green closing plates.
-- **Two-Tier Scene Architecture (`Tier 1 Clean` vs `Tier 2 Hybrid 2.5D + Rigged SVG`):**
-  - *Tier 1 — B-Roll, Press & Articles:* B-roll / press frames occupy `65%–82%` of canvas (never crop main subject) with max `1–2` concise corner pills; horizontal press / webpage / tweet screenshots MUST use `object-fit: contain` (never cut side text, never overlay stickers/video on headlines; place any summary strip separately below the image) and **MUST include an animated yellow highlighter sweep** (`#F5C518`, `mix-blend-mode: multiply` or translucent `rgba(245, 197, 24, 0.42)`, left-to-right `clipPath` synced to narration `t >= start_of_phrase + 0.05s`) over the exact spoken headline or paragraph/metric, measured accurately from `read_file` and verified on settled snapshots.
-  - *Tier 2 — `Full 100% Motion`:* Combine multi-layer **Rigged SVG** mechanical joints with **auto-generated custom flat ink-bordered editorial PNG illustrations** (`image-generator` + GPU CUDA `remove-background --device cuda` → `assets/illustrations/*.png`, edge-checked via `read_file`), always animated via `<img>` (`data-layout-allow-overlap data-layout-allow-occlusion`) with **Living Idle + 2.5D camera breathing (`scale 1.0 → 1.03–1.045`) + interactive overlaid SVG motion** (blinking LEDs, parabolic coins/sparks, laser beams, puffing steam) plus optional *Blueprint X-Ray Inset* / *Red-String Collage* / *3D Stylized Matte (Three.js, `preserveDrawingBuffer: true`, `HemisphereLight + DirectionalLight`, GSAP `onUpdate`, no `requestAnimationFrame`)*.
+- **Two-Tier Scene Architecture (`Tier 1 Clean` vs `Tier 2 5-Layer 2.5D Hybrid + 24+ Interactive SVG Overlays`):**
+  - *Tier 1 — B-Roll, Press & Articles:* B-roll / press frames occupy `65%–82%` of canvas (never crop main subject) with max `1–2` concise corner pills; horizontal press / webpage / tweet screenshots MUST use `object-fit: contain` (never cut side text, never overlay stickers/video on headlines; place any summary strip separately below the image) and **MUST include an animated yellow highlighter sweep** (`#F5C518`, `#20 Yellow Highlighter Sweep`, left-to-right `clipPath` synced to narration `t >= start_of_phrase + 0.05s`) over the exact spoken headline or paragraph/metric, measured accurately from `read_file` and verified on settled snapshots.
+  - *Tier 2 — `Full 100% Motion` (`5-Layer Stage + 2.5D Cel-Shaded Craft + Minimal Text`):*
+    - **5-Layer 2.5D Stage Stack:** (L1) Paper ground + dot/Bezier grid → (L2) Grounded anti-phase shadow + back trajectory layer → (L3) Primary Hero Subject (**2.5D Cel-Shaded RGBA cutouts** with Multi-Pose Sprites / Multi-Part Illustrated Rigs + Rigged SVG) → (L4) **`24+` Interactive SVG Overlays** + front trajectory layer + `clipPath` X-Ray / front glass shell → (L5) Parallax foreground + Virtual Camera 2.5D.
+    - **2.5D Cel-Shaded Craft (`Ban MS-Paint Primitives`):** Generate main props/characters via `image-generator` on pure `#FFFFFF` (`6–8px` closed `#0F0F0F` ink contours, 2-tone cel-shaded isometric depth, **0 text inside image**) → extract RGBA via `scripts/extract-cm-illustrations.py` (`MORPH_CLOSE` + anti-fringe edge pull, verify `illos_qa.png` on `#EFE9D9` & `#136636` via `read_file`) or `remove-background --device cuda`. Keep **`max 6–12` words total per frame** (`1` focal number/title + `0–2` micro-tags, `0` bullet lists).
+    - **`8` Physical `Living Idles` (Never Static):** (1) Float & Shadow Breathe, (2) Organic Breathing Squash (`50% 90%`), (3) Engine Idle Hum (`±1.2px`), (4) Pendulum Pivot Sway, (5) Gyroscopic 2.5D Tilt + Sheen, (6) Liquid Surface Slosh, (7) Magnetic Anticipation Tremor, (8) Secondary Follow-Through (`0.08–0.15s` lag).
+    - **`24+` Interactive SVG Overlay Modules (`4 Groups × 6`):**
+      - *Light & Signal (`1–6`):* Phase-staggered Server/Circuit LED Matrix · Electric Arc / Spark Zigzag · Concentric Radar / Sound Ripples · Flow Packets along Bezier Pipes · Warning Beacon Spin · Volumetric Cone Beam / Lighthouse Sweep.
+      - *Physics & Particles (`7–12`):* Parabolic Coins / Data Particles · Valve Steam / Puff Clouds · Impact Collision Sparks · Gravity Drip + Floor Splash · Geometric Confetti Burst · Magnetic Vortex / Polar Pull.
+      - *Tech & Layering (`13–18`):* Laser / X-Ray `clipPath` Sweep · Magnetic Loupe (`#46`) · Red-String Auto-Draw (`stroke-dashoffset`) · Precision Caliper Measure · Gauge Needle Tremor in Red Zone · 2-Layer Transparent Glass Shell (`back + front`).
+      - *UI & Annotation (`19–24`):* Cursor Click Ripple · **Yellow Highlighter Sweep** · Target-Locked Leader Lines · `-6°` Ink Stamp Slam · Voucher Scissor Cut (`clipPath` split) · `back.out(2)` Tick / Cross Pop.
+    - **`7` Virtual Camera 2.5D Moves:** Parallax Dolly Pan (`0.2×/0.5×/1.0×/1.4×`) · Whip-Pan / Snap-Zoom (`0.22s`) · Macro-to-Empire Pullback (`2.4× → 1.0×`) · 2.5D Tabletop Tilt (`rotateX(18deg)`) · Rack-Focus Contrast Dimming *(0% CSS Blur)* · Impact Micro-Shake (`±5px → 0`) · Split-Screen Simultaneous Action.
+    - **`4` Mandatory Pivot & Coupled Kinematics Rules:** Single rotation `svgOrigin: "cx cy"` (`translate` on outer `<g>`, `rotation_pivot_drift = 0`); FK Multi-Bone chain (`pelvis → torso → arm/leg`) using explicit `svgOrigin: "0 0"` at `t = 0` (`uarm-l` `+135°..+146°`, `uarm-r` `-135°..-146°` for raised V arms); Coupled Kinematics (`θ2 = -θ1 × R1/R2` gears, `sin(θ)` crank pistons); Anchored Squash & Stretch (`sx × sy ≈ 1`).
+    - **`6` Style Mix-Ins:** Blueprint X-Ray Inset (`#071426`) · Red-String Detective Collage · Thermal / Oscilloscope Lab HUD · 2.5D Isometric Diorama · Multi-Bone Puppet & Lottie Theatre · 3D Stylized Matte (`Three.js` offline, `preserveDrawingBuffer: true`, `HemisphereLight + DirectionalLight`, GSAP `onUpdate`, no `requestAnimationFrame`).
 - **Sub-Composition `@font-face` & Zero Unicode Emoji:** Embed local `@font-face` `Be Vietnam Pro` (`600–900`) and `JetBrains Mono` (`700–800`) directly inside each sub-composition's `<template><style>` (and `index.html`), never relying solely on root styles; **never use any Unicode emoji** (`🎄`, `⚡`, `✓`, `🇻🇳`...) — draw icons via inline `<svg>`.
-- **SVG Pivot Accuracy (`svgOrigin: "cx cy"`), Overflow & Hardware Render:** Draw rotating SVG parts directly around `(cx, cy)` (put `translate` on an outer `<g>`) and pass explicit `svgOrigin: "cx cy"` on GSAP rotation tweens (`rotation_pivot_drift = 0`). Avoid `filter: blur(...)` on main layers; attach `data-layout-allow-overflow` for intentional camera zoom/pan and `data-hf-media-start-basis="local"` when child `<video>` has `data-start > 0`. Default render uses `--workers 8` (fallback `6`/`auto` on smaller machines) and shared `--frames-cache-dir "D:\cache\hf-render-cache"` across `16:9` & `9:16`.
+- **SVG `rx`/`ry`, Overflow & Hardware Render:** Set explicit `rx = ry = height / 2` on SVG `<rect>` pills (never `rx="999"`). Avoid `filter: blur(...)`, CSS `drop-shadow(...)`, and `mix-blend-mode` on main fast-capture layers; attach `data-layout-allow-overflow` for intentional camera zoom/pan and `data-hf-media-start-basis="local"` when child `<video>` has `data-start > 0`. Default render uses `--workers 8` (fallback `6`/`auto` on smaller machines) and shared `--frames-cache-dir "D:\cache\hf-render-cache"` across `16:9` & `9:16`.

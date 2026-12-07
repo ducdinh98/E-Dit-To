@@ -15,14 +15,14 @@ description: >-
 
 - **NEVER** draw animals (rats, cats, birds), detailed room interiors (sofas, shelves, lamps, windows, rugs, coffee tables), or complex organic props out of raw `<circle>`, `<ellipse>`, and `<rect>` primitives.
 - Use one of **three production-grade visual engines** instead:
-  1. **Hybrid Clean Plates + Chroma-Despilled Pose Sprites (`image-generator` + `cv2` spill suppression):**
-     - Generate clean architectural backgrounds (`bg_*.png`, zero characters, zero text) and cohesive character pose sprites on flat chroma green (`#00FF00`) via `image-generator`.
-     - Extract clean anti-aliased RGBA PNGs with **100% green-spill suppression** (`G <= max(R, B)` on edges) so sprites blend cleanly over dark `#12100E` rooms with zero green or white halo.
-     - Drive poses on a `60fps` GSAP timeline with Disney **Squash & Stretch** (anchored at feet `transformOrigin: "50% 100%"`), **Anticipation** (crouch before leap), **Parabolic Arcs**, **Secondary Particle Bursts**, and smooth **Pose Cross-Morphs** (`0.12s` overlap).
+  1. **Hybrid Clean Plates & Multi-Pose Sprites (`dark-gold-story` OR Neo-Brutalist `creative-mode`):**
+     - **Option A — `dark-gold-story` (Dark `#12100E` Chroma Green):** Generate clean architectural plates (`bg_*.png`, zero characters, zero text) and character pose sprites on `#00FF00` via `image-generator`, then remove green spill (`scripts/extract-chroma-sprites.py`) for warm rim blending.
+     - **Option B — Neo-Brutalist `creative-mode` (`#EFE9D9` / `#136636`):** Generate character pose sprites and props (`sofa`, `office desk`) on **pure `#FFFFFF` white background** with **thick closed `#0F0F0F` black ink outlines (`6–8px`)**, flat Risograph/creative-mode palette fills (`#6E747C`, `#F06CA8`, `#F5C518`, `#E85A1F`, `#1F8A4C`, `#E4DCC4`), **0 gradients, 0 shadows, 0 text** inside generated images. Run `scripts/extract-cm-illustrations.py` (5×5 `MORPH_CLOSE` barrier, 4-edge exterior flood-fill, enclosed neutral pure-white pocket removal `max-min < 10` & `area > 450` so inner cream fills stay opaque, anti-fringe edge blending toward `#0F0F0F`) and **visually inspect `illos_qa.png` over BOTH `#EFE9D9` cream and `#136636` green via `read_file` BEFORE coding scenes**.
+     - Drive poses on a `60fps` GSAP timeline with Disney **Squash & Stretch** (anchored at feet `transformOrigin: "50% 90%"`), **Anticipation** (crouch before leap), **Parabolic Arcs**, **Secondary Particle Bursts**, and smooth **Pose Cross-Morphs**.
   2. **Multi-Bone Kinematic Humanoid SVG Puppet (`pelvis → torso → neck → head` + 2-segment limbs):**
-     - Build minimalist stick/editorial characters using **hierarchical nested `<g>` bones**, tapered capsule paths, and **Dual-Pass Seamless Rim+Body Architecture** so joints NEVER show internal outline rings:
-       - **Pass 1 (`#${p}-rim-pelvis`, offset `dx=+5, dy=-2`)**: Draw the full bone hierarchy in `#E5A93C` (a soft outer golden halo `opacity="0.22"` + crisp directional rim `opacity="0.95"`).
-       - **Pass 2 (`#${p}-body-pelvis`, on top of Pass 1)**: Draw the identical bone hierarchy in **100% borderless solid `#F5F0E6`** (`#ECE5D8` on back limbs) plus separate face layers (`#eyes-open`, `#eyes-focus`, `#eyes-blink`, `#mouth-smile`, `#mouth-flat`) and props. Drive both hierarchies together via `bSel(p, bone)` (`[rimBone, bodyBone]`) at exact `(0,0)` bone origins (`rotation_pivot_drift = 0`).
+     - Build minimalist editorial characters using **hierarchical nested `<g>` bones**, `±3px` shoulder/hip sockets + `pelvisR` hub + `(0, -120)` neck pivot, and **3-Pass Seamless Architecture** so joints NEVER show internal outline rings:
+       - **`dark-gold-story` Variant:** Pass 1 `halo` (`#E5A93C`, `opacity="0.22"`), Pass 2 `rim` (`#E5A93C`, `dx=+5, dy=-2`, `opacity="0.95"`), Pass 3 `body` (borderless `#F5F0E6` / `#EAE3D5` + face/props).
+       - **Neo-Brutalist `creative-mode` Variant:** Pass 1 `shadow` (`#C8BFA8`, `dx=+7, dy=+7`, `opacity="0.72"`), Pass 2 `ink` (solid `#0F0F0F`, `wAdd=+10`, continuous outer ink outline), Pass 3 `body` (borderless `#FFFFFF` / `#E4DCC4` back limbs + `#0F0F0F` face + `#F5C518` props). Drive all 3 hierarchies together via `bSel(p, bone)` at exact `(0, 0)` bone origins (`svgOrigin: "0 0"`, `rotation_pivot_drift = 0`).
   3. **Lottie / dotLottie (`window.__hfLottie` via `assets/vendor/lottie.min.js`):**
      - Load offline `lottie.min.js` + local JSON (`autoplay: false`), push players to `window.__hfLottie`, and let GSAP choreograph stage props/camera around Lottie markers.
 
@@ -57,5 +57,7 @@ pelvis (x, y, squat scaleY)
    - Subtle chest/body breath (`scaleY: 1.0 -> 1.032, scaleX: 1.0 -> 0.985`, `duration: 1.4`, `yoyo: true`, `ease: "sine.inOut"`, finite `repeat` matching shot duration).
 3. **Sinusoidal Multi-Joint Run Cycle (`sinusoidalRunCycle`):**
    - Alternate opposite `thighL/R` (`-38°` ↔ `+42°`), bend trailing `shin` at knee (`+15°` ↔ `+72°`), counter-swing `upperArmL/R` & bent `forearm`, tilt `torso` forward (`+10°`), and bounce `pelvis` at `2×` stride frequency (`y: -14px`).
-4. **2-Layer Translucent Container Depth:**
+4. **2-Layer Translucent Container Depth, `<clipPath>` & SVG Capsule Pills:**
    - Always split transparent containers (glass jar, comfort cage) into **Layer A (back rim + back glass behind character)** and **Layer B (front curved rim + specular highlights + plaques in front of character)** so the character visibly sits *inside* the container and physically vaults *over* the front rim.
+   - Always wrap horizontally/vertically scrolling interior geometry (road dashes, rice column, waveforms) inside an SVG `<clipPath>` matching the container bounds, and set explicit **`rx = ry = height / 2`** on SVG `<rect>` pill badges (never bare `rx="999"` in SVG, which squishes into an oval).
+   - Keep **0 CSS `filter: blur`, 0 CSS `drop-shadow`, and 0 CSS `mix-blend-mode`** so HyperFrames `drawelement capture · hardware gpu` stays at peak speed.
