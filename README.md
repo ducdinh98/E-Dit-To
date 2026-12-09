@@ -1,6 +1,6 @@
 # Ê Đít Tơ (E-Dit-To) — Hệ Thống Kỹ Năng & Quy Chuẩn Dựng Motion Video Tự Động
 
-Kho lưu trữ trọn bộ **34 kỹ năng (`e-dit-to-motion`, bộ 8 skill `motion-*` độc lập, `tech-review-aroll-broll-premiere`, `motion-studio`, `hyperframes`, `creative-mode`...)**, bộ **Mẫu Câu Prompt bản đầy đủ & bản rút gọn**, sổ tay **kinh nghiệm thực chiến (`LESSONS_LEARNED.md`)** và **tài nguyên dùng chung (`assets/`)** để dựng Motion Video minh hoạ động bằng code (`HTML + Inline SVG + CSS + GSAP`) trên **HyperFrames**.
+Kho lưu trữ trọn bộ **35 kỹ năng (`e-dit-to-motion`, `youtube-seo-metadata`, bộ 8 skill `motion-*` độc lập, `tech-review-aroll-broll-premiere`, `motion-studio`, `hyperframes`, `creative-mode`...)**, bộ **Mẫu Câu Prompt bản đầy đủ & bản rút gọn**, sổ tay **kinh nghiệm thực chiến (`LESSONS_LEARNED.md`)** và **tài nguyên dùng chung (`assets/`)** để dựng Motion Video minh hoạ động bằng code (`HTML + Inline SVG + CSS + GSAP`) trên **HyperFrames**.
 
 ---
 
@@ -17,7 +17,7 @@ Kho lưu trữ trọn bộ **34 kỹ năng (`e-dit-to-motion`, bộ 8 skill `mot
 - **[PROMPT_KHUYEN_MAI.md](PROMPT_KHUYEN_MAI.md)**: Bản dài chuyên dụng cho **Video Chương Trình Khuyến Mãi** (Intro/Outro Talking Head nhẹ nhàng không rối mắt + Thân Voice-Off 100% Motion + Tự tải & tách nền sản phẩm + Trích màu từ bộ asset khuyến mãi).
 - **[LESSONS_LEARNED.md](LESSONS_LEARNED.md)**: Tổng hợp toàn bộ lỗi thực tế và quy tắc vàng rút ra từ các dự án thực chiến (WCAG AA, font `Be Vietnam Pro`, SVG cờ, xử lý `gsap_css_transform_conflict`, tâm xoay `svgOrigin`, phân tầng `Tầng 1 sạch` vs `Tầng 2 Hybrid 2.5D + Rigged SVG`, TikTok Safe Zone, xác minh tư liệu Documentary...).
 - **[AGENTS.md](AGENTS.md)**: Luật workspace cố định nguyên tắc **1 Nguồn Duy Nhất tại `.agents/skills/`** (không cài hay phân mảnh skill video ra Global) và chính sách cache `D:\cache`.
-- **[.agents/skills/](.agents/skills/)**: Trọn bộ **34 kỹ năng** (`e-dit-to-motion`, 8 skill `motion-*` độc lập gồm `motion-reedit-foreign`, `tech-review-aroll-broll-premiere`, `motion-studio`, `hyperframes`, `hyperframes-creative` với preset `creative-mode/FRAME.md` và tuỳ chọn Giáng Sinh `creative-mode-noel/FRAME.md` nâng cấp **`60+` Nhóm Ẩn Dụ Thị Giác tự động mở rộng theo chủ đề mới (`#1–#60+`)**, mỹ thuật **`2.5D Cel-Shaded`** cấm MS-Paint tối giản **`6–12` từ/cảnh**, **Sân khấu 2.5D `5` Tầng + `8` Living Idles + `24+` Mô-đun SVG Tương Tác + `7` Camera 2.5D**, phân tầng `Tầng 1 sạch` kèm tô vàng highlight báo chí theo voice / `Tầng 2 Full Motion` & quy tắc bo góc nhẹ, `hyperframes-animation`, `hyperframes-core`, `hyperframes-audio`, `hyperframes-keyframes`, `hyperframes-registry`, `faceless-explainer`, `embedded-captions`, v.v.).
+- **[.agents/skills/](.agents/skills/)**: Trọn bộ **35 kỹ năng** (`e-dit-to-motion`, `youtube-seo-metadata` — tự động phân tích transcript timeline cuối của mọi video YouTube `16:9` để xuất file JSON thuần chứa Chapters `MM:SS`, Full Tags, Top 20 Tags và mô tả 50–90 chữ tự nhiên cấm văn mẫu AI — cùng 8 skill `motion-*` độc lập gồm `motion-reedit-foreign`, `tech-review-aroll-broll-premiere`, `motion-studio`, `hyperframes`, `hyperframes-creative` với preset `creative-mode/FRAME.md` và tuỳ chọn Giáng Sinh `creative-mode-noel/FRAME.md` nâng cấp **`60+` Nhóm Ẩn Dụ Thị Giác tự động mở rộng theo chủ đề mới (`#1–#60+`)**, mỹ thuật **`2.5D Cel-Shaded`** cấm MS-Paint tối giản **`6–12` từ/cảnh**, **Sân khấu 2.5D `5` Tầng + `8` Living Idles + `24+` Mô-đun SVG Tương Tác + `7` Camera 2.5D**, phân tầng `Tầng 1 sạch` kèm tô vàng highlight báo chí theo voice / `Tầng 2 Full Motion` & quy tắc bo góc nhẹ, `hyperframes-animation`, `hyperframes-core`, `hyperframes-audio`, `hyperframes-keyframes`, `hyperframes-registry`, `faceless-explainer`, `embedded-captions`, v.v.).
 - **[assets/](assets/)**:
   - `assets/TikTok+Safe+Zone.png`: Sơ đồ vùng an toàn `1080×1920` cho YouTube Shorts & TikTok
   - `assets/sfx/`: Bộ âm thanh hiệu ứng (`.wav`) đã cắt khoảng lặng đầu (`trim` / `fade`) để trộn trực tiếp vào timeline
@@ -34,7 +34,7 @@ cd E-Dit-To
 .\setup-workspace.ps1
 ```
 
-Mở trực tiếp thư mục `E-Dit-To` làm workspace trong Antigravity — toàn bộ **34 kỹ năng** sẽ được tự động nạp từ **`.agents\skills\`** (không cần chép vào `%USERPROFILE%\.gemini\config\skills\`).
+Mở trực tiếp thư mục `E-Dit-To` làm workspace trong Antigravity — toàn bộ **35 kỹ năng** sẽ được tự động nạp từ **`.agents\skills\`** (không cần chép vào `%USERPROFILE%\.gemini\config\skills\`).
 
 ### Lưu ý khi dùng `motion-studio`
 Thư mục `.tools/` và `node_modules/` của `motion-studio` không được đẩy lên GitHub để giữ repo gọn nhẹ. Script `.\setup-workspace.ps1` (hoặc chạy `npm install` tại `.agents\skills\motion-studio`) sẽ tự cài các gói cần thiết ngay trong workspace; xem thêm `.agents/skills/motion-studio/INSTALL.md`.

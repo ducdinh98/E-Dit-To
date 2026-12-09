@@ -2,7 +2,7 @@
 .SYNOPSIS
   Kiểm tra & khởi tạo môi trường Workspace ("Ê Đít Tơ") trên máy mới.
 .DESCRIPTION
-  Toàn bộ 30 kỹ năng Motion Video đã nằm sẵn trong .\.agents\skills\ (Workspace-Only,
+  Toàn bộ 35 kỹ năng Motion Video & YouTube SEO đã nằm sẵn trong .\.agents\skills\ (Workspace-Only,
   KHÔNG sao chép vào thư mục Global ~/.gemini/config/skills/).
   Script này chỉ kiểm tra danh sách skill và cài node_modules (FFmpeg/FFprobe) cho
   .\.agents\skills\motion-studio\ nếu thư mục đó chưa được cài đặt.

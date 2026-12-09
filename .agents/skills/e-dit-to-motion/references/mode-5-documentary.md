@@ -45,6 +45,7 @@
 4. **Render 60fps phân đoạn an toàn & Xuất duy nhất 1 file MP4:**
    - Đóng `hyperframes preview`, chạy `--gpu --browser-gpu --workers 8 --no-low-memory-mode --experimental-fast-capture --fps 60 --quality delivery --frames-cache-dir "D:\cache\hf-render-cache"` (hạ `--workers 6` nếu thiếu VRAM/RAM; bật `$env:HF_SEGMENTED_CAPTURE = "true"` + `--resume` cho video > 5 phút; dùng chung `--frames-cache-dir` giữa bản `16:9` & `9:16`; chỉ lùi `--experimental-fast-capture=false --resume` nếu cảnh nền tối silhouette báo `suspect small frame`).
    - Xuất thẳng 1 file `--output "<thu-muc-chua-voice>\<ten-final>.mp4"` (chỉ `Move-Item` từ `D:\cache\hf-out\` nếu gốc ổ đĩa bị `EPERM`), kiểm chứng bằng `ffprobe` + contact sheet `ffmpeg`.
+5. **SEO YouTube `16:9`:** Ngay sau khi nghiệm thu bản ngang `16:9`, tự động chạy skill [youtube-seo-metadata](../../youtube-seo-metadata/SKILL.md) trên transcript timeline cuối để xuất `<ten-final>.youtube-seo.json` cạnh file MP4 `16:9` *(chỉ áp dụng cho bản `16:9`, không chạy cho bản dọc `9:16`)*.
 
 ---
 

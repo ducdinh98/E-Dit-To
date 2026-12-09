@@ -76,6 +76,7 @@ Mặc định dùng **Phương án 1** (liên kết trực tiếp A-Roll & B-Rol
    - Sinh file `<project>-Premiere.xml` (`xmeml version="4"`) phân tách 4 track Video (`V1` A-Roll+Punch-in **bảo toàn 100% toàn bộ ranh giới cut & file gốc từ XML đầu vào nếu dùng Chế độ B**, `V2` Sony S-Log3 B-Roll, `V3` Tư liệu + Transition Slide 4 frame, `V4` Motion 4K Alpha) và track Audio Stereo (`A1..` Voice giữ nguyên các đoạn cut gốc hoặc dùng `audio_override`, track cuối SFX -9.1dB) + `HUONG-DAN-MO-PREMIERE.txt`.
    - Tự động kiểm tra XML (parse, đủ 100% file tồn tại, 0 trùng `<file id>`, 0 đè clip, khớp từng frame) và test alpha thực tế trên nền caro qua `read_file`.
 4. Dọn file cache tạm nặng trong `D:\cache`.
+5. **Xuất metadata SEO YouTube `16:9` (`youtube-seo-metadata`):** Dựa trên transcript timeline `edl.json` / Whisper cuối cùng, tự động chạy skill [youtube-seo-metadata](../youtube-seo-metadata/SKILL.md) để xuất tệp JSON thuần `<project>.youtube-seo.json` ngay bên trong thư mục `Premiere-Project/`.
 
 ### Tuỳ chọn riêng: Xuất thêm MP4 4K (KHÔNG chạy mặc định)
 Chỉ chạy khi người dùng yêu cầu rõ xuất thêm bản MP4 4K: đóng `hyperframes preview`, chạy [build_base_4k.py](./scripts/build_base_4k.py) dựng `source_4k.mp4`, rồi chạy [render_4k_ultra.mjs](./scripts/render_4k_ultra.mjs) để ghép thành 1 file MP4 4K duy nhất vào thư mục đầu vào.

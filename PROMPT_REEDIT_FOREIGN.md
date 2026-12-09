@@ -16,7 +16,7 @@
 - Phụ đề gốc của video nguồn (tuỳ chọn): "D:\Thu-muc-du-an\video-goc.en.srt"
 - Thư mục xuất thành phẩm: "D:\Thu-muc-du-an"
 - Làm thêm phiên bản dọc 9:16 TikTok/Reels/Shorts: [Có — Giữ full thời lượng / Có — Cắt đoạn CTA & Outro / Không]
-Đọc `LESSONS_LEARNED.md` và `FRAME.md` trước khi làm; giữ 100% voice VI thực tế & 100% footage từ 1 source gốc, bảo toàn tiếng gốc (loudnorm -13/-15 LUFS) + Vietsub cho [TRÍCH CLIP], chỉ dựng Motion Creative Mode bo góc nhẹ ở Disclaimer & Outro, qua đủ các cổng duyệt (`CUT_SHEET.md` -> `BRIEF.md` -> Storyboard PNG -> `check --strict` 0/0 + Snapshot + Studio Preview), render 60fps SDR tối đa GPU (--workers 8, cache D:\cache), kiểm chứng ffprobe + ebur128 + contact sheet và chỉ xuất duy nhất 1 MP4 (mỗi định dạng) vào thư mục đích.
+Đọc `LESSONS_LEARNED.md` và `FRAME.md` trước khi làm; giữ 100% voice VI thực tế & 100% footage từ 1 source gốc, bảo toàn tiếng gốc (loudnorm -13/-15 LUFS) + Vietsub cho [TRÍCH CLIP], chỉ dựng Motion Creative Mode bo góc nhẹ ở Disclaimer & Outro, qua đủ các cổng duyệt (`CUT_SHEET.md` -> `BRIEF.md` -> Storyboard PNG -> `check --strict` 0/0 + Snapshot + Studio Preview), render 60fps SDR tối đa GPU (--workers 8, cache D:\cache), nghiệm thu ffprobe + ebur128 + contact sheet, chỉ xuất duy nhất 1 MP4 (mỗi định dạng) vào thư mục đích và chạy skill `youtube-seo-metadata` xuất JSON SEO YouTube cho bản 16:9.
 ```
 
 ---
@@ -31,7 +31,7 @@
 - Phụ đề gốc của video nguồn (tuỳ chọn): "D:\Thu-muc-du-an\video-goc.en.srt"
 - Thư mục xuất thành phẩm: "D:\Thu-muc-du-an"
 - Làm thêm phiên bản dọc 9:16 TikTok/Reels/Shorts: [Có — Giữ full thời lượng / Có — Cắt đoạn CTA & Outro / Không]
-Làm đúng quy trình duyệt (`CUT_SHEET.md` -> `BRIEF.md` -> Storyboard PNG -> `check --strict` 0/0 + Snapshot + Studio Preview), dùng 100% voice VI + 1 source MP4 gốc, giữ tiếng gốc (`loudnorm`) + Vietsub sạch ở [TRÍCH CLIP], chỉ dựng Motion Creative Mode bo góc nhẹ tại Disclaimer & Outro (bản 9:16 tái sử dụng `assets/` qua NTFS Junction, Cover/95% chứa chữ ngang + 1 track phụ đề Safe Zone), render 60fps SDR tối đa GPU (--workers 8, cache D:\cache), nghiệm thu `ffprobe` + `ebur128` + contact sheet và chỉ xuất duy nhất 1 MP4 (mỗi định dạng) vào thư mục đích.
+Làm đúng quy trình duyệt (`CUT_SHEET.md` -> `BRIEF.md` -> Storyboard PNG -> `check --strict` 0/0 + Snapshot + Studio Preview), dùng 100% voice VI + 1 source MP4 gốc, giữ tiếng gốc (`loudnorm`) + Vietsub sạch ở [TRÍCH CLIP], chỉ dựng Motion Creative Mode bo góc nhẹ tại Disclaimer & Outro (bản 9:16 tái sử dụng `assets/` qua NTFS Junction, Cover/95% chứa chữ ngang + 1 track phụ đề Safe Zone), render 60fps SDR tối đa GPU (--workers 8, cache D:\cache), nghiệm thu `ffprobe` + `ebur128` + contact sheet, chỉ xuất duy nhất 1 MP4 (mỗi định dạng) vào thư mục đích và chạy skill `youtube-seo-metadata` xuất JSON SEO YouTube cho bản 16:9.
 ```
 
 ---
@@ -132,4 +132,5 @@ Sau khi hoàn thiện bản `16:9`, dựng dự án dọc `videos/<ten-du-an>-9x
 4. **Nghiệm thu hậu xuất bắt buộc trước khi bàn giao**:
    - Kiểm tra file MP4 bằng `ffprobe` (đúng `1920x1080` hoặc `1080x1920`, `60fps`, `h264`/`aac`, `yuv420p`, khớp thời lượng `voice-master.wav`) và `ffmpeg -af ebur128=peak=true` (kiểm tra Integrated LUFS, LRA, True Peak).
    - Xuất 2 bảng ảnh contact sheet (toàn tuyến + các mốc trọng điểm) vào `D:\cache` và kiểm tra trực quan bằng `read_file` (không đọc trực tiếp `.mp4`) để xác nhận `0` khung đen/lỗi render/tràn chữ/đè phụ đề.
+5. **Xuất metadata SEO YouTube `16:9`**: Sau khi hoàn thiện và nghiệm thu bản ngang `16:9`, chạy skill `.agents/skills/youtube-seo-metadata/SKILL.md` theo transcript timeline cuối (`voice-master.wav` / `CUT_SHEET.md`) để xuất `<ten-video-output>.youtube-seo.json` cạnh file MP4 `16:9` *(chỉ áp dụng cho bản `16:9`, không chạy cho bản `9:16`)*.
 ```

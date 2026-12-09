@@ -45,3 +45,4 @@ description: >-
 - **SFX, Cache `D:\cache` & Xuất 1 MP4 duy nhất:**
   - SFX cắt khoảng lặng dưới `-38dB` (`4ms` fade-in), âm lượng mềm `0.07–0.22`. Cache đặt tại `D:\cache`.
   - Render GPU (`--sdr --gpu --browser-gpu --workers 8 --no-low-memory-mode --experimental-fast-capture --frames-cache-dir "D:\cache\hf-render-cache"`). Nếu cảnh nền tối kích hoạt `suspect small frame`, chuyển sang `--experimental-fast-capture=false --resume`. Chỉ xuất duy nhất `1` file MP4 về thư mục đầu vào (nếu gốc ổ đĩa bị `EPERM: mkdir`, render tạm `D:\cache\hf-out\` rồi `Move-Item`).
+- **SEO YouTube `16:9` (`youtube-seo-metadata`):** Chỉ khi dựng phiên bản YouTube ngang `16:9`, tự động chạy skill [youtube-seo-metadata](../youtube-seo-metadata/SKILL.md) trên transcript timeline cuối để xuất `<ten-video-final>.youtube-seo.json` cạnh file MP4 *(không áp dụng cho bản dọc `9:16`)*.
