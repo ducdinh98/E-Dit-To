@@ -5,7 +5,7 @@
 > 2. **File kịch bản** (`"F:\duong-dan\kich-ban.docx"`)
 > 3. **Thư mục Asset / Hình ảnh / Video minh hoạ chương trình khuyến mãi** (`"F:\duong-dan\assets-khuyen-mai\"`)
 >
-> *Lưu ý: File video final sau khi duyệt xong sẽ được xuất **duy nhất 1 bản** vào lại đúng thư mục chứa file video đầu vào trên (`"F:\duong-dan\"`), tuyệt đối không nhân bản.*
+> *Lưu ý: Sau khi duyệt xong qua **2 cổng (`Brief → Storyboard`)**, toàn bộ dự án sẽ được đóng gói thành **1 bộ Project Adobe Premiere Pro** (`<ten-du-an>-Premiere-Project/` — Smart Hybrid ProRes 4444 Alpha + H.264 CFR, tách track Video / Voice / SFX) đặt ngay trong thư mục chứa file video đầu vào trên (`"F:\duong-dan\"`) để bạn tự xem lại và tự xuất video (không xuất MP4 final mặc định).*
 
 ---
 
@@ -17,7 +17,7 @@ Hãy dựng motion cho video chương trình khuyến mãi từ 3 nguồn đầu
 
 Đọc kỹ `FRAME.md` và `LESSONS_LEARNED.md` trong workspace để thực hiện đúng 100% các quy chuẩn dưới đây:
 
-1. QUY TRÌNH KIỂM TRA & DUYỆT 3 BƯỚC BẮT BUỘC (TUYỆT ĐỐI KHÔNG TỰ Ý NHẢY CÓC RENDER THẲNG VIDEO FINAL):
+1. QUY TRÌNH KIỂM TRA & DUYỆT 2 BƯỚC BẮT BUỘC (`BRIEF → STORYBOARD → ĐÓNG GÓI PROJECT PREMIERE PRO`):
 - Bước 1 (Quét Asset Trích Màu, Bóc Voice & Duyệt Brief phân cảnh):
   + Dùng `read_file` xem các banner/KV/ảnh chủ đạo trong thư mục `"F:\duong-dan\assets-khuyen-mai\"` để rút trích bảng màu thương hiệu của chương trình khuyến mãi (màu nền chính, màu chủ đạo, màu nhấn giá Sale/Voucher/Badge) làm tông màu chủ đạo thống nhất cho toàn bộ motion của video.
   + Dùng `ffprobe` kiểm tra tỷ lệ khung hình video gốc (`16:9` hay `9:16`), trích xuất contact sheet & bóc băng âm thanh Whisper cấp word/phrase timestamp ra `D:\cache` (không dùng `read_file` trực tiếp lên `.mp4`).
@@ -26,11 +26,11 @@ Hãy dựng motion cho video chương trình khuyến mãi từ 3 nguồn đầu
 - Bước 2 (Tải & Tách nền Sản Phẩm, Dựng & Duyệt Storyboard trực quan — Xem được ngay):
   + Sau khi tôi duyệt Brief: tìm tải ảnh chính hãng độ phân giải cao cho các sản phẩm/điện thoại còn thiếu (lưu vào `assets/products/`, tuyệt đối không bịa hay dùng ảnh sai đời máy), tách nền thành PNG trong suốt bằng `npx --yes hyperframes@0.8.181 remove-background "<input>" --output "<output.png>" --device cuda` (dùng cache tại `D:\cache`), sau đó kiểm tra lại ảnh đã tách nền bằng `read_file` xem có sạch viền, không mất chi tiết máy/camera trước khi đưa vào cảnh.
   + Dựng `boards/storyboard.html` và `STORYBOARD.md` (kèm xuất bộ ảnh chụp PNG/JPG qua Chromium để tôi xem được trực tiếp ngay) thể hiện bố cục từng cảnh cùng tông màu khuyến mãi đã chốt, rồi DỪNG LẠI chờ tôi duyệt Storyboard trước khi code các file scene animation.
-- Bước 3 (Code Scenes, Kiểm tra HyperFrames Check, Nghiệm thu Snapshot & Mở Studio Preview trước khi Render):
+- Bước 3 (Code Scenes, Kiểm tra HyperFrames Check, Nghiệm thu Snapshot & Xuất Project Adobe Premiere Pro):
   + Sau khi tôi duyệt Storyboard, code các cảnh khớp tỷ lệ video gốc (`data-fps="60"` nếu nguồn 60fps hoặc theo fps chuẩn), khai báo đầy đủ biến `data-composition-variables` (nhãn tiếng Việt) trên `index.html`.
   + Chạy `npx --yes hyperframes@0.8.181 check` đạt **0 lỗi / 0 cảnh báo** (bao gồm đạt chuẩn tương phản WCAG AA) và chạy `sync-text.mjs --variables` khớp 100%.
-  + Chụp snapshot bằng `hyperframes snapshot` tại cả trạng thái chuyển động lẫn **điểm dừng cuối (settled frame)** của các cảnh Talking Head, cảnh sản phẩm tách nền và cảnh Full Motion để nghiệm thu trực quan (kiểm tra không che mặt, không vỡ dấu tiếng Việt, sạch viền sản phẩm tách nền).
-  + Mở HyperFrames Studio Preview (kèm các ảnh chụp nghiệm thu) để tôi kiểm tra và chỉnh sửa, và CHỈ RENDER XUẤT DUY NHẤT 1 FILE MP4 CUỐI CÙNG vào lại đúng thư mục chứa file video/voice đầu vào được đưa ở đầu prompt (tuyệt đối không nhân bản, không giữ bản sao trong `renders/` hay copy đi đâu khác) sau khi tôi xác nhận đồng ý xuất.
+  + Chụp snapshot bằng `hyperframes snapshot` tại cả trạng thái chuyển động lẫn **điểm dừng cuối (settled frame)** của các cảnh Talking Head, cảnh sản phẩm tách nền và cảnh Full Motion để nghiệm thu trực quan ở tỷ lệ 100% pixel qua `read_file` (kiểm tra không che mặt, không vỡ dấu tiếng Việt, sạch viền sản phẩm tách nền).
+  + KHÔNG bắt buộc mở Studio Preview và KHÔNG render MP4 final mặc định — chuyển thẳng sang bước 6 để đóng gói xuất **1 bộ Project Adobe Premiere Pro** (`<ten-du-an>-Premiere-Project/`) về lại đúng thư mục chứa file video đầu vào (chỉ mở Studio Preview hoặc xuất MP4 khi tôi yêu cầu riêng).
 
 2. ĐỊNH HƯỚNG TÔNG MÀU CHỦ ĐẠO TỪ ASSET KHUYẾN MÃI:
 - KHÔNG dùng mặc định cứng bộ màu của mẫu cũ nếu chương trình khuyến mãi có bộ nhận diện riêng: lấy màu nền, màu chủ đạo và màu nhấn từ các banner/KV/ảnh trong thư mục `"F:\duong-dan\assets-khuyen-mai\"` ghi vào `frame.md` của dự án để toàn bộ thẻ thông tin, bảng giá sale, viền khung, badge giảm giá, vector SVG và hiệu ứng motion đều đồng bộ 100% tinh thần chiến dịch. *(Giao diện Giáng Sinh `creative-mode-noel` chỉ là **tuỳ chọn riêng**, CHỈ bật khi tôi yêu cầu rõ chủ đề Noel/Giáng Sinh — tuyệt đối không tự gắn mặc định).*
@@ -58,9 +58,9 @@ Hãy dựng motion cho video chương trình khuyến mãi từ 3 nguồn đầu
 - Âm thanh SFX tinh gọn đúng nhịp chuyển động (không chèn dày đặc đoạn Talking Head hay B-roll tĩnh): cắt khoảng lặng đầu dưới `-38dB` (`4ms` fade-in), phân cấp âm lượng mềm `0.07–0.24` so với `1.0` của voice (`thump` ~`0.07`, `whoosh-short` ~`0.08–0.09`, `click-soft`/`pop` ~`0.16`, `chime`/`ping` chốt giá sale ~`0.22–0.24`).
 - Toàn bộ cache/temp/model tách nền/frame extract lưu tại `D:\cache` (`TEMP`, `TMP`, `HF_HOME`, `U2NET_HOME`, `Whisper`, `HYPERFRAMES_EXTRACT_CACHE_DIR`), tuyệt đối không dùng ổ `C:`.
 
-6. QUY CHUẨN RENDER TẬN DỤNG TỐI ĐA PHẦN CỨNG & CHỈ XUẤT DUY NHẤT 1 FILE FINAL:
-- Chuẩn bị trước render: Chạy `sync-text.mjs --variables` khớp 100%, tạm đóng toàn bộ `hyperframes preview` đang mở để dồn 100% GPU (RTX NVENC), CPU đa luồng và RAM cho render.
-- Lệnh render tăng tốc phần cứng tối đa: Truyền đầy đủ cờ `--gpu --browser-gpu --workers 8 --no-low-memory-mode --experimental-fast-capture --frames-cache-dir "D:\cache\hf-render-cache"` (hạ `--workers 6` hoặc `auto` nếu máy nhỏ hơn; thêm `--quality delivery` và `$env:HF_SEGMENTED_CAPTURE = "true"` + `--resume` nếu video dài; chỉ lùi về `--experimental-fast-capture=false --resume` nếu cảnh nền tối gặp `suspect small frame`). Khi cắt/re-encode video minh hoạ đầu vào bằng FFmpeg, ưu tiên GPU NVENC (`-c:v h264_nvenc -preset p4 -cq 18 -r 30 -g 30 -keyint_min 30 -movflags +faststart`, fallback `libx264 -threads 0`).
-- Xuất DUY NHẤT 1 file MP4 vào đúng thư mục chứa file video đầu vào: Truyền thẳng `--output "<thu-muc-chua-video-goc>\<ten-video-khuyen-mai-final>.mp4"` — TUYỆT ĐỐI KHÔNG xuất thêm bản sao vào `renders/` hay copy sang bất kỳ nơi nào khác (chỉ khi file video gốc nằm ngay gốc ổ đĩa như `F:\` gặp lỗi Windows `EPERM: mkdir`, mới render tạm vào `D:\cache\hf-out\<ten>.mp4` rồi dùng `Move-Item` — KHÔNG `Copy-Item` — chuyển về thư mục đó và xoá tạm). Kiểm chứng file thành phẩm bằng `ffprobe` + contact sheet `ffmpeg` tại `D:\cache` trước khi bàn giao.
-- Nếu đầu ra là bản YouTube ngang `16:9`: sau khi nghiệm thu thành phẩm, chạy thêm skill `.agents/skills/youtube-seo-metadata/SKILL.md` trên transcript timeline cuối để xuất `<ten-video-khuyen-mai-final>.youtube-seo.json` ngay cạnh file MP4 *(không áp dụng nếu là `9:16`)*.
+6. QUY CHUẨN ĐÓNG GÓI & XUẤT PROJECT ADOBE PREMIERE PRO (SMART HYBRID — KHÔNG XUẤT MP4 MẶC ĐỊNH):
+- Chuẩn bị trước khi đóng gói: Chạy `sync-text.mjs --variables` khớp 100%, đóng mọi `hyperframes preview` đang mở (nếu có) để dồn 100% GPU (RTX NVENC), CPU đa luồng và RAM.
+- Đóng gói Smart Hybrid thành 1 bộ Project Adobe Premiere Pro (`<ten-du-an>-Premiere-Project/`): Chạy `python .agents/skills/e-dit-to-motion/scripts/export_hyperframes_premiere.py --project "<projDir>" --out-dir "<thu-muc-chua-video-goc>\<ten-du-an>-Premiere-Project" --validate` — cảnh Talking Head overlay nền trong suốt xuất **ProRes 4444 Alpha (`.mov`)**, cảnh thân Full Motion / sản phẩm tách nền đặc xuất **H.264 CFR CQ 14 (`.mp4`)**, tách riêng track Intro/Outro Talking Head, Voice và SFX (khi cắt video minh hoạ đầu vào bằng FFmpeg ưu tiên `h264_nvenc`, fallback `libx264`).
+- KHÔNG xuất MP4 final mặc định (chỉ xuất MP4 nếu tôi yêu cầu riêng). Kiểm chứng `XML VALIDATION PASSED` và kiểm tra file XML + `HUONG-DAN-MO-PREMIERE.txt` trước khi bàn giao.
+- Nếu đầu ra là bản YouTube ngang `16:9`: sau khi đóng gói Premiere xong, chạy thêm skill `.agents/skills/youtube-seo-metadata/SKILL.md` trên transcript timeline cuối để xuất `<ten-du-an>.youtube-seo.txt` ngay bên trong `<ten-du-an>-Premiere-Project/` *(không áp dụng nếu là `9:16`)*.
 ```

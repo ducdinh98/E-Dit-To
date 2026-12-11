@@ -4,13 +4,13 @@ description: >-
   Chuyên gia tối ưu hóa YouTube (SEO, Video Editing & Content Creation) cho video YouTube 16:9:
   phân tích transcript timeline cuối cùng để tạo Chapters MM:SS tiếng Việt hấp dẫn (bắt đầu từ 00:00),
   danh sách từ khóa SEO đầy đủ viết thường phân cách dấu phẩy, Top 20 từ khóa SEO tinh gọn, và đoạn mô tả
-  50–90 chữ gần gũi tự nhiên (cấm văn mẫu AI/quảng cáo), xuất duy nhất định dạng JSON thuần UTF-8
-  (`<ten-video-final>.youtube-seo.json` cạnh MP4 16:9 / Premiere-Project/, hoặc trả JSON thuần trong chat).
+  50–90 chữ gần gũi tự nhiên (cấm văn mẫu AI/quảng cáo), xuất file văn bản thuần UTF-8 dễ copy-paste
+  (`<ten-du-an>.youtube-seo.txt` bên trong `<ten-du-an>-Premiere-Project/` hoặc cạnh MP4 `16:9` nếu có, hoặc trả văn bản thuần trong chat).
 ---
 
-# YouTube SEO Metadata (`16:9` — Chapters, Tags, Top 20 Tags & Video Summary JSON)
+# YouTube SEO Metadata (`16:9` — Chapters, Tags, Top 20 Tags & Mô Tả Chuẩn Text)
 
-> Dùng skill này **ở bước cuối của mọi quy trình dựng video YouTube ngang `16:9`** (sau khi nghiệm thu thành phẩm `16:9` MP4 hoặc gói `Premiere-Project/`) hoặc **khi người dùng gọi trực tiếp để tối ưu SEO YouTube từ transcript/video**.
+> Dùng skill này **ở bước cuối của mọi quy trình dựng video YouTube ngang `16:9`** (sau khi đóng gói xong bộ `<ten-du-an>-Premiere-Project/` hoặc nghiệm thu MP4 `16:9` nếu có yêu cầu xuất riêng) hoặc **khi người dùng gọi trực tiếp để tối ưu SEO YouTube từ transcript/video**.
 > **KHÔNG** áp dụng cho video dọc `9:16` Shorts / Reels / TikTok trừ khi người dùng yêu cầu riêng.
 
 ---
@@ -62,28 +62,42 @@ Bạn đóng vai **chuyên gia tối ưu hóa YouTube (SEO, Video Editing & Cont
 
 ---
 
-## 3. Yêu Cầu Định Dạng Đầu Ra & Tự Kiểm Định (`JSON` Thuần)
+## 3. Yêu Cầu Định Dạng Đầu Ra & Tự Kiểm Định (File Text Thuần Dễ Copy)
 
-1. **Cấu trúc JSON chuẩn (KHÔNG có markdown backticks bao quanh khi xuất file hoặc khi trả JSON thuần):**
-   ```json
-   {
-     "summary": "đoạn mô tả tự nhiên, gần gũi khoảng 50-90 chữ",
-     "chapters": "00:00 - Giới thiệu\n01:20 - ...",
-     "tags": "từ khóa 1, từ khóa 2, từ khóa 3, ...",
-     "topTags": "từ khóa 1, từ khóa 2, ..."
-   }
+1. **Cấu trúc văn bản chuẩn (KHÔNG dấu ngoặc nhọn `{}` JSON, KHÔNG bọc ngoặc kép `""`, KHÔNG ký tự `\n` thoát chuỗi, KHÔNG bọc ` ``` ` trong file `.txt`):**
+   ```text
+   ==================================================
+   MÔ TẢ VIDEO (DÁN VÀO Ô MÔ TẢ YOUTUBE)
+   ==================================================
+   đoạn mô tả tự nhiên, gần gũi khoảng 50–90 chữ
+
+   ==================================================
+   TIMELINE / CHAPTERS (DÁN VÀO DƯỚI PHẦN MÔ TẢ)
+   ==================================================
+   00:00 - Giới thiệu
+   01:20 - ...
+
+   ==================================================
+   TOP 20 TỪ KHÓA SEO (DÁN THẲNG Ô TAGS YOUTUBE)
+   ==================================================
+   từ khóa 1, từ khóa 2, ...
+
+   ==================================================
+   TỪ KHÓA SEO ĐẦY ĐỦ (40–50 TỪ KHÓA)
+   ==================================================
+   từ khóa 1, từ khóa 2, từ khóa 3, ...
    ```
-   *(Lưu ý: Khi ghi thành file JSON hoặc trả raw JSON theo yêu cầu, nội dung file bắt đầu trực tiếp bằng `{` và kết thúc bằng `}`, không bọc ` ```json ... ``` `; ký tự xuống dòng giữa các chương trong `"chapters"` được encode chuẩn JSON `\n`.)*
+   *(Lưu ý: Nội dung file `.txt` bắt đầu trực tiếp bằng tiêu đề phân đoạn trên — xuống dòng thật giữa từng chương trong `TIMELINE / CHAPTERS` để người dùng bôi đen copy-paste thẳng lên YouTube Studio mà không cần chỉnh sửa. Chỉ xuất JSON nếu người dùng yêu cầu riêng định dạng JSON.)*
 
 2. **Quy tắc xuất kết quả theo ngữ cảnh gọi:**
    - **Khi nằm trong quy trình dựng video YouTube `16:9` (`e-dit-to-motion` / `motion-*` / `tech-review-aroll-broll-premiere`):**
-     - Ghi ra đúng `1` file JSON UTF-8 (không BOM) đặt tên `<ten-video-final>.youtube-seo.json` tại đúng thư mục chứa file MP4 `16:9` thành phẩm (hoặc bên trong thư mục `Premiere-Project/` đối với Mẫu 6), **không tạo thêm file MP4 phụ** và chỉ báo cáo tóm tắt vị trí file + 4 đầu mục trong lời nhắn bàn giao.
-     - Vẫn giữ nguyên 100% quy tắc chỉ xuất **duy nhất 1 file MP4**; tệp `.youtube-seo.json` chỉ là metadata văn bản bổ trợ cho bước đăng YouTube.
-   - **Khi người dùng đưa trực tiếp transcript/video để sinh SEO trong chat:** trả về **duy nhất JSON thuần không có markdown backticks xung quanh** (trừ khi người dùng chỉ định đường dẫn lưu file).
+     - Ghi ra đúng `1` file text UTF-8 (không BOM) đặt tên `<ten-du-an>.youtube-seo.txt` ngay **bên trong thư mục `<ten-du-an>-Premiere-Project/`** (hoặc `Premiere-Project/` đối với Mẫu 6, hay cạnh file MP4 `16:9` nếu người dùng yêu cầu render MP4), **không tạo thêm file MP4 phụ** và chỉ báo cáo tóm tắt vị trí file + 4 đầu mục trong lời nhắn bàn giao.
+     - Tệp `.youtube-seo.txt` chỉ là metadata văn bản bổ trợ cho bước đăng YouTube sau khi bạn tự xuất video trên Premiere Pro.
+   - **Khi người dùng đưa trực tiếp transcript/video để sinh SEO trong chat:** trả về **văn bản thuần đúng chuẩn 4 phần ở trên để copy ngay** (trừ khi người dùng chỉ định đường dẫn lưu file hoặc yêu cầu định dạng khác).
 
 3. **Checklist tự kiểm định bắt buộc trước khi ghi file / trả lời:**
-   - Parse được thành JSON hợp lệ (`json.load` / `JSON.parse`), đủ đúng 4 khóa `"summary"`, `"chapters"`, `"tags"`, `"topTags"`.
-   - `"chapters"` bắt đầu bằng `"00:00 - "`, mọi timestamp đúng dạng `MM:SS - ...` (tuyệt đối không có `HH:MM:SS` hay `[MM:SS]`), tăng dần hợp lý theo timeline thật.
-   - `"tags"` viết thường 100%, 1 dòng duy nhất, không đánh số/ký tự lạ, đúng số lượng mục tiêu (`~${reqTags}`).
-   - `"topTags"` viết thường 100%, 1 dòng duy nhất, đếm đúng `20` từ khóa phân cách bằng dấu phẩy.
-   - `"summary"` đúng đại từ xưng hô tự nhiên trong transcript (`mình - anh em` hoặc `mình - các bạn`), dài trong khoảng **`50 – 90` chữ**, **0** cụm từ khuôn sáo AI/quảng cáo trong danh sách cấm.
+   - File `.txt` mở đọc bình thường (UTF-8 thuần, không BOM), đủ rõ ràng 4 phần tách biệt (`MÔ TẢ VIDEO`, `TIMELINE / CHAPTERS`, `TOP 20 TỪ KHÓA SEO`, `TỪ KHÓA SEO ĐẦY ĐỦ`), **không** dính dấu ngoặc JSON/markdown fence.
+   - `TIMELINE / CHAPTERS` bắt đầu bằng `00:00 - `, xuống dòng thật từng dòng, mọi timestamp đúng dạng `MM:SS - ...` (tuyệt đối không có `HH:MM:SS` hay `[MM:SS]`), tăng dần hợp lý theo timeline thật.
+   - `TỪ KHÓA SEO ĐẦY ĐỦ` viết thường 100%, 1 dòng duy nhất, không đánh số/ký tự lạ, đúng số lượng mục tiêu (`~${reqTags}`).
+   - `TOP 20 TỪ KHÓA SEO` viết thường 100%, 1 dòng duy nhất, đếm đúng `20` từ khóa phân cách bằng dấu phẩy.
+   - `MÔ TẢ VIDEO` đúng đại từ xưng hô tự nhiên trong transcript (`mình - anh em` hoặc `mình - các bạn`), dài trong khoảng **`50 – 90` chữ**, **0** cụm từ khuôn sáo AI/quảng cáo trong danh sách cấm.

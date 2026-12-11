@@ -1,7 +1,7 @@
 ---
 name: motion-reedit-foreign
 description: >-
-  Dựng lại & lồng tiếng Việt video YouTube 16:9 (1920x1080 @ 60fps) từ 1 file video gốc nước ngoài duy nhất + kịch bản + voice tiếng Việt (kèm file .srt gốc tuỳ chọn): bóc băng song song Whisper cấp word-timestamp, xuất CUT_SHEET.md duyệt trước, giữ 100% footage từ 1 source gốc, bảo toàn tiếng gốc + Vietsub sạch cho đoạn [TRÍCH CLIP] (loudnorm), chỉ dựng Motion Creative Mode bo góc nhẹ ở Disclaimer & Outro, render 60fps SDR tối đa phần cứng và tuỳ chọn chuyển đổi bản dọc 9:16 TikTok/Reels/Shorts qua NTFS Junction + phụ đề Safe Zone.
+  Dựng lại & lồng tiếng Việt video YouTube 16:9 (1920x1080 @ 60fps) từ 1 file video gốc nước ngoài duy nhất + kịch bản + voice tiếng Việt (kèm file .srt gốc tuỳ chọn): bóc băng song song Whisper cấp word-timestamp, xuất CUT_SHEET.md duyệt trước, giữ 100% footage từ 1 source gốc, bảo toàn tiếng gốc + Vietsub sạch cho đoạn [TRÍCH CLIP] (loudnorm), chỉ dựng Motion Creative Mode bo góc nhẹ ở Disclaimer & Outro, đóng gói 60fps Smart Hybrid ra Project Adobe Premiere Pro và tuỳ chọn bản dọc 9:16 TikTok/Reels/Shorts qua NTFS Junction + phụ đề Safe Zone.
 ---
 
 # Motion Re-Edit Foreign (`16:9 @ 60fps` & Tuỳ Chọn `9:16`) — Bản Độc Lập Đầy Đủ
@@ -45,7 +45,7 @@ description: >-
 
 ---
 
-## GIAI ĐOẠN 2 — DỰNG & XUẤT BẢN NGANG `16:9` (`1920×1080 @ 60fps`) QUA 3 BƯỚC
+## GIAI ĐOẠN 2 — DỰNG & ĐÓNG GÓI BẢN NGANG `16:9` (`1920×1080 @ 60fps`) QUA 2 CỔNG DUYỆT
 
 1. **Bước 1 — Cắt Source chuẩn Keyframe, Dựng Master Audio & Chốt `BRIEF.md`:**
    - Cắt toàn bộ đoạn `SOURCE IN–OUT` vào `assets/broll/shot-XX.mp4` (`-an`, chuẩn màu SDR `yuv420p`, re-encode keyframe đều `-c:v h264_nvenc -preset p4 -cq 18 -r 30 -g 30 -keyint_min 30 -movflags +faststart`, fallback `libx264 -r 30 -g 30 -keyint_min 30 -sc_threshold 0 -movflags +faststart`, hoặc `60` nếu nguồn 60fps) để seek mượt ở `60fps`.
@@ -53,7 +53,7 @@ description: >-
 2. **Bước 2 — Dựng & Duyệt Storyboard `16:9` (CỔNG DUYỆT 2):**
    - Tạo `STORYBOARD.md`, `boards/storyboard.html` và xuất bộ ảnh PNG qua Chromium thể hiện toàn bộ mạch cắt dựng + thiết kế chi tiết `Disclaimer` & `Outro`.
    - **DỪNG LẠI** chờ người dùng duyệt Storyboard trước khi code scenes.
-3. **Bước 3 — Code Scenes, `hyperframes check --strict`, Snapshot & Studio Preview (CỔNG DUYỆT 3):**
+3. **Bước 3 — Code Scenes, `hyperframes check --strict`, Snapshot & Xuất Project Adobe Premiere Pro:**
    - **Quy chuẩn `Disclaimer` & `Outro` (`Creative Mode` bo góc nhẹ):**
      - `Disclaimer`: Nền giấy kem `#EFE9D9`, viền mực `#0F0F0F` dày `4px–5px`, bóng đổ cứng lệch góc `#E85A1F` trên `1` khối tiêu điểm, bo cong nhẹ 4 góc (`18px–24px` khung lớn, `12px–16px` thẻ nhỏ, `999px` pill — cấm `0px`), đồ hoạ inline `<svg>` sắc nét chiếm `50%–65%` khung hình.
      - `Outro`: Nền xanh đậm `#136636`, chữ kem `#EFE9D9`, nút đăng ký kênh vàng `#F5C518` kèm icon SVG chuông/dấu đóng.
@@ -63,7 +63,7 @@ description: >-
      - Nhúng `@font-face Be Vietnam Pro` (`500–900`, `line-height: 1.14–1.20`) ngay trong `<template><style>` của từng sub-composition và `index.html`, đồng bộ cho cả HTML và SVG `<text>`, đảm bảo tương phản WCAG AA (`#136636`, `#B83B0B`). Các cụm chữ/SVG trong `Disclaimer` & `Outro` chỉ bật tại `t >= start + 0.05s` theo Whisper.
      - Khai báo đầy đủ `data-composition-variables` (nhãn tiếng Việt) trên `index.html`.
      - SFX chỉ chèn dịu (`0.07–0.24`, cắt khoảng lặng dưới `-38dB`, `4ms` fade-in) ở `Disclaimer` & `Outro`; gắn `preload="auto"` cho các thẻ `<audio>` SFX nhỏ (giữ `preload="metadata"` cho `voice-master.wav`) để không dính cảnh báo `clip_media_fit`.
-   - Chạy `sync-text.mjs --variables` khớp 100%, chạy `npx --yes hyperframes@0.8.181 check --strict` đạt **0 lỗi / 0 cảnh báo**, chụp `hyperframes snapshot` cả giữa nhịp và `settled frame`, mở **HyperFrames Studio Preview** cho người dùng duyệt rồi mới render `16:9`.
+   - Chạy `sync-text.mjs --variables` khớp 100%, chạy `npx --yes hyperframes@0.8.181 check --strict` đạt **0 lỗi / 0 cảnh báo**, chụp `hyperframes snapshot` cả giữa nhịp và `settled frame` để kiểm chứng trực quan bằng `read_file` *(KHÔNG bắt buộc mở Studio Preview trừ khi người dùng yêu cầu riêng)*, rồi đóng gói thẳng ra `<ten-final>-16x9-Premiere-Project/`.
 
 ---
 
@@ -80,16 +80,15 @@ Nếu người dùng bật tuỳ chọn làm thêm bản dọc `9:16` (`Có — 
    - Tạo `compositions/captions.html` từ chính tả sạch trong `CUT_SHEET.md` + Vietsub và đồng bộ word-timestamp Whisper, tối đa `2` dòng/lượt (`<= 64` ký tự), `0` chồng lấn.
    - Kiểu chữ đơn giản, dễ đọc, KHÔNG hiệu ứng: font `Be Vietnam Pro` đậm `~38px`, chữ trắng `#FFFFFF` trên nền hộp đen mờ `rgba(15,15,15,0.86)` bo góc nhẹ.
    - Đặt trong vùng Safe Zone né UI đáy và cột nút phải TikTok (`bottom: ~425px`, `left: ~68px`, `right: ~164px`); toàn bộ đồ hoạ và cửa sổ video chính nằm phía trên vùng phụ đề.
-5. **Quy trình duyệt `9:16`:** Xuất bộ ảnh PNG Storyboard `9:16` để người dùng duyệt trước → Code scenes + `captions.html` → `sync-text.mjs --variables` + `npx --yes hyperframes@0.8.181 check --strict` đạt **0 lỗi / 0 cảnh báo** + soi snapshot thực tế → Render final.
+5. **Quy trình duyệt `9:16`:** Xuất bộ ảnh PNG Storyboard `9:16` để người dùng duyệt trước → Code scenes + `captions.html` → `sync-text.mjs --variables` + `npx --yes hyperframes@0.8.181 check --strict` đạt **0 lỗi / 0 cảnh báo** + soi snapshot thực tế bằng `read_file` → Đóng gói ra `<ten-final>-9x16-Premiere-Project/`.
 
 ---
 
-## QUY CHUẨN RENDER 60FPS TỐI ĐA PHẦN CỨNG & NGHIỆM THU ĐẦU RA (ÁP DỤNG CHO CẢ `16:9` & `9:16`)
+## QUY CHUẨN ĐÓNG GÓI PROJECT PREMIERE PRO `60FPS` & NGHIỆM THU (ÁP DỤNG CHO CẢ `16:9` & `9:16`)
 
-1. Tắt toàn bộ tiến trình `hyperframes preview` trước khi render và **không chạy song song `2` lệnh render trên cùng `1` GPU**.
-2. Thiết lập `$env:TEMP = "D:\cache\temp"`, `$env:TMP = "D:\cache\temp"`, `$env:HF_SEGMENTED_CAPTURE = "true"`, rồi chạy:
-   `npx --yes hyperframes@0.8.181 render "<projDir>" --output "<thu-muc-chua-file-dau-vao>\<ten-final>.mp4" --fps 60 --quality delivery --sdr --workers 8 --gpu --browser-gpu --experimental-fast-capture --resume --frames-cache-dir "D:\cache\hf-render-cache"`
-   *(Hạ `--workers 6` hoặc `auto` nếu máy ít VRAM/RAM; nếu cảnh tối nền đen gây `suspect small frame` hoặc stall capture, chạy nối tiếp với `--experimental-fast-capture=false --resume` giữ nguyên các phân đoạn đã hoàn tất.)*
-3. **Chỉ xuất duy nhất `1` file MP4 cho mỗi định dạng** vào đúng thư mục đích (chỉ `Move-Item` từ `D:\cache\hf-out\` nếu gốc ổ đĩa bị `EPERM`); xoá sạch thư mục tạm `renders/` và `.hf-transaction-*` còn sót (nếu có) sau khi xong.
-4. **Nghiệm thu hậu xuất bắt buộc:** Kiểm tra bằng `ffprobe` (`1920x1080` hoặc `1080x1920`, `60fps`, `h264`/`aac`, `yuv420p`, khớp thời lượng `voice-master.wav`) + `ffmpeg -af ebur128=peak=true` (Integrated LUFS, LRA, True Peak) + xuất `2` bảng ảnh contact sheet (toàn tuyến & các mốc trọng điểm) vào `D:\cache` và soi trực quan bằng `read_file`.
-5. **SEO YouTube `16:9` (`youtube-seo-metadata`):** Ngay sau khi nghiệm thu bản ngang `16:9`, tự động chạy skill [youtube-seo-metadata](../youtube-seo-metadata/SKILL.md) trên transcript timeline cuối (`voice-master.wav` / `CUT_SHEET.md`) để xuất `<ten-final>.youtube-seo.json` cạnh file MP4 `16:9` *(chỉ áp dụng cho bản `16:9`, không chạy cho bản `9:16`)*.
+1. Tắt mọi tiến trình `hyperframes preview` (nếu có).
+2. Thiết lập `$env:TEMP = "D:\cache\temp"`, `$env:TMP = "D:\cache\temp"`, rồi chạy:
+   `python .agents/skills/e-dit-to-motion/scripts/export_hyperframes_premiere.py --project "<projDir>" --out-dir "<thu-muc-chua-file-dau-vao>\<ten-final>-Premiere-Project" --fps 60 --validate`
+3. Cơ chế Smart Hybrid xuất `Disclaimer`/`Outro` thành clip **H.264 CFR CQ 14 (`.mp4`)**, thanh Vietsub / track `captions` nền trong suốt thành **ProRes 4444 Alpha (`.mov`)**, giữ nguyên toàn bộ clip `shot-XX.mp4`, `voice-master.wav` & SFX tách riêng từng track trong Premiere *(KHÔNG xuất MP4 final mặc định)*.
+4. Kiểm chứng `XML VALIDATION PASSED`, mở `HUONG-DAN-MO-PREMIERE.txt` xác nhận track *(chỉ chạy `hyperframes render ...` xuất MP4 khi người dùng yêu cầu riêng)*.
+5. **SEO YouTube `16:9` (`youtube-seo-metadata`):** Ngay sau khi đóng gói xong bản ngang `16:9`, tự động chạy skill [youtube-seo-metadata](../youtube-seo-metadata/SKILL.md) trên transcript timeline cuối (`voice-master.wav` / `CUT_SHEET.md`) để xuất `<ten-final>.youtube-seo.txt` ngay bên trong `<ten-final>-16x9-Premiere-Project/` *(chỉ áp dụng cho bản `16:9`, không chạy cho bản `9:16`)*.

@@ -27,3 +27,18 @@ Tài liệu đúc kết DNA biên tập học trực tiếp từ video tham chi�
   - Dùng bộ `Be Vietnam Pro` (500–900) + `JetBrains Mono` (700–800) bản offline trong `assets/fonts/`.
   - `font-display: block;` trong `@font-face` để không bao giờ xuất hiện chữ fallback khi render.
   - Chuẩn hoá chuỗi Unicode NFC; mọi icon (`✓`, `⚡`, cờ) vẽ bằng Inline `<svg>`.
+
+## 4. Chế độ Dọc `9:16` (TikTok / Reels / YouTube Shorts — Mẫu 6B)
+- **Độ phân giải Sequence & Canvas:**
+  - Canvas thiết kế HyperFrames logic: **`1080×1920`**.
+  - Sequence Premiere mặc định: **`2160×3840`** (4K dọc, xuất Alpha `--scale 2`) hoặc **`1080×1920`** (FHD dọc, xuất Alpha `--scale 1`), đồng bộ tự động với XML/A-Roll dọc đầu vào.
+- **TikTok Safe Zone (`assets/TikTok+Safe+Zone.png` trên hệ quy chiếu `1080×1920`):**
+  - Top Dead Zone: `y >= 160px` (chừa trống `160px` mép trên).
+  - Bottom Dead Zone: `y <= 1440px` (chừa trống `480px` mép dưới tránh caption, tên kênh và thanh nhạc).
+  - Left Margin: `x >= 120px`.
+  - Right Margin (chữ L ngược): nửa trên `y: 160..840px` giữ `x <= 960px` (rộng `840px`); nửa dưới `y: 840..1440px` lùi sâu `x <= 760px` (rộng `640px`, tránh cột nút Avatar/Tim/Bình luận/Share).
+- **Vị trí Overlay & Tự động Scale B-Roll Ngang (`16:9` → `9:16`):**
+  - Không dùng `rail-left`/`rail-right` của `16:9`; đặt tối đa `1–2` thẻ/pill overlay gọn vào dải trên (`y: 170..430px, x: 120..960px`) hoặc dải dưới-trái (`y: 1020..1420px, x: 120..760px`), tránh đè mặt/bàn tay.
+  - B-Roll quay ngang (`3840×2160` / `1920×1080`) trên Track V2 mặc định dùng `"fit": "cover"` (`scale` tự tính trong `build_premiere_xml.py`) để phủ kín chiều cao dọc; ảnh/clip báo chí hoặc màn hình chữ ngang dùng `"fit": "contain"` (`~94%` chiều ngang, `center_y: -0.04` nằm gọn Safe Zone) kết hợp quét highlight vàng dạ quang.
+  - Ảnh test Camera (`cam_slides`) tự căn khung `88% × 62%` nằm phía trên đáy Safe Zone trên nền dot-grid `#0B0B0B`.
+- **Không xuất file SEO YouTube:** Bản dọc `9:16` **KHÔNG** chạy `youtube-seo-metadata` (chỉ áp dụng cho YouTube `16:9`).

@@ -16,7 +16,7 @@
 - Phụ đề gốc của video nguồn (tuỳ chọn): "D:\Thu-muc-du-an\video-goc.en.srt"
 - Thư mục xuất thành phẩm: "D:\Thu-muc-du-an"
 - Làm thêm phiên bản dọc 9:16 TikTok/Reels/Shorts: [Có — Giữ full thời lượng / Có — Cắt đoạn CTA & Outro / Không]
-Đọc `LESSONS_LEARNED.md` và `FRAME.md` trước khi làm; giữ 100% voice VI thực tế & 100% footage từ 1 source gốc, bảo toàn tiếng gốc (loudnorm -13/-15 LUFS) + Vietsub cho [TRÍCH CLIP], chỉ dựng Motion Creative Mode bo góc nhẹ ở Disclaimer & Outro, qua đủ các cổng duyệt (`CUT_SHEET.md` -> `BRIEF.md` -> Storyboard PNG -> `check --strict` 0/0 + Snapshot + Studio Preview), render 60fps SDR tối đa GPU (--workers 8, cache D:\cache), nghiệm thu ffprobe + ebur128 + contact sheet, chỉ xuất duy nhất 1 MP4 (mỗi định dạng) vào thư mục đích và chạy skill `youtube-seo-metadata` xuất JSON SEO YouTube cho bản 16:9.
+Đọc `LESSONS_LEARNED.md` và `FRAME.md` trước khi làm; giữ 100% voice VI thực tế & 100% footage từ 1 source gốc, bảo toàn tiếng gốc (loudnorm -13/-15 LUFS) + Vietsub cho [TRÍCH CLIP], chỉ dựng Motion Creative Mode bo góc nhẹ ở Disclaimer & Outro, qua đủ 2 cổng duyệt (`CUT_SHEET.md` -> `BRIEF.md` -> Storyboard PNG) + `check --strict` 0/0 + Snapshot QA (KHÔNG bắt buộc Studio Preview, KHÔNG render MP4 final mặc định), đóng gói 60fps Smart Hybrid thành bộ Project Adobe Premiere Pro (`ProRes 4444 Alpha` + `H.264 CFR CQ 14` + `source` tách track, `XML VALIDATION PASSED`, cache D:\cache) vào thư mục đích và chạy skill `youtube-seo-metadata` xuất `<ten-du-an>.youtube-seo.txt` bên trong `<ten-du-an>-Premiere-Project/` cho bản 16:9.
 ```
 
 ---
@@ -31,7 +31,7 @@
 - Phụ đề gốc của video nguồn (tuỳ chọn): "D:\Thu-muc-du-an\video-goc.en.srt"
 - Thư mục xuất thành phẩm: "D:\Thu-muc-du-an"
 - Làm thêm phiên bản dọc 9:16 TikTok/Reels/Shorts: [Có — Giữ full thời lượng / Có — Cắt đoạn CTA & Outro / Không]
-Làm đúng quy trình duyệt (`CUT_SHEET.md` -> `BRIEF.md` -> Storyboard PNG -> `check --strict` 0/0 + Snapshot + Studio Preview), dùng 100% voice VI + 1 source MP4 gốc, giữ tiếng gốc (`loudnorm`) + Vietsub sạch ở [TRÍCH CLIP], chỉ dựng Motion Creative Mode bo góc nhẹ tại Disclaimer & Outro (bản 9:16 tái sử dụng `assets/` qua NTFS Junction, Cover/95% chứa chữ ngang + 1 track phụ đề Safe Zone), render 60fps SDR tối đa GPU (--workers 8, cache D:\cache), nghiệm thu `ffprobe` + `ebur128` + contact sheet, chỉ xuất duy nhất 1 MP4 (mỗi định dạng) vào thư mục đích và chạy skill `youtube-seo-metadata` xuất JSON SEO YouTube cho bản 16:9.
+Làm đúng quy trình 2 cổng duyệt (`CUT_SHEET.md` -> `BRIEF.md` -> Storyboard PNG) + `check --strict` 0/0 + Snapshot QA (KHÔNG bắt buộc Studio Preview, KHÔNG render MP4 final mặc định), dùng 100% voice VI + 1 source MP4 gốc, giữ tiếng gốc (`loudnorm`) + Vietsub sạch ở [TRÍCH CLIP], chỉ dựng Motion Creative Mode bo góc nhẹ tại Disclaimer & Outro (bản 9:16 tái sử dụng `assets/` qua NTFS Junction, Cover/95% chứa chữ ngang + 1 track phụ đề Safe Zone), đóng gói 60fps Smart Hybrid thành bộ Project Adobe Premiere Pro (`ProRes 4444 Alpha` + `H.264 CFR CQ 14` + `source` tách track, `XML VALIDATION PASSED`, cache D:\cache) vào thư mục đích và chạy skill `youtube-seo-metadata` xuất `<ten-du-an>.youtube-seo.txt` bên trong `<ten-du-an>-Premiere-Project/` cho bản 16:9.
 ```
 
 ---
@@ -46,7 +46,7 @@ Hãy thực hiện dự án dựng lại (re-edit & lồng tiếng Việt) video
 - **File thu âm giọng đọc tiếng Việt mới (Voice Master)**: `"D:\Thu-muc-du-an\voice-da-cut.wav"`
 - **File video gốc nước ngoài (Source duy nhất)**: `"D:\Thu-muc-du-an\video-goc.mp4"`
 - **File phụ đề gốc của video nguồn (tuỳ chọn, để đối chiếu nhanh)**: `"D:\Thu-muc-du-an\video-goc.en.srt"`
-- **Thư mục xuất file thành phẩm duy nhất**: `"D:\Thu-muc-du-an"`
+- **Thư mục xuất bộ Project Premiere Pro duy nhất**: `"D:\Thu-muc-du-an"`
 - **Làm thêm phiên bản dọc 9:16 TikTok/Reels/Shorts từ dự án 16:9 sau khi xong**: `[Có — Giữ full thời lượng / Có — Cắt đoạn CTA & Outro / Không]`
 
 Bắt buộc đọc trước `LESSONS_LEARNED.md` ở gốc workspace và `.agents/skills/hyperframes-creative/frame-presets/creative-mode/FRAME.md` trước khi thực hiện. Toàn bộ cache, model Whisper, file tạm và frame cache render đặt trong `D:\cache` (tuyệt đối không lưu tạm sang ổ `C:`).
@@ -85,14 +85,14 @@ Bắt buộc đọc trước `LESSONS_LEARNED.md` ở gốc workspace và `.agen
 
 ---
 
-### GIAI ĐOẠN 2 — DỰNG & XUẤT BẢN NGANG `16:9` (`1920x1080 @ 60fps`) QUA 3 BƯỚC
+### GIAI ĐOẠN 2 — DỰNG & ĐÓNG GÓI BẢN NGANG `16:9` (`1920x1080 @ 60fps`) QUA 2 CỔNG DUYỆT
 1. **Bước 1 (Cắt Source chuẩn Keyframe, Dựng Master Audio & Chốt `BRIEF.md`)**:
    - Cắt toàn bộ clip `SOURCE IN–OUT` vào `assets/broll/shot-XX.mp4`: tắt tiếng gốc (`-an`), chuẩn màu SDR `yuv420p`, re-encode keyframe đều (`-c:v h264_nvenc -preset p4 -cq 18 -r 30 -g 30 -keyint_min 30 -movflags +faststart`, fallback `libx264 -r 30 -g 30 -keyint_min 30 -sc_threshold 0 -movflags +faststart`, hoặc `60` nếu gốc 60fps) để seek mượt ở 60fps.
    - Xuất lưới kiểm chứng `START / MID / END` cho toàn bộ clip đã cắt vào `D:\cache`, soi trực quan bằng `read_file` và cắt lại ngay mọi biên bị lẹm cảnh chuyển, menu, flash trắng hay khung đen. Nếu có điểm nối giọng Việt ↔ tiếng gốc, kiểm tra chất lượng âm thanh tại mọi điểm nối. Chốt `BRIEF.md`.
 2. **Bước 2 (Dựng & Duyệt Storyboard 16:9 — CỔNG DUYỆT 2)**:
    - Tạo `STORYBOARD.md`, `boards/storyboard.html` và xuất bộ ảnh PNG qua Chromium để tôi xem trực quan toàn bộ mạch cắt dựng + thiết kế `Disclaimer` & `Outro`.
    - **DỪNG LẠI** chờ tôi duyệt Storyboard trước khi code scenes.
-3. **Bước 3 (Code Scenes, HyperFrames Check, Snapshot & Studio Preview — CỔNG DUYỆT 3)**:
+3. **Bước 3 (Code Scenes, HyperFrames Check, Snapshot & Xuất Project Adobe Premiere Pro)**:
    - Quy chuẩn thiết kế `Disclaimer` & `Outro`:
      + `Disclaimer`: Nền giấy kem `#EFE9D9`, viền mực `#0F0F0F` dày `4px–5px`, bóng đổ cứng lệch góc `#E85A1F` trên 1 khối tiêu điểm, bo cong nhẹ 4 góc (`18px–24px` khung lớn, `12px–16px` thẻ nhỏ, `999px` pill — cấm `0px`), ẩn dụ SVG nội tuyến sắc nét (`50%–65%` khung).
      + `Outro`: Nền xanh đậm `#136636`, chữ kem `#EFE9D9`, nút đăng ký kênh vàng `#F5C518` kèm icon SVG chuông/dấu đóng.
@@ -102,8 +102,7 @@ Bắt buộc đọc trước `LESSONS_LEARNED.md` ở gốc workspace và `.agen
      + Nhúng `@font-face Be Vietnam Pro` (`500–900`, `line-height 1.14–1.20`) ngay trong `<template><style>` của từng sub-composition và `index.html`, đồng bộ cho cả HTML và SVG `<text>`, đảm bảo tương phản WCAG AA (`#136636`, `#B83B0B`). Các cụm chữ/SVG trong `Disclaimer` & `Outro` chỉ bật khớp word-timestamp (`t >= start + 0.05s`).
      + Khai báo đầy đủ `data-composition-variables` (nhãn tiếng Việt) trên `index.html`.
      + SFX: chỉ chèn dịu (`0.07–0.24`, cắt khoảng lặng dưới `-38dB`, `4ms` fade-in) cho `Disclaimer` & `Outro`; đặt `preload="auto"` cho các file SFX nhỏ (giữ `preload="metadata"` cho `voice-master.wav`) để tránh cảnh báo `clip_media_fit`.
-   - Chạy `sync-text.mjs --variables` khớp 100%, chạy `npx --yes hyperframes@0.8.181 check --strict` đạt **0 lỗi / 0 cảnh báo**, chụp `hyperframes snapshot` kiểm chứng giữa nhịp + trạng thái dừng cuối (`settled frame`), mở **HyperFrames Studio Preview** kèm ảnh snapshot cho tôi duyệt.
-   - **CHỈ RENDER MP4 16:9** sau khi tôi xác nhận đồng ý.
+   - Chạy `sync-text.mjs --variables` khớp 100%, chạy `npx --yes hyperframes@0.8.181 check --strict` đạt **0 lỗi / 0 cảnh báo**, chụp `hyperframes snapshot` kiểm chứng giữa nhịp + trạng thái dừng cuối (`settled frame`) bằng `read_file` *(KHÔNG bắt buộc mở Studio Preview trừ khi tôi yêu cầu riêng)*, rồi đóng gói thẳng ra `<ten-du-an>-16x9-Premiere-Project/`.
 
 ---
 
@@ -119,18 +118,16 @@ Sau khi hoàn thiện bản `16:9`, dựng dự án dọc `videos/<ten-du-an>-9x
    - Tạo 1 track phụ đề thống nhất (`compositions/captions.html`) lấy chính tả sạch từ `CUT_SHEET.md` + Vietsub và đồng bộ word-timestamp Whisper, tối đa `2` dòng/lượt (`<= 64` ký tự), `0` chồng lấn.
    - Kiểu chữ đơn giản, dễ đọc, KHÔNG hiệu ứng: font `Be Vietnam Pro` đậm `~38px`, chữ trắng `#FFFFFF` trên nền hộp đen mờ `rgba(15,15,15,0.86)` bo góc nhẹ.
    - Đặt trong vùng Safe Zone né UI đáy và cột nút phải TikTok (`bottom: ~425px`, `left: ~68px`, `right: ~164px`); toàn bộ đồ họa/cửa sổ video chính nằm phía trên vùng phụ đề để không bao giờ bị đè.
-5. **Quy trình duyệt `9:16`**: Xuất bộ ảnh PNG Storyboard `9:16` để tôi duyệt trước → Code scenes + `captions.html` → chạy `sync-text.mjs --variables` + `npx --yes hyperframes@0.8.181 check --strict` đạt **0 lỗi / 0 cảnh báo** + soi snapshot thực tế → Render final.
+5. **Quy trình duyệt `9:16`**: Xuất bộ ảnh PNG Storyboard `9:16` để tôi duyệt trước → Code scenes + `captions.html` → chạy `sync-text.mjs --variables` + `npx --yes hyperframes@0.8.181 check --strict` đạt **0 lỗi / 0 cảnh báo** + soi snapshot thực tế bằng `read_file` → Đóng gói ra `<ten-du-an>-9x16-Premiere-Project/`.
 
 ---
 
-### QUY CHUẨN RENDER 60FPS TỐI ĐA PHẦN CỨNG & NGHIỆM THU ĐẦU RA (ÁP DỤNG CHO CẢ 16:9 & 9:16)
-1. Tắt toàn bộ tiến trình `hyperframes preview` trước khi render và **không chạy song song 2 lệnh render trên cùng 1 GPU**.
-2. Thiết lập `$env:TEMP = "D:\cache\temp"`, `$env:TMP = "D:\cache\temp"`, `$env:HF_SEGMENTED_CAPTURE = "true"`, rồi chạy:
-   `npx --yes hyperframes@0.8.181 render --output "<THƯ_MỤC_XUẤT>\<ten-video-output>.mp4" --fps 60 --quality delivery --sdr --workers 8 --gpu --browser-gpu --experimental-fast-capture --resume --frames-cache-dir "D:\cache\hf-render-cache"`
-   *(Nếu gặp cảnh tối báo `suspect small frame` hoặc stall capture, chạy nối tiếp với `--experimental-fast-capture=false --resume` để tận dụng lại các phân đoạn đã xong.)*
-3. **Chỉ xuất duy nhất 1 file MP4 cho mỗi định dạng** vào đúng thư mục đích (không giữ bản sao trong `renders/`, chỉ `Move-Item` từ `D:\cache\hf-out\` nếu gốc ổ đĩa bị `EPERM`); sau khi render xong xoá sạch thư mục tạm `renders/` và thư mục `.hf-transaction-*` (nếu còn sót).
-4. **Nghiệm thu hậu xuất bắt buộc trước khi bàn giao**:
-   - Kiểm tra file MP4 bằng `ffprobe` (đúng `1920x1080` hoặc `1080x1920`, `60fps`, `h264`/`aac`, `yuv420p`, khớp thời lượng `voice-master.wav`) và `ffmpeg -af ebur128=peak=true` (kiểm tra Integrated LUFS, LRA, True Peak).
-   - Xuất 2 bảng ảnh contact sheet (toàn tuyến + các mốc trọng điểm) vào `D:\cache` và kiểm tra trực quan bằng `read_file` (không đọc trực tiếp `.mp4`) để xác nhận `0` khung đen/lỗi render/tràn chữ/đè phụ đề.
-5. **Xuất metadata SEO YouTube `16:9`**: Sau khi hoàn thiện và nghiệm thu bản ngang `16:9`, chạy skill `.agents/skills/youtube-seo-metadata/SKILL.md` theo transcript timeline cuối (`voice-master.wav` / `CUT_SHEET.md`) để xuất `<ten-video-output>.youtube-seo.json` cạnh file MP4 `16:9` *(chỉ áp dụng cho bản `16:9`, không chạy cho bản `9:16`)*.
+### QUY CHUẨN ĐÓNG GÓI PROJECT PREMIERE PRO `60FPS` SMART HYBRID & NGHIỆM THU ĐẦU RA (ÁP DỤNG CHO CẢ 16:9 & 9:16)
+1. Tắt mọi tiến trình `hyperframes preview` (nếu có).
+2. Thiết lập `$env:TEMP = "D:\cache\temp"`, `$env:TMP = "D:\cache\temp"`, rồi chạy:
+   `python .agents/skills/e-dit-to-motion/scripts/export_hyperframes_premiere.py --project "<projDir>" --out-dir "<THƯ_MỤC_XUẤT>\<ten-du-an>-Premiere-Project" --fps 60 --validate`
+3. Cơ chế Smart Hybrid xuất `Disclaimer`/`Outro` thành clip **H.264 CFR CQ 14 (`.mp4`)**, thanh Vietsub / track `captions` nền trong suốt thành **ProRes 4444 Alpha (`.mov`)**, giữ nguyên toàn bộ clip `shot-XX.mp4`, `voice-master.wav` & SFX tách riêng từng track trên Premiere *(KHÔNG render MP4 final mặc định)*.
+4. **Nghiệm thu hậu đóng gói bắt buộc trước khi bàn giao**:
+   - Xác nhận `XML VALIDATION PASSED` (`0` overlap, `0` lỗi Alpha `.mov`), kiểm tra `ffprobe` các clip cảnh + `ffmpeg -af ebur128=peak=true` trên `assets/voice-master.wav`, kiểm tra snapshot/contact sheet bằng `read_file` và mở `HUONG-DAN-MO-PREMIERE.txt` xác nhận sơ đồ track *(chỉ chạy `hyperframes render ...` xuất MP4 khi tôi yêu cầu riêng)*.
+5. **Xuất metadata SEO YouTube `16:9`**: Sau khi đóng gói xong bản ngang `16:9`, tự động chạy skill `.agents/skills/youtube-seo-metadata/SKILL.md` theo transcript timeline cuối (`voice-master.wav` / `CUT_SHEET.md`) để xuất `<ten-du-an>.youtube-seo.txt` ngay bên trong `<ten-du-an>-16x9-Premiere-Project/` *(chỉ áp dụng cho bản `16:9`, không chạy cho bản `9:16`)*.
 ```

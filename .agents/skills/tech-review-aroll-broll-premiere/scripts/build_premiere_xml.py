@@ -18,7 +18,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
-from parse_premiere_xml import load_or_parse_aroll_cuts, slice_aroll_range, url_to_local_path  # noqa: E402
+from parse_premiere_xml import _extract_rotation, load_or_parse_aroll_cuts, slice_aroll_range, url_to_local_path  # noqa: E402
 
 
 def path_to_url(win_path):
@@ -31,6 +31,57 @@ def _exact_fps(tb, ntsc):
     return (tb * 1000.0 / 1001.0) if ntsc else float(tb)
 
 
+def _calc_fit_scale(src_w, src_h, seq_w, seq_h, fit_mode="cover", contain_scale=1.0):
+    """Compute Premiere Basic Motion Scale (%) to cover or contain display dims on target canvas."""
+    if not src_w or not src_h or not seq_w or not seq_h:
+        return 100.0
+    if src_w == seq_w and src_h == seq_h and abs(contain_scale - 1.0) < 1e-4:
+        return 100.0
+    rw = seq_w / float(src_w)
+    rh = seq_h / float(src_h)
+    ratio = min(rw, rh) * float(contain_scale) if fit_mode == "contain" else max(rw, rh)
+    return round(ratio * 100.0, 4)
+
+
+def _resolve_sequence_size(args, cfg, aroll_cuts, aroll_meta):
+    """Resolve sequence (width, height) from CLI flags, EDL config, or A-roll dimensions."""
+    if args.width and args.height:
+        return int(args.width), int(args.height)
+    if args.vertical:
+        if cfg.get("width") and cfg.get("height") and int(cfg["height"]) > int(cfg["width"]):
+            return int(cfg["width"]), int(cfg["height"])
+        if aroll_cuts is not None:
+            sw, sh = int(aroll_cuts["sequence"].get("width", 0) or 0), int(aroll_cuts["sequence"].get("height", 0) or 0)
+            if sh > sw > 0:
+                return sw, sh
+        if aroll_meta is not None:
+            dw, dh = int(aroll_meta.get("display_width", 0) or 0), int(aroll_meta.get("display_height", 0) or 0)
+            if dh > dw > 0:
+                return dw, dh
+        return 2160, 3840
+    if cfg.get("width") and cfg.get("height"):
+        return int(cfg["width"]), int(cfg["height"])
+    if str(cfg.get("orientation", "")).strip() == "9:16":
+        if aroll_cuts is not None:
+            sw, sh = int(aroll_cuts["sequence"].get("width", 0) or 0), int(aroll_cuts["sequence"].get("height", 0) or 0)
+            if sh > sw > 0:
+                return sw, sh
+        if aroll_meta is not None:
+            dw, dh = int(aroll_meta.get("display_width", 0) or 0), int(aroll_meta.get("display_height", 0) or 0)
+            if dh > dw > 0:
+                return dw, dh
+        return 2160, 3840
+    if aroll_cuts is not None:
+        sw, sh = int(aroll_cuts["sequence"].get("width", 0) or 0), int(aroll_cuts["sequence"].get("height", 0) or 0)
+        if sw > 0 and sh > 0:
+            return sw, sh
+    if aroll_meta is not None:
+        dw, dh = int(aroll_meta.get("display_width", 0) or 0), int(aroll_meta.get("display_height", 0) or 0)
+        if dh > dw > 0:
+            return dw, dh
+    return 3840, 2160
+
+
 def probe_media(fp, fps, seq_ntsc=False):
     r = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", fp], capture_output=True, text=True, encoding="utf-8", check=True)
     d = json.loads(r.stdout)
@@ -39,9 +90,12 @@ def probe_media(fp, fps, seq_ntsc=False):
     dur_s = float(d.get("format", {}).get("duration", 0) or 0)
     is_still = fp.lower().endswith((".png", ".jpg", ".jpeg"))
     if is_still:
+        with Image.open(fp) as im:
+            im_t = ImageOps.exif_transpose(im)
+            sw, sh = im_t.size
         return {
             "path": fp, "name": os.path.basename(fp), "is_still": True,
-            "width": int(v["width"]), "height": int(v["height"]),
+            "width": sw, "height": sh, "rotation_deg": 0, "display_width": sw, "display_height": sh,
             "timebase": fps, "ntsc": False, "exact_fps": float(fps),
             "duration": 18000, "has_video": True, "has_audio": False,
             "channels": 0, "sample_rate": 48000,
@@ -60,9 +114,14 @@ def probe_media(fp, fps, seq_ntsc=False):
         tb, ntsc = fps, seq_ntsc
         exact = _exact_fps(tb, ntsc)
         nf = round(dur_s * exact)
+    raw_w = int(v["width"]) if v else 0
+    raw_h = int(v["height"]) if v else 0
+    rot_deg = _extract_rotation(v)
+    disp_w, disp_h = (raw_h, raw_w) if rot_deg in (90, 270) else (raw_w, raw_h)
     return {
         "path": fp, "name": os.path.basename(fp), "is_still": False,
-        "width": int(v["width"]) if v else 0, "height": int(v["height"]) if v else 0,
+        "width": raw_w, "height": raw_h, "rotation_deg": rot_deg,
+        "display_width": disp_w, "display_height": disp_h,
         "timebase": tb, "ntsc": ntsc, "exact_fps": exact, "duration": nf,
         "has_video": v is not None, "has_audio": a is not None,
         "channels": int(a["channels"]) if a and a.get("channels") else 0,
@@ -119,8 +178,8 @@ class FileRegistry:
             vid = sub(med, "video")
             sc = sub(vid, "samplecharacteristics")
             add_rate(sc, info["timebase"], info["ntsc"])
-            sub(sc, "width", info["width"])
-            sub(sc, "height", info["height"])
+            sub(sc, "width", info.get("display_width", info["width"]))
+            sub(sc, "height", info.get("display_height", info["height"]))
             sub(sc, "anamorphic", "FALSE")
             sub(sc, "pixelaspectratio", "square")
             sub(sc, "fielddominance", "none")
@@ -252,7 +311,10 @@ def main():
     ap.add_argument("--lut", default=None, help="Path to .cube LUT to bundle in LUT/")
     ap.add_argument("--sfx-gain", type=float, default=0.35, help="Linear gain for SFX clips (default 0.35)")
     ap.add_argument("--seq-name", default=None, help="Sequence title inside Premiere")
-    ap.add_argument("--prep-media", action="store_true", help="Copy LUT/SFX & prepare CFR 4K30 clips/slides inside Media/")
+    ap.add_argument("--width", type=int, default=None, help="Explicit sequence width (e.g. 2160 or 1080 for 9:16)")
+    ap.add_argument("--height", type=int, default=None, help="Explicit sequence height (e.g. 3840 or 1920 for 9:16)")
+    ap.add_argument("--vertical", action="store_true", help="Target 9:16 vertical timeline (defaults to A-roll vertical dims or 2160x3840)")
+    ap.add_argument("--prep-media", action="store_true", help="Copy LUT/SFX & prepare CFR clips/slides inside Media/")
     ap.add_argument("--validate", action="store_true", help="Run automated XML & file integrity checks")
     args = ap.parse_args()
 
@@ -266,6 +328,7 @@ def main():
     fps_expr = f"{fps * 1000}/1001" if seq_ntsc else str(fps)
 
     aroll = cfg.get("aroll")
+    aroll_meta = None
     if aroll_cuts is not None:
         total_frames = int(aroll_cuts["sequence"]["duration_frames"])
     else:
@@ -273,6 +336,9 @@ def main():
             raise ValueError("edl.json must specify either 'aroll' (Mode A) or 'aroll_cuts' / 'aroll_xml' (Mode B)")
         aroll_meta = probe_media(aroll, fps, seq_ntsc=seq_ntsc)
         total_frames = aroll_meta["duration"]
+
+    seq_w, seq_h = _resolve_sequence_size(args, cfg, aroll_cuts, aroll_meta)
+    is_vertical = seq_h > seq_w
 
     out_dir = os.path.abspath(args.out_dir)
     lut_out = os.path.join(out_dir, "LUT")
@@ -299,41 +365,66 @@ def main():
             kind, src = item["kind"], item.get("src")
             if not src or src == "@aroll_cuts" or kind in ("aroll", "punch25", "punch20", "broll"):
                 continue
-            key = (kind, src)
+            fit_mode = item.get("fit", "cover")
+            key = (kind, src, fit_mode)
             if key in seen:
                 continue
             seen.add(key)
             base = os.path.splitext(os.path.basename(src))[0]
+            suffix = "_contain" if fit_mode == "contain" else ""
             if kind in ("tvc", "ext", "camvid"):
-                dst = os.path.join(aux_dir, f"{base}_4k30.mp4")
-                encode_cfr4k(src, dst, f"scale=3840:2160:force_original_aspect_ratio=increase,crop=3840:2160,fps={fps_expr},setsar=1", fps_expr, fps, extra_pad=(kind == "tvc"))
+                dst = os.path.join(aux_dir, f"{base}{suffix}_4k30.mp4")
+                if fit_mode == "contain":
+                    max_w = int(seq_w * 0.94) if is_vertical else seq_w
+                    max_h = int(seq_h * 0.70) if is_vertical else seq_h
+                    y_expr = "(oh-ih)*0.42" if is_vertical else "(oh-ih)/2"
+                    vf = f"scale={max_w}:{max_h}:force_original_aspect_ratio=decrease,pad={seq_w}:{seq_h}:(ow-iw)/2:{y_expr}:color=#0B0B0B,fps={fps_expr},setsar=1"
+                else:
+                    vf = f"scale={seq_w}:{seq_h}:force_original_aspect_ratio=increase,crop={seq_w}:{seq_h},fps={fps_expr},setsar=1"
+                encode_cfr4k(src, dst, vf, fps_expr, fps, extra_pad=(kind == "tvc"))
                 resolved_src[key] = dst
             elif kind in ("zoomimg", "card_img"):
-                dst = os.path.join(aux_dir, f"{base}_4k.png")
-                im = Image.open(src).convert("RGB")
-                ImageOps.fit(im, (3840, 2160), Image.Resampling.LANCZOS).save(dst, "PNG")
+                dst = os.path.join(aux_dir, f"{base}{suffix}_4k.png")
+                im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+                if fit_mode == "contain":
+                    im_fit = im.copy()
+                    max_w = int(seq_w * 0.94) if is_vertical else seq_w
+                    max_h = int(seq_h * 0.70) if is_vertical else seq_h
+                    im_fit.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
+                    can = Image.new("RGB", (seq_w, seq_h), (11, 11, 11))
+                    pw, ph = im_fit.size
+                    py = int((seq_h - ph) * (0.42 if is_vertical else 0.5))
+                    can.paste(im_fit, ((seq_w - pw) // 2, py))
+                    can.save(dst, "PNG")
+                else:
+                    ImageOps.fit(im, (seq_w, seq_h), Image.Resampling.LANCZOS).save(dst, "PNG")
                 resolved_src[key] = dst
 
     slide_cfg = cfg.get("camera_slides", {})
     slide_items = slide_cfg.get("items", [])
     slide_paths = []
     if slide_items:
-        w, h = 3840, 2160
+        w, h = seq_w, seq_h
         base_bg = Image.new("RGB", (w, h), (11, 11, 11))
         d = ImageDraw.Draw(base_bg)
-        for y in range(28, h, 56):
-            for x in range(28, w, 56):
-                d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(56, 56, 56))
+        dot_step = 56 if not is_vertical else max(28, round(w / 68))
+        dot_r = 2 if not is_vertical else max(1, round(dot_step / 28))
+        for y in range(dot_step // 2, h, dot_step):
+            for x in range(dot_step // 2, w, dot_step):
+                d.ellipse([x - dot_r, y - dot_r, x + dot_r, y + dot_r], fill=(56, 56, 56))
         for k, it in enumerate(slide_items):
             dst = os.path.join(slides_dir, f"cam_slide_{k:02d}.png")
             if args.prep_media or not os.path.exists(dst):
                 im = ImageOps.exif_transpose(Image.open(it["path"])).convert("RGB")
-                im.thumbnail((int(w * 0.90), int(h * 0.94)), Image.Resampling.LANCZOS)
+                box_w, box_h = (int(w * 0.88), int(h * 0.62)) if is_vertical else (int(w * 0.90), int(h * 0.94))
+                im.thumbnail((box_w, box_h), Image.Resampling.LANCZOS)
                 can = base_bg.copy()
                 pw, ph = im.size
                 msk = Image.new("L", (pw, ph), 0)
                 ImageDraw.Draw(msk).rounded_rectangle([0, 0, pw - 1, ph - 1], radius=24, fill=255)
-                can.paste(im, ((w - pw) // 2, (h - ph) // 2), msk)
+                px = (w - pw) // 2
+                py = min(max(int(h * 0.11), int(h * 0.44 - ph / 2)), max(0, h - ph - int(h * 0.18))) if is_vertical else (h - ph) // 2
+                can.paste(im, (px, py), msk)
                 can.save(dst, "PNG")
             slide_paths.append((dst, float(it["duration"])))
 
@@ -350,14 +441,15 @@ def main():
     reg = FileRegistry(fps, seq_ntsc=seq_ntsc)
     xmeml = ET.Element("xmeml", {"version": "4"})
     seq = sub(xmeml, "sequence", attrib={"id": f"seq-{cfg.get('project_name', 'main')}"})
-    sub(seq, "name", args.seq_name or cfg.get("sequence_name", "Tech Review 4K 30fps (Creative Mode)"))
+    default_seq_name = f"Tech Review 9:16 ({seq_w}x{seq_h}) {fps}fps (Creative Mode)" if is_vertical else "Tech Review 4K 30fps (Creative Mode)"
+    sub(seq, "name", args.seq_name or cfg.get("sequence_name", default_seq_name))
     sub(seq, "duration", total_frames)
     add_rate(seq, fps, seq_ntsc)
     tc = sub(seq, "timecode"); add_rate(tc, fps, seq_ntsc); sub(tc, "string", "00:00:00:00"); sub(tc, "frame", 0); sub(tc, "displayformat", "NDF")
 
     med = sub(seq, "media"); vid = sub(med, "video")
     vsc = sub(sub(vid, "format"), "samplecharacteristics")
-    add_rate(vsc, fps, seq_ntsc); sub(vsc, "width", 3840); sub(vsc, "height", 2160); sub(vsc, "anamorphic", "FALSE"); sub(vsc, "pixelaspectratio", "square"); sub(vsc, "fielddominance", "none")
+    add_rate(vsc, fps, seq_ntsc); sub(vsc, "width", seq_w); sub(vsc, "height", seq_h); sub(vsc, "anamorphic", "FALSE"); sub(vsc, "pixelaspectratio", "square"); sub(vsc, "fielddominance", "none")
 
     def add_vclip(tr, cid, name, fp, sf, ef, inf, ouf, **mot):
         ci = sub(tr, "clipitem", attrib={"id": cid})
@@ -406,8 +498,14 @@ def main():
                 v1_i += 1
                 add_vclip(tr_v1, f"v1-{v1_i}", f"{piece['name']} ({pk})", piece["src"], piece["start_frame"], piece["start_frame"] + nf, inf, inf + nf, **kw)
     else:
+        _, a_info = reg.register(aroll)
+        base_scale = _calc_fit_scale(a_info.get("display_width", a_info["width"]), a_info.get("display_height", a_info["height"]), seq_w, seq_h, fit_mode="cover")
         for i, (sf, ef, pk) in enumerate(v1_blocks, 1):
-            kw = {"scale_val": 125.0, "center_y": -0.004} if pk == "punch25" else ({"scale_val": 120.0, "center_y": -0.003} if pk == "punch20" else {})
+            mult, cy = (1.25, -0.004) if pk == "punch25" else ((1.20, -0.003) if pk == "punch20" else (1.0, 0.0))
+            eff_scale = round(base_scale * mult, 4)
+            kw = {}
+            if abs(eff_scale - 100.0) > 1e-3 or abs(cy) > 1e-5:
+                kw = {"scale_val": eff_scale, "center_y": cy}
             add_vclip(tr_v1, f"v1-{i}", f"A-Roll ({pk})", aroll, sf, ef, sf, ef, **kw)
 
     # V2: Raw Sony S-Log3 B-Roll
@@ -419,7 +517,19 @@ def main():
         max_out_seq = int(math.floor(info["duration"] * (seq_exact_fps / info["exact_fps"]) + 0.5))
         nf = min(ef - sf, max(0, max_out_seq - inf))
         if nf > 0:
-            add_vclip(tr_v2, f"v2-{idx}", f"B-Roll S-Log3 {os.path.basename(it['src'])}", it["src"], sf, sf + nf, inf, inf + nf)
+            fit_mode = it.get("fit", "cover")
+            contain_scale = float(it.get("contain_scale", 0.94 if is_vertical else 1.0))
+            scale_val = float(it["scale"]) if "scale" in it else _calc_fit_scale(
+                info.get("display_width", info["width"]),
+                info.get("display_height", info["height"]),
+                seq_w, seq_h, fit_mode=fit_mode, contain_scale=contain_scale,
+            )
+            cx = float(it.get("center_x", 0.0))
+            cy = float(it.get("center_y", -0.04 if (is_vertical and fit_mode == "contain" and "center_y" not in it) else 0.0))
+            mot = {}
+            if abs(scale_val - 100.0) > 1e-3 or abs(cx) > 1e-5 or abs(cy) > 1e-5:
+                mot = {"scale_val": scale_val, "center_x": cx, "center_y": cy}
+            add_vclip(tr_v2, f"v2-{idx}", f"B-Roll S-Log3 {os.path.basename(it['src'])}", it["src"], sf, sf + nf, inf, inf + nf, **mot)
 
     # V3: Auxiliary media + Camera slides
     tr_v3 = sub(vid, "track"); sub(tr_v3, "enabled", "TRUE"); sub(tr_v3, "locked", "FALSE")
@@ -444,10 +554,23 @@ def main():
                     ti = sub(tr_v3, "transitionitem"); sub(ti, "start", cf - tf // 2); sub(ti, "end", cf + tf // 2); sub(ti, "alignment", "center"); add_rate(ti, fps, seq_ntsc)
                     eff = sub(ti, "effect"); sub(eff, "name", "Slide"); sub(eff, "effectid", "Slide"); sub(eff, "effectcategory", "Slide"); sub(eff, "effecttype", "transition"); sub(eff, "mediatype", "video"); sub(eff, "startratio", 0); sub(eff, "endratio", 1); sub(eff, "reverse", "FALSE")
         else:
-            src_fp = resolved_src.get((kind, it.get("src")), it.get("src"))
+            fit_mode = it.get("fit", "cover")
+            src_fp = resolved_src.get((kind, it.get("src"), fit_mode), it.get("src"))
             inf = round(float(it.get("ss", 0.0)) * seq_exact_fps) if kind in ("tvc", "ext", "camvid") else 0
             v3_i += 1
-            mot = {"keyframes": [(0, 100.0), (nf, 103.5)]} if kind == "zoomimg" else {}
+            _, s_info = reg.register(src_fp)
+            base_s = float(it["scale"]) if "scale" in it else _calc_fit_scale(
+                s_info.get("display_width", s_info["width"]),
+                s_info.get("display_height", s_info["height"]),
+                seq_w, seq_h, fit_mode=fit_mode,
+                contain_scale=float(it.get("contain_scale", 0.94 if is_vertical else 1.0)),
+            )
+            if kind == "zoomimg":
+                mot = {"keyframes": [(0, base_s), (nf, round(base_s * 1.035, 4))]}
+            elif abs(base_s - 100.0) > 1e-3:
+                mot = {"scale_val": base_s}
+            else:
+                mot = {}
             add_vclip(tr_v3, f"v3-{v3_i}", os.path.basename(src_fp), src_fp, sf, ef, inf, inf + nf, **mot)
 
     # V4: 4K ProRes 4444 Alpha .mov clips
@@ -548,10 +671,11 @@ def main():
 
     cut_note = " (giữ nguyên toàn bộ điểm cắt A-Roll XML gốc)" if aroll_cuts is not None else ""
     with open(os.path.join(out_dir, "HUONG-DAN-MO-PREMIERE.txt"), "w", encoding="utf-8") as f:
+        orient_lbl = f"9:16 ({seq_w}x{seq_h})" if is_vertical else f"16:9 ({seq_w}x{seq_h})"
         f.write(
-            f"1. Mo Adobe Premiere Pro -> New Project -> File -> Import -> {os.path.basename(xml_path)}\n"
+            f"1. Mo Adobe Premiere Pro -> New Project -> File -> Import -> {os.path.basename(xml_path)} [{orient_lbl}]\n"
             f"2. Track V2 chua B-Roll S-Log3 -> ap Master Lumetri Input LUT: LUT\\{os.path.basename(lut_src)}\n"
-            f"3. Track V1 A-Roll{cut_note}, V3 Tu lieu, V4 Motion 4K Alpha (.mov), A1.. Voice{cut_note}, track Audio cuoi SFX (-9.1dB).\n"
+            f"3. Track V1 A-Roll{cut_note}, V3 Tu lieu, V4 Motion Alpha (.mov), A1.. Voice{cut_note}, track Audio cuoi SFX (-9.1dB).\n"
         )
 
     print("Generated XML:", xml_path)

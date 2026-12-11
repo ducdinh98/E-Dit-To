@@ -16,7 +16,7 @@
 
 ---
 
-## 2. Quy trình 3 Cổng Duyệt Bắt Buộc (KHÔNG nhảy cóc render thẳng MP4)
+## 2. Quy trình 2 Cổng Duyệt Bắt Buộc (`Brief → Storyboard → Đóng Gói Premiere Pro`)
 
 1. **Cổng 1 — Duyệt Brief & Trục Ẩn Dụ Liên Hoàn:**
    - Thiết kế **1 ẩn dụ thị giác xuyên suốt** (ví dụ: hũ gạo cạn dần theo `DAY 1 → DAY 120`, tảng băng tan, đồng hồ cát, lồng kính vô hình, thanh pin cạn lực) + **sự chuyển tiếp sang hình tượng con người** ở nửa sau câu chuyện.
@@ -24,11 +24,11 @@
 2. **Cổng 2 — Duyệt Storyboard (`boards/storyboard.html` + ảnh PNG):**
    - Khởi tạo dự án chuẩn `1080×1920` (mặc định `9:16`, hoặc `1920×1080` nếu chọn `16:9`), tạo `STORYBOARD.md` + `boards/storyboard.html` kèm bộ ảnh PNG chụp qua Chromium.
    - **DỪNG LẠI** chờ người dùng duyệt Storyboard trước khi code `compositions/`.
-3. **Cổng 3 — Code Scenes, `hyperframes check`, Snapshot QA & Studio Preview:**
+3. **Bước 3 — Code Scenes, `hyperframes check`, Snapshot QA & Xuất Project Premiere Pro:**
    - Code scene ở `60fps` bằng Hybrid Illustrated Plates + Chroma-Despilled Sprites + Multi-Bone Kinematic Rigged SVG + GSAP (`paused: true` trên `window.__timelines`), khai báo biến chỉnh nhanh `data-composition-variables` trên `index.html`.
    - Chạy `sync-text.mjs --variables` và `npx --yes hyperframes@0.8.181 check` đạt **0 lỗi / 0 cảnh báo**.
-   - Chụp `hyperframes snapshot` ở các trạng thái then chốt (kể cả **settled frame** và điểm xoay khớp nhân vật) để kiểm tra dấu tiếng Việt, tương phản WCAG AA/AAA, sạch `rotation_pivot_drift`.
-   - Mở **HyperFrames Studio Preview** để người dùng kiểm tra, rồi **CHỈ RENDER XUẤT DUY NHẤT 1 FILE MP4 CUỐI CÙNG** vào đúng thư mục chứa file đầu vào.
+   - Chụp `hyperframes snapshot` ở các trạng thái then chốt (kể cả **settled frame** và điểm xoay khớp nhân vật) để kiểm tra dấu tiếng Việt, tương phản WCAG AA/AAA, sạch `rotation_pivot_drift` (KHÔNG bắt buộc mở Studio Preview trừ khi người dùng yêu cầu).
+   - Đóng gói thẳng ra **1 bộ Project Adobe Premiere Pro** (`<ten-du-an>-Premiere-Project/`) tại đúng thư mục chứa file đầu vào (KHÔNG xuất MP4 final mặc định).
 
 ---
 
@@ -50,9 +50,9 @@
 
 ---
 
-## 4. Render & Lưu ý Cảnh Tối (`suspect small frame`)
+## 4. Đóng Gói Project Premiere Pro (Smart Hybrid — `60fps`)
 
-- Tạm đóng Studio Preview trước khi render, xuất `60fps` qua GPU (`--fps 60 --quality delivery --sdr --gpu --browser-gpu --workers 8 --no-low-memory-mode --experimental-fast-capture --frames-cache-dir "D:\cache\hf-render-cache"`).
-- **Lưu ý riêng cho cảnh nền tối `#12100E`:** Nếu `drawElementImage` (`--experimental-fast-capture`) báo nhầm `suspect small frame` do diện tích sáng nhỏ trên nền đen, chuyển ngay sang **`--experimental-fast-capture=false --resume`** để giữ các phân đoạn đã chụp và render chuẩn xác toàn bộ frame.
-- Chỉ xuất duy nhất `1` file MP4 cuối cùng vào thư mục chứa file đầu vào (nếu là gốc ổ đĩa `F:\` bị `EPERM: mkdir`, render tạm vào `D:\cache\hf-out\` rồi `Move-Item` về và xoá tạm).
-- **SEO YouTube `16:9` (chỉ khi dựng bản `16:9`):** Nếu xuất bản YouTube ngang `16:9`, tự động chạy skill [youtube-seo-metadata](../../youtube-seo-metadata/SKILL.md) trên transcript timeline cuối để xuất `<ten-video-final>.youtube-seo.json` cạnh file MP4 *(không áp dụng cho bản `9:16`)*.
+- Tạm đóng `hyperframes preview` (nếu có), chạy lệnh đóng gói Smart Hybrid:
+  `python .agents/skills/e-dit-to-motion/scripts/export_hyperframes_premiere.py --project "<projDir>" --out-dir "<thu-muc-chua-file-dau-vao>\<ten-du-an>-Premiere-Project" --fps 60 --validate`
+- Cơ chế Smart Hybrid sẽ xuất các cảnh nền tối `#12100E` full-screen bằng **H.264 CFR CQ 14 (`.mp4`)** nhẹ mượt và xuất riêng track phụ đề/overlay nền trong suốt bằng **ProRes 4444 Alpha (`.mov`)**, giữ nguyên Voice/BGM/SFX tách track rời (không dính lỗi `suspect small frame`, không xuất MP4 final mặc định).
+- **SEO YouTube `16:9` (chỉ khi dựng bản `16:9`):** Nếu xuất bản YouTube ngang `16:9`, tự động chạy skill [youtube-seo-metadata](../../youtube-seo-metadata/SKILL.md) trên transcript timeline cuối để xuất `<ten-du-an>.youtube-seo.txt` ngay bên trong `<ten-du-an>-Premiere-Project/` *(không áp dụng cho bản `9:16`)*.

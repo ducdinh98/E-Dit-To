@@ -43,7 +43,7 @@ if (!chromePath) throw new Error('Chrome executable not found!');
 
 const probe = spawnSync('ffprobe', [
   '-v', 'error', '-select_streams', 'v:0',
-  '-show_entries', 'stream=r_frame_rate,nb_frames,duration',
+  '-show_entries', 'stream=width,height,r_frame_rate,nb_frames,duration:stream_tags=rotate:stream_side_data=rotation',
   '-of', 'json', masterSourceVideo,
 ], { encoding: 'utf8' });
 if (probe.status !== 0) throw new Error('ffprobe failed on ' + masterSourceVideo);
@@ -53,6 +53,12 @@ const FPS_EXPR = rDen === 1 ? String(rNum) : `${rNum}/${rDen}`;
 const FPS = rNum / rDen;
 const TOTAL_FRAMES = parseInt(vStream.nb_frames, 10) || Math.round(parseFloat(vStream.duration) * FPS);
 const TOTAL_DUR = TOTAL_FRAMES / FPS;
+let rawW = parseInt(vStream.width, 10) || 3840;
+let rawH = parseInt(vStream.height, 10) || 2160;
+const rotRaw = (vStream.tags && vStream.tags.rotate) || (vStream.side_data_list && vStream.side_data_list.find((s) => s.rotation !== undefined)?.rotation) || 0;
+const rotDeg = ((Math.round(Number(rotRaw)) % 360) + 360) % 360;
+const outW = (rotDeg === 90 || rotDeg === 270) ? rawH : rawW;
+const outH = (rotDeg === 90 || rotDeg === 270) ? rawW : rawH;
 
 const phase2Only = phase2Flag && existsSync(concatListPath) && existsSync(sfxMasterPath) && existsSync(transPngPath);
 mkdirSync(workCacheDir, { recursive: true });
@@ -64,6 +70,22 @@ if (!phase2Only) {
 
 const startTimeMs = Date.now();
 const indexHtml = readFileSync(join(projDir, 'index.html'), 'utf8');
+let hfConfig = {};
+const hfConfigPath = join(projDir, 'hyperframes.json');
+if (existsSync(hfConfigPath)) {
+  try {
+    hfConfig = JSON.parse(readFileSync(hfConfigPath, 'utf8'));
+  } catch {}
+}
+const htmlWMatch = indexHtml.match(/\bdata-width="(\d+)"/i);
+const htmlHMatch = indexHtml.match(/\bdata-height="(\d+)"/i);
+const baseW = parseInt(getArg('--width', htmlWMatch ? htmlWMatch[1] : String(hfConfig.width || (outH > outW ? 1080 : 1920))), 10);
+const baseH = parseInt(getArg('--height', htmlHMatch ? htmlHMatch[1] : String(hfConfig.height || (outH > outW ? 1920 : 1080))), 10);
+const capScale = outW / baseW;
+const fontsCssPath = join(assetsDir, 'fonts', 'fonts-root.css');
+const hasBrandFonts = existsSync(fontsCssPath) && /Be Vietnam Pro/i.test(readFileSync(fontsCssPath, 'utf8'));
+console.log(`Overlay match: HTML ${baseW}x${baseH} @ ${capScale}x -> ${outW}x${outH}`);
+
 const varsMatch = indexHtml.match(/data-composition-variables='([^']+)'/);
 const compVars = varsMatch ? JSON.parse(varsMatch[1].replace(/&#39;/g, "'")) : [];
 const textVars = Object.fromEntries(compVars.filter((v) => v.type === 'string').map((v) => [v.id, v.default]));
@@ -93,7 +115,7 @@ while ((m = tagRegex.exec(indexHtml)) !== null) {
 }
 
 if (!phase2Only) {
-  const tp = spawnSync('ffmpeg', ['-y', '-f', 'lavfi', '-i', 'color=c=black@0.0:s=3840x2160,format=rgba', '-frames:v', '1', transPngPath], { encoding: 'utf8' });
+  const tp = spawnSync('ffmpeg', ['-y', '-f', 'lavfi', '-i', `color=c=black@0.0:s=${outW}x${outH},format=rgba`, '-frames:v', '1', transPngPath], { encoding: 'utf8' });
   if (tp.status !== 0) throw new Error('transparent-4k.png failed: ' + tp.stderr);
 
   const totalSamples = Math.ceil(TOTAL_DUR * SR);
@@ -129,7 +151,7 @@ if (!phase2Only) {
     const raw = readFileSync(join(compDir, sceneFile), 'utf8');
     const tplMatch = raw.match(/<template>([\s\S]*?)<\/template>/i);
     let inner = (tplMatch ? tplMatch[1] : raw).replace(/<link\b[^>]*fonts-subcomp\.css[^>]*>/gi, '');
-    return `<!doctype html><html lang="vi"><head><meta charset="UTF-8" /><link rel="stylesheet" href="/assets/fonts/fonts-root.css" /><script>${gsapJs}</script><style>:root{${cssVarLines}}*{box-sizing:border-box;margin:0;padding:0;}html,body,#root{width:1920px;height:1080px;background:transparent!important;overflow:hidden;position:relative;}</style></head><body><script>window.__timelines={};</script>${inner}<script>(function(){const vars=${JSON.stringify(textVars)};document.querySelectorAll('[data-var-text]').forEach(el=>{const k=el.getAttribute('data-var-text');if(k&&Object.prototype.hasOwnProperty.call(vars,k))el.textContent=vars[k];});})();window.__sceneTl=Object.values(window.__timelines)[0];window.__getTweenWindows=function(){const tl=window.__sceneTl;return tl?tl.getChildren(true,true,false).filter(c=>typeof c.duration==='function'&&c.duration()>0).map(c=>({start:c.startTime(),end:c.endTime()})):[];};window.__seekScene=function(t){if(window.__sceneTl)window.__sceneTl.seek(t,false);};</script></body></html>`;
+    return `<!doctype html><html lang="vi"><head><meta charset="UTF-8" /><link rel="stylesheet" href="/assets/fonts/fonts-root.css" /><script>${gsapJs}</script><style>:root{${cssVarLines}}*{box-sizing:border-box;margin:0;padding:0;}html,body,#root{width:${baseW}px;height:${baseH}px;background:transparent!important;overflow:hidden;position:relative;}</style></head><body><script>window.__timelines={};</script>${inner}<script>(function(){const vars=${JSON.stringify(textVars)};document.querySelectorAll('[data-var-text]').forEach(el=>{const k=el.getAttribute('data-var-text');if(k&&Object.prototype.hasOwnProperty.call(vars,k))el.textContent=vars[k];});})();window.__sceneTl=Object.values(window.__timelines)[0];window.__getTweenWindows=function(){const tl=window.__sceneTl;return tl?tl.getChildren(true,true,false).filter(c=>typeof c.duration==='function'&&c.duration()>0).map(c=>({start:c.startTime(),end:c.endTime()})):[];};window.__seekScene=function(t){if(window.__sceneTl)window.__sceneTl.seek(t,false);};</script></body></html>`;
   };
 
   const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' };
@@ -166,13 +188,17 @@ if (!phase2Only) {
       const sc = queue.shift();
       if (!sc) break;
       const page = await browser.newPage();
-      await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 2 });
+      await page.setViewport({ width: baseW, height: baseH, deviceScaleFactor: capScale });
       await page.goto(`http://127.0.0.1:${port}/__scene/${sc.file}`, { waitUntil: 'networkidle0', timeout: 60000 });
-      const fontOk = await page.evaluate(async () => {
+      const fontOk = await page.evaluate(async (requireBrandFonts) => {
         if (!document.fonts) return false;
-        await Promise.all([document.fonts.load('900 48px "Be Vietnam Pro"'), document.fonts.load('700 24px "Be Vietnam Pro"'), document.fonts.load('800 20px "JetBrains Mono"'), document.fonts.ready]);
-        return document.fonts.check('900 48px "Be Vietnam Pro"') && document.fonts.check('800 20px "JetBrains Mono"');
-      });
+        if (requireBrandFonts) {
+          await Promise.all([document.fonts.load('900 48px "Be Vietnam Pro"'), document.fonts.load('700 24px "Be Vietnam Pro"'), document.fonts.load('800 20px "JetBrains Mono"'), document.fonts.ready]);
+          return document.fonts.check('900 48px "Be Vietnam Pro"') && document.fonts.check('800 20px "JetBrains Mono"');
+        }
+        await document.fonts.ready;
+        return true;
+      }, hasBrandFonts);
       if (!fontOk) throw new Error(`Font assertion failed in ${sc.file}`);
       const windows = await page.evaluate(() => window.__getTweenWindows());
       let lastPng = null, lastCompleted = -1, uniq = 0;
@@ -186,7 +212,7 @@ if (!phase2Only) {
         if (f === sc.startFrame || f === sc.endFrame - 1 || inTw || comp !== lastCompleted || !lastPng) {
           const pngPath = join(framesDir, `${sc.id}-f${String(f).padStart(6, '0')}.png`);
           await page.evaluate((t) => { window.__seekScene(t); return new Promise((r) => requestAnimationFrame(() => r())); }, lt);
-          await page.screenshot({ path: pngPath, type: 'png', omitBackground: true, clip: { x: 0, y: 0, width: 1920, height: 1080 } });
+          await page.screenshot({ path: pngPath, type: 'png', omitBackground: true, clip: { x: 0, y: 0, width: baseW, height: baseH } });
           lastPng = pngPath; lastCompleted = comp; uniq++;
         }
         frameToFile[f] = lastPng;

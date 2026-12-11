@@ -51,6 +51,25 @@ def url_to_local_path(pathurl, media_root=None):
     return local
 
 
+def _extract_rotation(v_stream):
+    """Extract normalized display rotation degrees (0/90/180/270) from ffprobe stream."""
+    if not v_stream:
+        return 0
+    tags = v_stream.get("tags") or {}
+    if "rotate" in tags:
+        try:
+            return int(round(float(tags["rotate"]))) % 360
+        except (TypeError, ValueError):
+            pass
+    for sd in v_stream.get("side_data_list") or []:
+        if "rotation" in sd:
+            try:
+                return int(round(float(sd["rotation"]))) % 360
+            except (TypeError, ValueError):
+                pass
+    return 0
+
+
 def probe_source_info(fp):
     """Run ffprobe once per unique file and return normalized media metadata."""
     r = subprocess.run(
@@ -79,11 +98,22 @@ def probe_source_info(fp):
         else:
             v_fps = float(rf)
 
+    raw_w = int(v["width"]) if v and v.get("width") else 0
+    raw_h = int(v["height"]) if v and v.get("height") else 0
+    rot_deg = _extract_rotation(v)
+    if rot_deg in (90, 270):
+        disp_w, disp_h = raw_h, raw_w
+    else:
+        disp_w, disp_h = raw_w, raw_h
+
     return {
         "path": os.path.abspath(fp),
         "duration_sec": dur_s,
-        "width": int(v["width"]) if v and v.get("width") else 0,
-        "height": int(v["height"]) if v and v.get("height") else 0,
+        "width": raw_w,
+        "height": raw_h,
+        "rotation_deg": rot_deg,
+        "display_width": disp_w,
+        "display_height": disp_h,
         "video_fps": v_fps,
         "has_video": v is not None,
         "has_audio": a is not None,
@@ -727,9 +757,16 @@ def _fmt_tc(sec):
     return f"{m:02d}:{s:04.1f}"
 
 
-def build_contact_sheet(cuts_data, out_jpg, interval_sec=5.0, cols=4, thumb_w=480, thumb_h=270):
+def build_contact_sheet(cuts_data, out_jpg, interval_sec=5.0, cols=None, thumb_w=None, thumb_h=None):
     """Build a labeled contact sheet grid sampled across the cut A-roll timeline."""
     seq = cuts_data["sequence"]
+    is_vertical = int(seq.get("height", 0) or 0) > int(seq.get("width", 0) or 0)
+    if cols is None:
+        cols = 6 if is_vertical else 4
+    if thumb_w is None:
+        thumb_w = 270 if is_vertical else 480
+    if thumb_h is None:
+        thumb_h = 480 if is_vertical else 270
     dur_sec = float(seq["duration_sec"])
     exact_fps = float(seq["exact_fps"])
     v_clips = cuts_data["video_clips"]

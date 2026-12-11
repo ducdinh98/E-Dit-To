@@ -12,7 +12,7 @@
 ```text
 Áp dụng skill `e-dit-to-motion` (chế độ `mode-6-dark-storytelling`) kết hợp preset `dark-gold-story` để dựng video dọc 9:16:
 - Voice/Video đầu vào (hoặc kịch bản): "F:\Thu-muc\voice-hoac-video.mp4"
-Dùng nền tối #12100E + đèn spotlight SVG gradient + nhân vật 2D Rigged SVG viền vàng #E5A93C + phụ đề Serif Lora tô vàng từ khoá đồng bộ Whisper, giữ 1 trục ẩn dụ biến thiên liên hoàn (tích luỹ/suy giảm -> phản chiếu con người -> +1% bứt phá -> End-card Follow), tuân thủ TikTok Safe Zone, svgOrigin & @font-face trong sub-comp, qua 3 cổng duyệt (Brief -> Storyboard -> Studio Preview), tận dụng tối đa GPU/CPU (--workers 8) và chỉ xuất duy nhất 1 file MP4 về lại đúng thư mục chứa file đầu vào.
+Dùng nền tối #12100E + đèn spotlight SVG gradient + nhân vật 2D Rigged SVG viền vàng #E5A93C + phụ đề Serif Lora tô vàng từ khoá đồng bộ Whisper, giữ 1 trục ẩn dụ biến thiên liên hoàn (tích luỹ/suy giảm -> phản chiếu con người -> +1% bứt phá -> End-card Follow), tuân thủ TikTok Safe Zone, svgOrigin & @font-face trong sub-comp, qua 2 cổng duyệt (Brief -> Storyboard) + check 0/0 & snapshot QA, đóng gói thành 1 bộ Project Adobe Premiere Pro Smart Hybrid (ProRes 4444 Alpha + H.264 CFR) vào đúng thư mục chứa file đầu vào để tự xem & xuất video (KHÔNG tự mở Studio Preview và KHÔNG render MP4 final trừ khi được yêu cầu riêng).
 ```
 
 ---
@@ -22,5 +22,5 @@ Dùng nền tối #12100E + đèn spotlight SVG gradient + nhân vật 2D Rigged
 ```text
 Áp dụng skill `motion-dark-story` để dựng video kể chuyện ẩn dụ 9:16 phong cách Dark-Gold Storytelling:
 - Đầu vào (Voice / Video / Kịch bản): "F:\Thu-muc\voice-hoac-video.mp4"
-Làm đúng quy trình 3 cổng duyệt (Brief -> Storyboard PNG -> Studio Preview), nền #12100E, ánh sáng SVG gradient (0 blur), nhân vật 2D Rigged SVG viền vàng #E5A93C, phụ đề Lora tô vàng khớp từng cụm thoại Whisper, tuân thủ TikTok Safe Zone, svgOrigin & @font-face trong sub-comp, tận dụng GPU/CPU (--workers 8) và chỉ xuất duy nhất 1 file MP4 về lại đúng thư mục chứa file đầu vào.
+Làm đúng quy trình 2 cổng duyệt (Brief -> Storyboard PNG), nền #12100E, ánh sáng SVG gradient (0 blur), nhân vật 2D Rigged SVG viền vàng #E5A93C, phụ đề Lora tô vàng khớp từng cụm thoại Whisper, tuân thủ TikTok Safe Zone, svgOrigin & @font-face trong sub-comp, check 0/0 + snapshot QA, rồi đóng gói thành 1 bộ Project Adobe Premiere Pro Smart Hybrid (ProRes 4444 Alpha + H.264 CFR) vào đúng thư mục chứa file đầu vào để tự xem & xuất video (KHÔNG render MP4 final).
 ```

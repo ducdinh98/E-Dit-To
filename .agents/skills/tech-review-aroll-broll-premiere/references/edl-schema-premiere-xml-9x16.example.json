@@ -1,0 +1,30 @@
+{
+  "project_name": "Product-Review-9x16-PremiereXML",
+  "sequence_name": "Tech Review 9:16 (2160x3840) 30fps (Creative Mode)",
+  "orientation": "9:16",
+  "width": 2160,
+  "height": 3840,
+  "aroll_xml": "D:/Youtube HDD/product-review-9x16/aroll-cut-9x16.xml",
+  "aroll_cuts": "D:/cache/product-review-9x16/aroll_cuts.json",
+  "audio_override": null,
+  "lut": "resources/sony_slog3_to_rec709_v2.cube",
+  "fps": 30,
+  "ntsc": false,
+  "duration_sec": 30.00,
+  "camera_slides": {
+    "transition_frames": 4,
+    "items": [
+      { "path": "D:/Youtube HDD/product-review-9x16/cam-samples/cam_01.jpg", "duration": 1.6 },
+      { "path": "D:/Youtube HDD/product-review-9x16/cam-samples/cam_02.jpg", "duration": 1.6 }
+    ]
+  },
+  "edl": [
+    { "start": 0.00, "end": 4.50, "kind": "aroll", "src": "@aroll_cuts" },
+    { "start": 4.50, "end": 9.50, "kind": "broll", "src": "D:/Youtube HDD/product-review-9x16/b-roll/C0001.MP4", "ss": 2.0, "fit": "cover" },
+    { "start": 9.50, "end": 12.50, "kind": "punch25", "src": "@aroll_cuts" },
+    { "start": 12.50, "end": 16.50, "kind": "zoomimg", "src": "D:/cache/product-review-9x16/press-highlight.jpg", "fit": "contain" },
+    { "start": 16.50, "end": 19.70, "kind": "cam_slides" },
+    { "start": 19.70, "end": 25.00, "kind": "aroll", "src": "@aroll_cuts" },
+    { "start": 25.00, "end": 30.00, "kind": "punch20", "src": "@aroll_cuts" }
+  ]
+}

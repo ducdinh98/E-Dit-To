@@ -248,7 +248,7 @@ Zero blur. Two depth devices only:
 
 > **Rule of `60+ → ∞` (Continuous Topic-Driven Evolution):** For every new video topic *(e.g. Social Media, Crypto/Stocks, E-commerce, Healthcare, Gaming, Psychology...)*, during Step 1 (`BRIEF.md` / `B_ROLL_SHEET.md`), the AI **MUST proactively invent and propose `2–4` brand-new domain-specific Visual Metaphors and/or Interactive SVG Overlay Modules** not yet in this catalog, blend **new + existing** metaphors so visuals never feel repetitive, and **append proven new archetypes (`#61, #62...`) / overlay modules (`#25, #26...`) right into this catalog and `e-dit-to-motion/SKILL.md`**.
 
-#### Họ 1 — Cơ Học, Máy Móc & Biến Đổi Vật Lý (`11 nhóm`)
+#### Họ 1 — Cơ Học, Máy Móc & Biến Đổi Vật Lý (`14 nhóm`)
 
 | # | Archetype ID | Trigger in Script / Voiceover | Code-Driven Visual Mechanism (`2.5D Cel-Shaded + Inline SVG + GSAP`) |
 |---|---|---|---|
@@ -263,8 +263,11 @@ Zero blur. Two depth devices only:
 | **67** | `dual-tier-steam-separator` | Thiết bị nấu/hấp 2 tầng, tách mùi/tách luồng khí-hơi, mẹo sử dụng gia dụng | Tháp 2 tầng 2.5D tách 2 trạng thái trước/sau: nấu dưới + hấp trên gây ám mùi (`✕`) đối chiếu nước trắng dưới + hấp trên sạch vị (`✓`). |
 | **68** | `pneumatic-gas-lift-cutaway` | Cơ chế piston khí nén / trợ lực thuỷ lực không điện, thử tải tĩnh vs quá tải | Mặt cắt 2.5D Cel-Shaded trụ piston + Blueprint X-Ray (`#071426`) soi dòng hạt áp suất nén, kim đồng hồ tải trọng `svgOrigin` nảy theo mức tải. |
 | **70** | `cantilever-physics-lever` | Đánh đổi kết cấu 1 trụ chữ C (Cantilever) vs 2 chân chữ H, luồn gầm hẹp vs độ nhún mép | Bản vẽ 2.5D chân chữ C luồn khe gầm `3cm` + vector mũi tên lực đòn bẩy SVG `stroke-dashoffset` tạo dao động nhún đàn hồi đúng tâm `svgOrigin`. |
+| **75** | `featherweight-gravity-scale` | Đánh giá trọng lượng siêu nhẹ (`4,3g`), đeo lâu không cấn tai, tập luyện thể thao | Đòn cân thăng bằng 2.5D Cel-Shaded xoay chuẩn `svgOrigin` đối trọng sản phẩm với lông vũ, kèm vòng xung vận động `M#31`. |
+| **77** | `endurance-battery-relay` | Thời lượng pin tổng kèm hộp sạc (`80h`) đối chiếu thời lượng mỗi bên khi bật/tắt ANC | Hộp sạc 2.5D Cel-Shaded tiếp năng lượng cho trạm pin nhiều nấc kèm đồng hồ số cuộn & 2 thanh so sánh bật/tắt ANC `M#33`. |
+| **78** | `dual-broth-flavor-alchemy` | So sánh 2 phương pháp chế biến / tách vị (phở tái lăn chảo rực lửa vs phở bò hồ nước trong) | Sân khấu 2 buồng phản ứng 2.5D song song: chảo gang rực lửa áp chảo (`scale`/tia nhiệt SVG `M#34`) đối chiếu nồi ninh xương gợn sóng trong, dẫn về bát phở hợp nhất. |
 
-#### Họ 2 — Khoá, Bảo Mật, Bẫy Rủi Ro & Độ Bền Cấu Trúc (`5 nhóm`)
+#### Họ 2 — Khoá, Bảo Mật, Bẫy Rủi Ro & Độ Bền Cấu Trúc (`8 nhóm`)
 
 | # | Archetype ID | Trigger in Script / Voiceover | Code-Driven Visual Mechanism (`2.5D Cel-Shaded + Inline SVG + GSAP`) |
 |---|---|---|---|
@@ -273,8 +276,11 @@ Zero blur. Two depth devices only:
 | **36** | `house-of-cards-jenga` | Mô hình bong bóng, nền móng mong manh, 1 mắt xích sụp cả đế chế | Tháp Jenga / lâu đài bài: rút đúng 1 khối nền làm tầng trên nghiêng rồi sụp đổ dây chuyền có micro-shake. |
 | **37** | `trojan-gift-unmask` | Chiêu trò khuyến mãi mồi, bẫy phí ẩn, "miễn phí" độc hại | Hộp quà ruy-băng nảy bật nắp tung ra dây xích móc câu hoặc hợp đồng chữ nhỏ còng tay. |
 | **38** | `time-bomb-fuse-countdown` | Rủi ro đếm ngược, deadline gấp, giải cứu phút chót | Sợi ngòi nổ rút ngắn kèm chớp tia lửa chạy dọc `path`, hoặc kéo cắt đúng sợi dây ngăn nổ phút chót. |
+| **79** | `trademark-border-passport` | Tranh chấp nhãn hiệu xuyên biên giới, được bảo hộ ở nước ngoài nhưng vướng ở nội địa | Khiên bảo hộ 2.5D đặt giữa hai cột mốc biên giới/công văn hộ chiếu: bên được đóng dấu `ĐÃ BẢO HỘ` xanh `#136636`, bên kia nứt vạch đứt đoạn kèm tia quét xác thực `clipPath` (`M#35`). |
+| **83** | `shadow-ledger-bypass-pipes` | Né thuế, thu tiền qua nhiều tài khoản cá nhân bỏ ngoài sổ sách doanh nghiệp | Hệ thống ống chia dòng tiền 2.5D: cổng hóa đơn doanh nghiệp bị khoá van bẻ nhánh sang `4` thẻ ngân hàng cá nhân chảy thẳng vào két ẩn ngoài sổ sách đẩy Odometer vượt ngưỡng thuế (`M#38`). |
+| **85** | `red-flag-radar-checklist` | Nhận diện `3` dấu hiệu cảnh báo đỏ, kiểm tra tính hợp pháp / chống lừa đảo | Bảng điều khiển gạt đèn cảnh báo cơ học (`M#39`): cần gạt semaphore xoay chuẩn `svgOrigin` lần lượt kiểm tra từng chốt rủi ro, bật đèn đỏ `✕` hoặc chuẩn xanh `✓`. |
 
-#### Họ 3 — Tài Chính, Kinh Tế, Thị Trường & Dòng Giá Trị (`8 nhóm`)
+#### Họ 3 — Tài Chính, Kinh Tế, Thị Trường & Dòng Giá Trị (`10 nhóm`)
 
 | # | Archetype ID | Trigger in Script / Voiceover | Code-Driven Visual Mechanism (`2.5D Cel-Shaded + Inline SVG + GSAP`) |
 |---|---|---|---|
@@ -286,8 +292,10 @@ Zero blur. Two depth devices only:
 | **42** | `candlestick-shockwave-tape` | Biến động cổ phiếu, cú sập sàn, bốc hơi vốn hoá | Dãy nến xanh/đỏ tự dựng tuần tự kèm cú sét giáng nến đỏ khổng lồ làm rung bảng điện tử. |
 | **43** | `auction-gavel-pricetag` | Định giá sản phẩm, xé giá niêm yết, chốt deal bất ngờ | Búa đấu giá gõ xuống tạo vòng sóng xung kích (`ripple`), xé phăng mác giá cũ lộ giá mới bật lò xo. |
 | **66** | `voucher-stack-price-crush` | Săn sale TMĐT (Shopee/YouTube Shopping), chồng nhiều lớp voucher ép giá | Bảng giá gốc 2.5D bị các thẻ voucher chồng tầng kẹp ép + kéo cắt `clipPath` làm Odometer tụt nhanh về giá cuối. |
+| **80** | `price-expectation-gap-elevator` | Định giá cao cấp trong không gian bình dân gây lệch kỳ vọng khách hàng | Thang đo Odometer giá nhảy vọt từ bậc bình dân lên `120K–200K` trong khi khung cảnh 2.5D giữ nguyên bàn nhựa/ghế thấp → thanh trượt kỳ vọng vọt đỏ trước khi thu hẹp về cân bằng. |
+| **82** | `price-anchor-drop-illusion` | Thủ thuật Neo giá (`Price Anchoring`), niêm yết giá ảo siêu cao rồi giảm sốc `-80%` kèm FOMO | Cột giá thực ban đầu đứng đơn lẻ gây dè chừng; sau đó mỏ neo khổng lồ `2.5D Cel-Shaded` rơi từ trên xuống (`Anchored Squash`) gạch đỏ giá niêm yết & đóng tem `-80%` kèm đồng hồ FOMO `M#37` tạo ảo giác *"món hời"*. |
 
-#### Họ 4 — Quang Học, Tín Hiệu, Phòng Lab & Giải Phẫu Kỹ Thuật (`11 nhóm`)
+#### Họ 4 — Quang Học, Tín Hiệu, Phòng Lab & Giải Phẫu Kỹ Thuật (`14 nhóm`)
 
 | # | Archetype ID | Trigger in Script / Voiceover | Code-Driven Visual Mechanism (`2.5D Cel-Shaded + Inline SVG + GSAP`) |
 |---|---|---|---|
@@ -302,8 +310,11 @@ Zero blur. Two depth devices only:
 | **48** | `syringe-antidote-inject` | Gói cứu trợ tài chính, bản vá phần mềm, bơm năng lượng | Ống tiêm nhấn pít-tông bơm luồng chất lỏng xanh/vàng chảy dọc ống dẫn vào hệ thống đang cạn kiệt. |
 | **65** | `convection-vortex-chamber` | Nồi chiên không dầu, đối lưu khí nóng 360°, tách dầu mỡ, máy lọc khí/sấy | Mặt cắt 2.5D Cel-Shaded buồng nhiệt: vòng xoáy khí nóng `360°` quay quanh tâm `svgOrigin` kết hợp giọt dầu rơi xuyên đáy sóng tách riêng thực phẩm. |
 | **71** | `studio-finish-swatch-wheel` | Giới thiệu đa phiên bản màu sắc / chất liệu hoàn thiện & bản mặt nghiêng | Băng chuyền thẻ mẫu hoàn thiện kết hợp ảnh studio chính hãng + chip màu bật sáng tuần tự & góc nghiêng `0°→30°`. |
+| **72** | `anc-phase-canceller` | Chống ồn chủ động ANC, triệt tiêu tiếng ồn môi trường, sóng âm ngược pha | Bản vẽ 2.5D Cel-Shaded củ tai nghe phát sóng ngược pha SVG triệt tiêu sóng ồn cam thành đường thẳng xanh + thanh đo độ ồn `M#28` & 4 chế độ. |
+| **73** | `acoustic-driver-xray` | Giải phẫu màng loa dynamic, codec Hi-Res/LDAC, bass & vocal | Mặt cắt 2.5D Cel-Shaded kết hợp Blueprint X-Ray (`#071426`) soi màng loa dao động vật lý + luồng gói Hi-Res & cột phổ tần `M#29`. |
+| **76** | `tri-mode-soundstage-turntable` | Chất âm cân bằng đa mục đích (Nghe nhạc · Chơi game · Xem phim), bật Tăng Bass & codec LDAC | Bàn xoay âm trường 2.5D Cel-Shaded 3 vùng giải trí kết hợp thanh gạt đẩy sóng trầm `M#32` & huy hiệu `LDAC` bật sáng theo voice. |
 
-#### Họ 5 — Dữ Liệu, AI, Phần Mềm & Kiến Trúc Số (`9 nhóm`)
+#### Họ 5 — Dữ Liệu, AI, Phần Mềm & Kiến Trúc Số (`10 nhóm`)
 
 | # | Archetype ID | Trigger in Script / Voiceover | Code-Driven Visual Mechanism (`2.5D Cel-Shaded + Inline SVG + GSAP`) |
 |---|---|---|---|
@@ -316,6 +327,7 @@ Zero blur. Two depth devices only:
 | **50** | `git-branch-timeline-fork` | Quyết định rẽ nhánh bước ngoặt, 2 kịch bản tương lai | Đường ray chính tách đôi thành Nhánh A (xanh) & Nhánh B (cam), chạy song song so sánh rồi nhập lại. |
 | **51** | `cloud-client-packet-loop` | Xử lý Cloud vs On-Device, độ trễ mạng `ms`, tường lửa | Gói tin rời điện thoại bay vòng cung lên đám mây, bật qua tường lửa hoặc rớt gói vì nghẽn. |
 | **52** | `tetris-block-packing` | Tối ưu ngân sách, sắp xếp cấu hình / dung lượng / bộ nhớ | Các khối đa giác bo góc rơi xuống, xoay `90°` khớp khít nhau lấp đầy `100%` khung chứa rồi sáng viền. |
+| **74** | `dual-device-bluetooth-bridge` | Kết nối đa điểm Bluetooth 6.0, chuyển đổi liền mạch 2 thiết bị (Laptop ↔ Điện thoại) | Bản vẽ 2.5D Cel-Shaded Laptop + Smartphone + Hub tai nghe nối nhau qua cung Bezier đối xứng `M#30` bắn gói sóng nhảy hai chiều không gián đoạn. |
 
 #### Họ 6 — Không Gian, Chiến Lược, Điều Hướng & Bàn Cờ (`9 nhóm`)
 
@@ -331,7 +343,7 @@ Zero blur. Two depth devices only:
 | **55** | `crossroads-signpost-choice` | Tư vấn chọn mua ("Nên chọn máy nào?"), ngã rẽ chiến lược | Trụ biển chỉ đường nhiều mũi tên bật theo nhóm nhu cầu, luồng hạt rẽ đúng hướng chọn. |
 | **56** | `lighthouse-fog-beam` | Soi sáng tin đồn mập mờ, định hướng thị trường bão tố | Ngọn hải đăng xoay chùm tia sáng hình nón rẽ tan lớp mây mù lộ rõ từng vật thể / sự thật phía sau. |
 
-#### Họ 7 — Tâm Lý, Truyền Thông, Điều Tra & Con Người (`18 nhóm`)
+#### Họ 7 — Tâm Lý, Truyền Thông, Điều Tra & Con Người (`20 nhóm`)
 
 | # | Archetype ID | Trigger in Script / Voiceover | Code-Driven Visual Mechanism (`2.5D Cel-Shaded + Inline SVG + GSAP`) |
 |---|---|---|---|
@@ -353,6 +365,8 @@ Zero blur. Two depth devices only:
 | **63** | `director-chair-stretched-reel` | Kéo dài dự án quá sức, áp lực kỳ vọng kéo căng qua nhiều năm | Ghế đạo diễn 2.5D & cuộn phim kéo căng trĩu nặng dưới chồng biểu tượng kỳ vọng + vạch mốc năm mở rộng. |
 | **64** | `three-stage-doors-ballot` | Khảo sát ý kiến cuối video, nhiều cột mốc lựa chọn, bình chọn cộng đồng | Ba cánh cửa vòm sân khấu 2.5D tương ứng các cột mốc lịch sử + hòm phiếu bình luận bật sáng tuần tự theo câu hỏi. |
 | **69** | `ergonomics-posture-morph` | Công thái học ngồi ↔ đứng, chu kỳ đổi tư thế mỗi 60 phút phòng bệnh văn phòng | Đồng hồ chu kỳ `60 PHÚT` xoay chuẩn `svgOrigin` chuyển trạng thái nhân vật 2.5D từ ngồi bó cứng sang đứng làm việc + luồng tuần hoàn xanh. |
+| **81** | `legacy-halo-weight-scale` | Sức nặng hào quang & kỳ vọng thương hiệu lâu đời đè lên người kế nhiệm / nhượng quyền | Cúp/biểu tượng di sản nửa thế kỷ có hào quang vàng tỏa tâm cân đối trọng trên đòn bẩy; khi thiếu chuẩn hoá vận hành, kim chỉ lệch vùng áp lực đỏ. |
+| **84** | `stage-spotlight-illusion-mask` | Nghịch lý danh xưng hào nhoáng trên MXH (`Master / Chuyên gia`), mặt nạ hào quang che giấu thực tế | Sân khấu `2` lớp `<clipPath>`: lớp trước nhân vật cùng micro & bộ vest đứng dưới tia spotlight SVG (`0` CSS blur) rực rỡ; màn gạt ngang phơi bày con số vi phạm thực tế phía sau. |
 
 ### 1 · Wordmark Cover (identity · move: full-frame lockup · centered)
 
@@ -492,10 +506,10 @@ grid and ledger especially carry placeholders, not fabricated values.
     - **2.5D Cel-Shaded Craft (`Ban MS-Paint Primitives`):** Generate main props/characters via `image-generator` on pure `#FFFFFF` (`6–8px` closed `#0F0F0F` ink contours, 2-tone cel-shaded isometric depth, **0 text inside image**) → extract RGBA via `scripts/extract-cm-illustrations.py` (`MORPH_CLOSE` + anti-fringe edge pull, verify `illos_qa.png` on `#EFE9D9` & `#136636` via `read_file`) or `remove-background --device cuda`. Keep **`max 6–12` words total per frame** (`1` focal number/title + `0–2` micro-tags, `0` bullet lists).
     - **`8` Physical `Living Idles` (Never Static):** (1) Float & Shadow Breathe, (2) Organic Breathing Squash (`50% 90%`), (3) Engine Idle Hum (`±1.2px`), (4) Pendulum Pivot Sway, (5) Gyroscopic 2.5D Tilt + Sheen, (6) Liquid Surface Slosh, (7) Magnetic Anticipation Tremor, (8) Secondary Follow-Through (`0.08–0.15s` lag).
     - **`24+` Interactive SVG Overlay Modules (`4 Groups × 6`):**
-      - *Light & Signal (`1–6`):* Phase-staggered Server/Circuit LED Matrix · Electric Arc / Spark Zigzag · Concentric Radar / Sound Ripples · Flow Packets along Bezier Pipes · Warning Beacon Spin · Volumetric Cone Beam / Lighthouse Sweep.
-      - *Physics & Particles (`7–13`):* Parabolic Coins / Data Particles · Valve Steam / Puff Clouds · Impact Collision Sparks · Gravity Drip + Floor Splash · Geometric Confetti Burst · Magnetic Vortex / Polar Pull · Thermal Steam Plume & Convection Ring (`M#25`, sinusoidal multi-strand steam/heat airflow paths + particles changing color by state, 0% CSS blur).
-      - *Tech & Layering (`13–20`):* Laser / X-Ray `clipPath` Sweep · Magnetic Loupe (`#46`) · Red-String Auto-Draw (`stroke-dashoffset`) · Precision Caliper Measure · Gauge Needle Tremor in Red Zone · 2-Layer Transparent Glass Shell (`back + front`) · **M#26** Calibrated Height Ruler (`67.5↔103cm`) · **M#27** `360°` Orbital Caster Arc.
-      - *UI & Annotation (`19–24`):* Cursor Click Ripple · **Yellow Highlighter Sweep** · Target-Locked Leader Lines · `-6°` Ink Stamp Slam · Voucher Scissor Cut (`clipPath` split) · `back.out(2)` Tick / Cross Pop.
+      - *Light & Signal (`1–8`):* Phase-staggered Server/Circuit LED Matrix · Electric Arc / Spark Zigzag · Concentric Radar / Sound Ripples · Flow Packets along Bezier Pipes · Warning Beacon Spin · Volumetric Cone Beam / Lighthouse Sweep · **M#30** Signal Hop Bridge (`Device A ↔ Device B` dual Bezier packet hop + ripple) · **M#39** Red-Flag Pivot Semaphore (cần gạt semaphore cơ học xoay `svgOrigin` chuyển pha giữa cảnh báo đỏ và chuẩn xanh).
+      - *Physics & Particles (`7–16`):* Parabolic Coins / Data Particles · Valve Steam / Puff Clouds · Impact Collision Sparks · Gravity Drip + Floor Splash · Geometric Confetti Burst · Magnetic Vortex / Polar Pull · Thermal Steam Plume & Convection Ring (`M#25`, sinusoidal multi-strand steam/heat airflow paths + particles changing color by state, 0% CSS blur) · **M#31** Kinetic Pulse Gauge (vòng nhịp vận động & dao động đàn hồi siêu nhẹ) · **M#32** Bass Boost Slider Wave (thanh gạt đẩy biên độ sóng trầm SVG + Anchored Squash) · **M#34** Sizzling Wok Flame & Aroma Ember (`svg` flame flicker `scaleY` + parabol aroma beads, 0% CSS blur).
+      - *Tech & Layering (`13–25`):* Laser / X-Ray `clipPath` Sweep · Magnetic Loupe (`#46`) · Red-String Auto-Draw (`stroke-dashoffset`) · Precision Caliper Measure · Gauge Needle Tremor in Red Zone · 2-Layer Transparent Glass Shell (`back + front`) · **M#26** Calibrated Height Ruler (`67.5↔103cm`) · **M#27** `360°` Orbital Caster Arc · **M#28** Decibel Attenuation Bar (`85dB → -52dB` noise drop meter) · **M#29** Live EQ Spectrum (multi-band `scaleY` audio frequency bars anchored at bottom) · **M#33** ANC Drain Dual Bar (cặp thanh pin đối chiếu Bật ANC vs Tắt ANC song song) · **M#35** Trademark Seal & Border Pass Scanner (`clipPath` scanline + dual-country registration stamp) · **M#38** Bank-Tax Interlink Trace Scanner (tia quét mạng liên thông `Định danh ↔ Ngân hàng ↔ Thuế` làm sáng từng nút giao dịch chuyển khoản ẩn).
+      - *UI & Annotation (`19–26`):* Cursor Click Ripple · **Yellow Highlighter Sweep** · Target-Locked Leader Lines · `-6°` Ink Stamp Slam · Voucher Scissor Cut (`clipPath` split) · `back.out(2)` Tick / Cross Pop · **M#36** Heritage Year Stamp & Dual-Location Pin (`1955 ↔ 1979` / route pin Bezier hop + odometer stamp) · **M#37** FOMO Countdown & Discount Slash Stamp (vòng đếm ngược FOMO rung ép `Anchored Squash` kết hợp gạch chéo giảm giá `stroke-dashoffset` & dấu `-6°`).
     - **`7` Virtual Camera 2.5D Moves:** Parallax Dolly Pan (`0.2×/0.5×/1.0×/1.4×`) · Whip-Pan / Snap-Zoom (`0.22s`) · Macro-to-Empire Pullback (`2.4× → 1.0×`) · 2.5D Tabletop Tilt (`rotateX(18deg)`) · Rack-Focus Contrast Dimming *(0% CSS Blur)* · Impact Micro-Shake (`±5px → 0`) · Split-Screen Simultaneous Action.
     - **`4` Mandatory Pivot & Coupled Kinematics Rules:** Single rotation `svgOrigin: "cx cy"` (`translate` on outer `<g>`, `rotation_pivot_drift = 0`); FK Multi-Bone chain (`pelvis → torso → arm/leg`) using explicit `svgOrigin: "0 0"` at `t = 0` (`uarm-l` `+135°..+146°`, `uarm-r` `-135°..-146°` for raised V arms); Coupled Kinematics (`θ2 = -θ1 × R1/R2` gears, `sin(θ)` crank pistons); Anchored Squash & Stretch (`sx × sy ≈ 1`).
     - **`6` Style Mix-Ins:** Blueprint X-Ray Inset (`#071426`) · Red-String Detective Collage · Thermal / Oscilloscope Lab HUD · 2.5D Isometric Diorama · Multi-Bone Puppet & Lottie Theatre · 3D Stylized Matte (`Three.js` offline, `preserveDrawingBuffer: true`, `HemisphereLight + DirectionalLight`, GSAP `onUpdate`, no `requestAnimationFrame`).

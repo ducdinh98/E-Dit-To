@@ -10,7 +10,7 @@ function getArg(name, defVal = null) {
 }
 
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
-  console.log('Usage: node export_premiere_alpha.mjs --project <dir> --out-dir <Motion-4K-Alpha> [--cache-dir <D:\\cache\\...>] [--cap-workers 8] [--enc-workers 4] [--fps 30] [--ntsc]');
+  console.log('Usage: node export_premiere_alpha.mjs --project <dir> --out-dir <Motion-4K-Alpha> [--cache-dir <D:\\cache\\...>] [--cap-workers 8] [--enc-workers 4] [--fps 30] [--ntsc] [--width 1920] [--height 1080] [--scale 2] [--out-width 3840] [--out-height 2160]');
   process.exit(0);
 }
 
@@ -44,10 +44,34 @@ mkdirSync(workCacheDir, { recursive: true });
 
 const startTimeMs = Date.now();
 const indexHtml = readFileSync(join(projDir, 'index.html'), 'utf8');
+let hfConfig = {};
+const hfConfigPath = join(projDir, 'hyperframes.json');
+if (existsSync(hfConfigPath)) {
+  try {
+    hfConfig = JSON.parse(readFileSync(hfConfigPath, 'utf8'));
+  } catch {}
+}
+const htmlWMatch = indexHtml.match(/\bdata-width="(\d+)"/i);
+const htmlHMatch = indexHtml.match(/\bdata-height="(\d+)"/i);
+const baseW = parseInt(getArg('--width', htmlWMatch ? htmlWMatch[1] : String(hfConfig.width || 1920)), 10);
+const baseH = parseInt(getArg('--height', htmlHMatch ? htmlHMatch[1] : String(hfConfig.height || 1080)), 10);
+const outWArg = getArg('--out-width');
+const scaleArg = getArg('--scale');
+const capScale = scaleArg
+  ? parseFloat(scaleArg)
+  : outWArg
+    ? parseFloat(outWArg) / baseW
+    : (Math.max(baseW, baseH) >= 3840 ? 1 : 2);
+const outW = Math.round(baseW * capScale);
+const outH = Math.round(baseH * capScale);
+console.log(`Canvas: logical ${baseW}x${baseH} @ scale ${capScale}x -> ${outW}x${outH} ProRes 4444 Alpha`);
+
 const varsMatch = indexHtml.match(/data-composition-variables='([^']+)'/);
 const compVars = varsMatch ? JSON.parse(varsMatch[1].replace(/&#39;/g, "'")) : [];
 const textVars = Object.fromEntries(compVars.filter((v) => v.type === 'string').map((v) => [v.id, v.default]));
 const cssVarLines = compVars.filter((v) => v.type === 'color').map((v) => `--${v.id}: ${v.default};`).join(' ');
+const fontsCssPath = join(assetsDir, 'fonts', 'fonts-root.css');
+const hasBrandFonts = existsSync(fontsCssPath) && /Be Vietnam Pro/i.test(readFileSync(fontsCssPath, 'utf8'));
 
 const tagRegex = /<div\b[^>]*data-composition-src="compositions\/(scene-\d+\.html)"[^>]*>/g;
 const scenes = [];
@@ -76,7 +100,7 @@ const buildSceneHtml = (sceneFile) => {
   const raw = readFileSync(join(compDir, sceneFile), 'utf8');
   const tplMatch = raw.match(/<template>([\s\S]*?)<\/template>/i);
   const inner = (tplMatch ? tplMatch[1] : raw).replace(/<link\b[^>]*fonts-subcomp\.css[^>]*>/gi, '');
-  return `<!doctype html><html lang="vi"><head><meta charset="UTF-8" /><link rel="stylesheet" href="/assets/fonts/fonts-root.css" /><script>${gsapJs}</script><style>:root{${cssVarLines}}*{box-sizing:border-box;margin:0;padding:0;}html,body,#root{width:1920px;height:1080px;background:transparent!important;overflow:hidden;position:relative;}</style></head><body><script>window.__timelines={};</script>${inner}<script>(function(){const vars=${JSON.stringify(textVars)};document.querySelectorAll('[data-var-text]').forEach(el=>{const k=el.getAttribute('data-var-text');if(k&&Object.prototype.hasOwnProperty.call(vars,k))el.textContent=vars[k];});})();window.__sceneTl=Object.values(window.__timelines)[0];window.__getTweenWindows=function(){const tl=window.__sceneTl;return tl?tl.getChildren(true,true,false).filter(c=>typeof c.duration==='function'&&c.duration()>0).map(c=>({start:c.startTime(),end:c.endTime()})):[];};window.__seekScene=function(t){if(window.__sceneTl)window.__sceneTl.seek(t,false);};</script></body></html>`;
+  return `<!doctype html><html lang="vi"><head><meta charset="UTF-8" /><link rel="stylesheet" href="/assets/fonts/fonts-root.css" /><script>${gsapJs}</script><style>:root{${cssVarLines}}*{box-sizing:border-box;margin:0;padding:0;}html,body,#root{width:${baseW}px;height:${baseH}px;background:transparent!important;overflow:hidden;position:relative;}</style></head><body><script>window.__timelines={};</script>${inner}<script>(function(){const vars=${JSON.stringify(textVars)};document.querySelectorAll('[data-var-text]').forEach(el=>{const k=el.getAttribute('data-var-text');if(k&&Object.prototype.hasOwnProperty.call(vars,k))el.textContent=vars[k];});})();window.__sceneTl=Object.values(window.__timelines)[0];window.__getTweenWindows=function(){const tl=window.__sceneTl;return tl?tl.getChildren(true,true,false).filter(c=>typeof c.duration==='function'&&c.duration()>0).map(c=>({start:c.startTime(),end:c.endTime()})):[];};window.__seekScene=function(t){if(window.__sceneTl)window.__sceneTl.seek(t,false);};</script></body></html>`;
 };
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' };
@@ -112,13 +136,17 @@ await Promise.all(Array.from({ length: capWorkers }, async () => {
     const sc = capQueue.shift();
     if (!sc) break;
     const page = await browser.newPage();
-    await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 2 });
+    await page.setViewport({ width: baseW, height: baseH, deviceScaleFactor: capScale });
     await page.goto(`http://127.0.0.1:${port}/__scene/${sc.file}`, { waitUntil: 'networkidle0', timeout: 60000 });
-    const fontOk = await page.evaluate(async () => {
+    const fontOk = await page.evaluate(async (requireBrandFonts) => {
       if (!document.fonts) return false;
-      await Promise.all([document.fonts.load('900 48px "Be Vietnam Pro"'), document.fonts.load('700 24px "Be Vietnam Pro"'), document.fonts.load('800 20px "JetBrains Mono"'), document.fonts.ready]);
-      return document.fonts.check('900 48px "Be Vietnam Pro"') && document.fonts.check('800 20px "JetBrains Mono"');
-    });
+      if (requireBrandFonts) {
+        await Promise.all([document.fonts.load('900 48px "Be Vietnam Pro"'), document.fonts.load('700 24px "Be Vietnam Pro"'), document.fonts.load('800 20px "JetBrains Mono"'), document.fonts.ready]);
+        return document.fonts.check('900 48px "Be Vietnam Pro"') && document.fonts.check('800 20px "JetBrains Mono"');
+      }
+      await document.fonts.ready;
+      return true;
+    }, hasBrandFonts);
     if (!fontOk) throw new Error(`Font check failed in ${sc.file}`);
     const windows = await page.evaluate(() => window.__getTweenWindows());
     const frameFiles = new Array(sc.frames);
@@ -133,7 +161,7 @@ await Promise.all(Array.from({ length: capWorkers }, async () => {
       if (f === 0 || f === sc.frames - 1 || inTw || comp !== lastDone || !lastPng) {
         const pngPath = join(workCacheDir, `${sc.id}-f${String(f).padStart(5, '0')}.png`);
         await page.evaluate((t) => { window.__seekScene(t); return new Promise((r) => requestAnimationFrame(() => r())); }, lt);
-        await page.screenshot({ path: pngPath, type: 'png', omitBackground: true, clip: { x: 0, y: 0, width: 1920, height: 1080 } });
+        await page.screenshot({ path: pngPath, type: 'png', omitBackground: true, clip: { x: 0, y: 0, width: baseW, height: baseH } });
         lastPng = pngPath; lastDone = comp;
       }
       frameFiles[f] = lastPng;
