@@ -448,8 +448,11 @@ def main():
     ap.add_argument("--force-opaque", default="", help="Comma-separated scene IDs forced to H.264 CFR .mp4")
     ap.add_argument("--cap-workers", type=int, default=6, help="Puppeteer capture workers (default 6)")
     ap.add_argument("--enc-workers", type=int, default=3, help="FFmpeg encode workers (default 3)")
+    ap.add_argument("--hf-parallel", type=int, default=3, help="Concurrent HyperFrames heavy scene renders (default 3)")
+    ap.add_argument("--hf-workers", type=int, default=4, help="Workers per HyperFrames render (default 4)")
     ap.add_argument("--bundle-video", action="store_true", help="Copy top-level <video> files into Media/Video/ instead of linking in place")
     ap.add_argument("--skip-render", action="store_true", help="Reuse existing Media/Scenes/_scenes_manifest.json without re-rendering scenes")
+    ap.add_argument("--resume-existing", action="store_true", help="Verify and reuse already rendered scene files in Media/Scenes/")
     ap.add_argument("--validate", action="store_true", help="Run automated XML & ProRes Alpha integrity checks")
     args = ap.parse_args()
 
@@ -475,6 +478,8 @@ def main():
             "--scale", args.scale,
             "--cap-workers", str(args.cap_workers),
             "--enc-workers", str(args.enc_workers),
+            "--hf-parallel", str(args.hf_parallel),
+            "--hf-workers", str(args.hf_workers),
             "--manifest", manifest_path,
         ]
         if args.all_prores:
@@ -483,6 +488,8 @@ def main():
             cmd += ["--force-alpha", args.force_alpha]
         if args.force_opaque:
             cmd += ["--force-opaque", args.force_opaque]
+        if args.resume_existing:
+            cmd.append("--resume-existing")
         subprocess.run(cmd, check=True)
 
     with open(manifest_path, encoding="utf-8") as f:

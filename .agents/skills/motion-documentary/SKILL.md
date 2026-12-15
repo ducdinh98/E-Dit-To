@@ -1,10 +1,10 @@
 ---
 name: motion-documentary
 description: >-
-  Dựng Video Documentary YouTube 16:9 (1920x1080 @ 60fps) & tuỳ chọn phiên bản dọc 9:16 TikTok/Reels/Shorts từ file Docs kịch bản và file Voice thu âm (hỗ trợ tuỳ chọn chèn xen kẽ đoạn trích phóng sự/phát ngôn có tiếng gốc — Documentary Soundbites): đối chiếu voice thực tế cấp cụm từ, phân biệt VOICE IN-OUT vs SOURCE IN-OUT, tìm & xác minh nguồn YouTube/báo chí, chuẩn hoá 2-pass loudnorm + 15ms fade + phụ đề tách riêng cho trích đoạn tiếng gốc, xuất B_ROLL_SHEET.md duyệt trước, dựng Creative Mode 60+ Nhóm Ẩn Dụ Thị Giác tự động mở rộng theo chủ đề + Mỹ thuật 2.5D Cel-Shaded tối giản chữ (6–12 từ/cảnh) + Sân khấu 2.5D 5 Tầng & 24+ Mô-đun SVG Tương Tác, 2 cổng duyệt (Brief -> Storyboard), đóng gói Smart Hybrid (H.264 CFR + ProRes 4444 Alpha) và xuất bộ Project Adobe Premiere Pro về thư mục voice gốc.
+  Dựng Video Documentary YouTube 16:9 (1920x1080 @ 60fps, tuỳ chọn xuất thêm 9:16), Video Documentary Dọc 9:16 Độc Lập từ đầu (Mẫu 5C, 1080x1920 @ 60fps, ưu tiên tư liệu dọc — không có mới lấy ngang), HOẶC Video Documentary Dọc 9:16 Thuần 100% Tư Liệu Thực Tế Không Hoạt Hình & Không Motion Graphic (Mẫu 5D, 1080x1920 @ 60fps) từ file Docs kịch bản và file Voice thu âm (hỗ trợ tuỳ chọn chèn xen kẽ đoạn trích phóng sự/phát ngôn có tiếng gốc Documentary Soundbites và tuỳ chọn vẽ minh hoạ kể chuyện Tầng 2B cho Mẫu 5/5B/5C): đối chiếu voice thực tế cấp cụm từ, phân biệt VOICE IN-OUT vs SOURCE IN-OUT, tìm & xác minh nguồn YouTube/báo chí, chuẩn hoá 2-pass loudnorm + 15ms fade + phụ đề tách riêng/Safe Zone cho trích đoạn tiếng gốc, xuất B_ROLL_SHEET.md duyệt trước, 2 cổng duyệt (Brief -> Storyboard), đóng gói Smart Hybrid (H.264 CFR + ProRes 4444 Alpha) và xuất bộ Project Adobe Premiere Pro về thư mục voice gốc.
 ---
 
-# Motion Documentary (`16:9 @ 60fps` & Tuỳ Chọn `9:16`) — Bản Độc Lập Đầy Đủ
+# Motion Documentary (`16:9 @ 60fps` + Tuỳ Chọn `9:16`, Dọc Thuần `Mẫu 5C`, & `100%` Tư Liệu Thực Tế `Mẫu 5D`) — Bản Độc Lập Đầy Đủ
 
 > Đọc kỹ `FRAME.md` (`.agents/skills/hyperframes-creative/frame-presets/creative-mode/FRAME.md`) và `LESSONS_LEARNED.md` trong workspace (nếu có) để thực hiện đúng 100% quy trình 2 giai đoạn dưới đây.
 
@@ -86,4 +86,58 @@ Nếu người dùng yêu cầu làm thêm bản dọc `9:16`:
 4. **Phụ đề TikTok đơn giản, chuẩn Safe Zone (Gộp chung Voice + Soundbite):**
    - Bổ sung duy nhất `1` track phụ đề tiếng Việt sạch chính tả (`compositions/captions.html` lấy từ `voice_shifted_timeline.json` **gộp theo trình tự thời gian cả lời dẫn chính lẫn nguyên văn mọi đoạn trích `clip-01..N`**), tách dòng thông minh **`<= 74` ký tự/cụm** (tránh cắt rời giữa cụm từ ghép tiếng Việt) để gọn **tối đa `2 dòng/lượt`**.
    - Kiểu chữ đơn giản, dễ đọc, KHÔNG hiệu ứng (font `Be Vietnam Pro` đậm `~38px`, chữ trắng trên nền hộp đen mờ), đặt ở độ cao vừa phải né UI đáy và cột icon bên phải TikTok (`bottom ~425px`, né lề phải `~164px`); toàn bộ đồ hoạ/video chính giữ phía trên vùng sub để không bị đè.
-5. **Quy trình duyệt & xuất Project Premiere `9:16`:** Dựng và xuất bộ ảnh PNG Storyboard `9:16` để duyệt trước khi code → `npx --yes hyperframes@0.8.181 check` (`0` lỗi/cảnh báo) + soát snapshot 100% pixel bằng `read_file` → Đóng gói ra `<ten-final>-9x16-Premiere-Project/` bằng `python .agents/skills/e-dit-to-motion/scripts/export_hyperframes_premiere.py --project "<projDir-9x16>" --out-dir "<thu-muc-chua-voice>\<ten-final>-9x16-Premiere-Project" --fps 60 --validate` *(Smart Hybrid: phụ đề/overlay dùng ProRes 4444 Alpha `.mov`, cảnh nền đặc dùng H.264 CFR `.mp4`, tách track Voice/SFX; KHÔNG xuất MP4 final mặc định & KHÔNG chạy `youtube-seo-metadata`)*.
+- Đóng gói & xuất **1 bộ Project Adobe Premiere Pro `9:16`** riêng (`<ten-final>-9x16-Premiere-Project/`) bằng `python .agents/skills/e-dit-to-motion/scripts/export_hyperframes_premiere.py --project "<projDir-9x16>" --out-dir "<thu-muc-chua-voice>\<ten-final>-9x16-Premiere-Project" --fps 60 --validate` *(Smart Hybrid: phụ đề/overlay dùng ProRes 4444 Alpha `.mov`, cảnh nền đặc dùng H.264 CFR `.mp4`, tách track Voice/SFX; KHÔNG xuất MP4 final mặc định & KHÔNG chạy `youtube-seo-metadata`)*.
+
+---
+
+## CHẾ ĐỘ DỌC THUẦN `9:16` ĐỘC LẬP TỪ ĐẦU (MẪU 5C — `1080×1920 @ 60fps`, ƯU TIÊN TƯ LIỆU DỌC)
+
+Áp dụng khi người dùng yêu cầu dựng thẳng **Video Documentary Dọc `9:16` (`1080×1920 @ 60fps` — TikTok / Reels / YouTube Shorts)** từ `kich-ban.docx` + `voice.wav` **không qua bước dựng bản `16:9`**:
+
+1. **Đầu vào & Hai Tuỳ Chọn `[Có / Không]` Bắt Buộc Xác Nhận Ở `B_ROLL_SHEET.md`:**
+   - Giữ `100%` giọng đọc gốc trong `voice.wav` (không tự ý cắt lời hay đổi tốc độ; chỉ cắt Outro nếu người dùng yêu cầu).
+   - **Tuỳ chọn Soundbites (`Có / Không`):** Nếu bật `Có`, đề xuất `2–6` đoạn trích phóng sự/phát ngôn tiếng gốc đắt giá (ưu tiên clip dọc), ghép vào khe lặng `< -40 dBFS` chuẩn **FFmpeg 2-pass `loudnorm`** khớp đúng LUFS voice gốc + `15ms` edge fade tạo `assets/voice-master.wav` + `voice_shifted_timeline.json`, nghe kiểm chứng `join-clip` bằng `read_file`, cắt video `+0.12s` headroom và `0` SFX đè lên tiếng gốc.
+   - **Tuỳ chọn Vẽ Minh Hoạ Kể Chuyện `Tầng 2B` (`Có / Không`):** Nếu bật `Có`, kết hợp `character-puppet-rig` & `motion-design` dựng nhân vật giàn xương `3` lớp (`svgOrigin: '0 0'`) + sprite đa tư thế `2.5D Cel-Shaded` (`image-generator` nền `#FFFFFF` 0 chữ → `extract-cm-illustrations.py` + `illos_qa.png`) cho `20%–35%` đoạn ẩn dụ/tái hiện; nếu chọn `Không`, bỏ qua `Tầng 2B`, chỉ dùng `Tầng 1` + `Tầng 2A` (`60+` Nhóm Ẩn Dụ SVG & `2.5D Cel-Shaded`).
+2. **Luật Ưu Tiên Tư Liệu Dạng Dọc (`Vertical-First Sourcing & Framing`):**
+   - **Ưu tiên #1 — Nguồn Dọc (`9:16` / `4:5` / `3:4` / Mobile Portrait):**
+     - *Video B-Roll & Soundbites:* Chủ động tìm video gốc khung dọc (`YouTube Shorts`, `Reels`, `TikTok`, footage dọc `height >= width`) để hiển thị tràn khung / cửa sổ dọc lớn sắc nét phía trên vùng phụ đề mà không crop mất hai biên.
+     - *Báo chí, bài viết mạng xã hội, công văn, tài liệu, biểu đồ:* Ưu tiên chụp/lấy giao diện **mobile dọc (`viewport ~390–430px`)** hoặc tài liệu đứng (`portrait`) giúp chữ to rõ; giữ nguyên khung (`object-fit: contain`, cấm cắt chữ/đè sticker lên chữ) và quét **vệt tô vàng highlight dạ quang (`#F5C518` chuẩn / `#F2B705` Noel, `clipPath` trái→phải theo voice)** đúng dòng tiêu đề/số liệu nhắc tới (đo toạ độ chuẩn bằng `read_file` & kiểm chứng trên `snapshot`).
+     - Trong `B_ROLL_SHEET.md`, ghi rõ từng dòng là **`[Nguồn Dọc]`** hay **`[Fallback Ngang — lý do]`**.
+   - **Fallback Ngang (`16:9` — CHỈ dùng khi không có nguồn dọc đạt chất lượng/độ xác thực tương đương):**
+     - *Video B-Roll hành động ngang:* `object-fit: cover` bám chủ thể chính (không cắt mất mặt/nhân vật/sản phẩm).
+     - *Soundbite phóng sự ngang (`16:9`):* Khung nguyên vẹn trong `.cm-broll-win` (`left: 42px; top: 376px; width: 996px; height: 560px`) + pill chấm đỏ `REC` phía trên (`top: 290px`) + pill danh tính phía dưới (`top: 970px`); **KHÔNG tạo `.doc-sub-bar` riêng trên `9:16`**. *(Nếu Soundbite là clip dọc `9:16`, dùng khung dọc gọn phía trên vùng phụ đề + pill `REC` trong Safe Zone.)*
+     - *Báo chí / ảnh tư liệu / HUD chữ ngang:* Nền mờ tĩnh + cửa sổ bo góc lớn rộng `~95%` (`object-fit: contain`) + vệt tô vàng highlight dạ quang theo voice.
+3. **Bố Cục Dọc `1080×1920`, Safe Zone & `1` Track Phụ Đề Tiếng Việt:**
+   - Khởi tạo dự án thẳng ở `1080×1920 @ 60fps`; toàn bộ đồ hoạ, `2.5D Cel-Shaded`, `60+` Nhóm Ẩn Dụ SVG (+ gợi ý `2–4` ẩn dụ/mô-đun mới theo chủ đề), nhãn (`1–2` nhãn `2–6` từ cho B-roll, `6–12` từ/cảnh cho Full Motion, cấm emoji & chữ metadata) nằm gọn trong **TikTok Safe Zone** (`assets/TikTok+Safe+Zone.png`) **phía trên vùng sub (`y <= 1350px`, né cột icon phải)**.
+   - Bổ sung duy nhất `1` track phụ đề (`compositions/captions.html`) gộp theo trình tự thời gian cả lời dẫn chính lẫn nguyên văn mọi đoạn trích `clip-01..N` (nếu bật Soundbites), tách dòng thông minh **`<= 74` ký tự/cụm** (tối đa `2` dòng/lượt), `Be Vietnam Pro` 800 `~38px`, chữ trắng hộp đen mờ tại vùng Safe Zone (`bottom: ~425px; left: ~56–68px; right: ~164px`).
+4. **Quy trình `2` cổng duyệt & Đóng gói Project Premiere Pro `9:16`:**
+   - Xuất `B_ROLL_SHEET.md` (đánh dấu `[Nguồn Dọc]` / `[Fallback Ngang]`) duyệt trước → Chốt `BRIEF.md` (`Cổng 1`) → `Storyboard PNG 9:16` (`Cổng 2`) → Code scenes `data-fps="60"` + `captions.html` → `sync-text.mjs --variables` + `npx --yes hyperframes@0.8.181 check` (`0/0` WCAG AA) + soi `snapshot` `100%` pixel bằng `read_file` *(KHÔNG bắt buộc Studio Preview & KHÔNG render MP4 final mặc định)* → Đóng gói Smart Hybrid bằng `python .agents/skills/e-dit-to-motion/scripts/export_hyperframes_premiere.py --project "<projDir>" --out-dir "<thu-muc-chua-voice>\<ten-du-an>-9x16-Premiere-Project" --fps 60 --validate` → Nghiệm thu `XML VALIDATION PASSED` & `HUONG-DAN-MO-PREMIERE.txt`. **KHÔNG chạy `youtube-seo-metadata` cho bản `9:16`.**
+
+---
+
+## CHẾ ĐỘ DỌC THUẦN `9:16` — `100%` TƯ LIỆU THỰC TẾ, KHÔNG HOẠT HÌNH & KHÔNG MOTION GRAPHIC (MẪU 5D — `1080×1920 @ 60fps`)
+
+Áp dụng khi người dùng yêu cầu dựng thẳng **Video Documentary Dọc `9:16` (`1080×1920 @ 60fps` — TikTok / Reels / YouTube Shorts)** từ `kich-ban.docx` + `voice.wav` **không qua `16:9`** và **tuyệt đối KHÔNG dùng hoạt hình, KHÔNG dùng motion graphic**:
+
+1. **Quy Tắc Cấm Tuyệt Đối Hoạt Hình & Motion Graphic (`100%` Tư Liệu Thực Tế):**
+   - **KHÔNG** gọi `character-puppet-rig`, `motion-design` hay `image-generator` để vẽ nhân vật, linh vật hoặc đạo cụ minh hoạ.
+   - **KHÔNG** dùng `2.5D Cel-Shaded`, **KHÔNG** dựng `Tầng 2A` (`60+` Nhóm Ẩn Dụ SVG, `Sân khấu 2.5D 5 Tầng`, `24+` mô-đun SVG tương tác, biểu đồ/đồng hồ/bánh răng SVG tự vẽ) và **KHÔNG** dựng `Tầng 2B` (vẽ kể chuyện).
+   - **KHÔNG** dùng viền đen dày `#0F0F0F`, bóng đổ cứng cam `#E85A1F` hay nền giấy kem `Creative Mode`; **KHÔNG** chèn sticker, icon bay nhảy, badge/callout rườm rà, Unicode emoji hay nhãn kỹ thuật (`SHOT #`, `ARCHIVE`, `EVIDENCE`, `FULL MOTION`).
+   - **`100%` thời lượng chỉ dùng tư liệu thật đã xác minh:**
+     - **Footage video thật:** YouTube Shorts / Reels / TikTok / phóng sự / hiện trường / B-roll đời thực, cắt nhịp linh hoạt (`2.5s–6s`/shot) để bám sát từng ý voice.
+     - **Đoạn trích phóng sự & tư liệu có tiếng gốc (`Soundbites` — tuỳ chọn `[Có / Không]` duy nhất):** Nếu bật `Có`, đề xuất `2–6` đoạn trích đắt giá (ưu tiên clip dọc), ghép khe lặng `< -40 dBFS` chuẩn **FFmpeg 2-pass `loudnorm`** khớp LUFS voice gốc + `15ms` edge fade tạo `assets/voice-master.wav` + `voice_shifted_timeline.json`, tự nghe kiểm `join-clip` bằng `read_file`, cắt clip `+0.12s` headroom. Giữ `100%` giọng đọc gốc trong `voice.wav` (chỉ cắt Outro nếu người dùng yêu cầu).
+     - **Ảnh tư liệu thật / chụp màn hình báo chí, bài viết MXH, công văn, bảng số liệu thật:** chỉ dùng chuyển động ảnh cực nhẹ kiểu *Ken Burns* (`scale 1.00 -> 1.05` hoặc pan chậm mượt); riêng báo chí/công văn thật chỉ giữ duy nhất **vệt tô vàng highlight gọn `#F5C518`** quét mượt trái→phải (`clipPath` theo voice) lên đúng dòng tiêu đề hoặc số liệu được nhắc tới (đo toạ độ chuẩn bằng `read_file` & kiểm chứng trên `snapshot`).
+2. **Luật Ưu Tiên Tư Liệu Dạng Dọc (`Vertical-First Sourcing & Framing`):**
+   - **Ưu tiên #1 — Nguồn Dọc (`9:16` / `4:5` / `3:4` / Mobile Portrait):**
+     - *Video B-Roll & Soundbites dọc:* Tìm video gốc khung dọc (`YouTube Shorts`, `Reels`, `TikTok`, footage quay dọc `height >= width`) hiển thị tràn khung `1080×1920` (`object-fit: cover` sạch `100%`).
+     - *Báo chí, bài viết MXH, công văn, tài liệu, biểu đồ:* Ưu tiên chụp/lấy giao diện **mobile dọc (`viewport ~390–430px`)** hoặc tài liệu khổ đứng (`portrait`) đặt gọn phía trên vùng phụ đề, giữ nguyên khung (`object-fit: contain`, cấm cắt chữ hai mép) + vệt tô vàng highlight gọn theo voice.
+     - Trong `B_ROLL_SHEET.md`, **0** dòng được ghi `Full Motion` hay `Minh Hoạ`; mọi dòng ghi rõ **`[Nguồn Dọc]`** hoặc **`[Fallback Ngang — lý do]`**.
+   - **Fallback Ngang (`16:9` — CHỈ dùng khi không có nguồn dọc đạt chất lượng/độ xác thực tương đương):**
+     - *Video B-Roll hành động ngang:* `object-fit: cover` bám chủ thể chính (không cắt mất mặt/nhân vật/chi tiết chính).
+     - *Soundbite phóng sự ngang (`16:9`):* Đặt trên **nền mờ tĩnh** (làm mờ sẵn bằng FFmpeg từ chính khung hình nguồn — `0` CSS blur động) + cửa sổ video `16:9` nguyên vẹn rộng `~94%–98%` bo góc nhẹ `12px–16px` nằm phía trên vùng sub (`y: 340..960px`, **KHÔNG tạo `.doc-sub-bar` riêng trên `9:16`**, chỉ kèm dòng nguồn nhỏ gọn khi cần). *(Nếu Soundbite là clip dọc `9:16`, hiển thị tràn khung hoặc khung dọc bo góc nhẹ + dòng nguồn gọn.)*
+     - *Báo chí / ảnh tư liệu / bảng biểu ngang:* Nền mờ tĩnh + cửa sổ rộng `~95%` bo góc nhẹ (`object-fit: contain`) + vệt tô vàng highlight theo voice.
+3. **`1` Track Phụ Đề Tiếng Việt Sạch & Âm Thanh Phóng Sự (`0` SFX Hoạt Hình):**
+   - Bổ sung duy nhất `1` track phụ đề (`compositions/captions.html`) gộp theo trình tự thời gian cả lời dẫn chính lẫn nguyên văn mọi đoạn trích `clip-01..N` (nếu bật Soundbites), tách dòng thông minh **`<= 74` ký tự/cụm** (tối đa `2` dòng/lượt), `Be Vietnam Pro` đậm `~38px`, chữ trắng hộp đen mờ đơn giản (không hiệu ứng), đặt chuẩn **TikTok Safe Zone** (`assets/TikTok+Safe+Zone.png`: `bottom: ~425px; left: ~56–68px; right: ~164px`).
+   - Âm thanh sạch chuẩn phóng sự: **0 SFX hoạt hình**, chỉ giữ `voice.wav` / `voice-master.wav`.
+4. **Quy trình `2` Cổng Duyệt & Đóng Gói Project Premiere Pro `9:16`:**
+   - Xuất `B_ROLL_SHEET.md` (`100%` tư liệu thật, đánh dấu `[Nguồn Dọc]` / `[Fallback Ngang]`, `0` Full Motion) duyệt trước → Chốt `BRIEF.md` (`Cổng 1` + kiểm tra lưới khung hình shot cắt NVENC `-r 30 -g 30 -keyint_min 30`) → `Storyboard PNG 9:16` (`Cổng 2`) → Code composition tối giản (`1080×1920 @ 60fps`) + `captions.html` → `npx --yes hyperframes@0.8.181 check` (`0/0`) + soi `snapshot` `100%` pixel bằng `read_file` *(KHÔNG bắt buộc Studio Preview & KHÔNG render MP4 final mặc định)* → Đóng gói Smart Hybrid bằng `python .agents/skills/e-dit-to-motion/scripts/export_hyperframes_premiere.py --project "<projDir>" --out-dir "<thu-muc-chua-voice>\<ten-du-an>-9x16-Premiere-Project" --fps 60 --validate` (`shot-XX.mp4` / `clip-XX.mp4` tách track V1, ảnh báo chí/Ken Burns xuất H.264 CFR `.mp4`, phụ đề `captions.html` xuất ProRes 4444 Alpha `.mov`, Voice tách track Audio) → Nghiệm thu `XML VALIDATION PASSED` & `HUONG-DAN-MO-PREMIERE.txt`. **KHÔNG chạy `youtube-seo-metadata` cho bản `9:16`.**

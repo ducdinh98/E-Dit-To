@@ -1,7 +1,7 @@
 # Workspace Rules — Motion Video Editing (`E-Dit-To`)
 
 ## 1. Quy tắc 1 Nguồn Duy Nhất cho Skill Dựng Video (`.agents/skills/`)
-- Toàn bộ 35 skill dựng/edit video (`e-dit-to-motion`, `youtube-seo-metadata`, 8 skill `motion-*` gồm `motion-reedit-foreign`, `tech-review-aroll-broll-premiere`, `motion-studio`, bộ `hyperframes*`, `media-use`, `embedded-captions`, `faceless-explainer`, `general-video`, `motion-graphics`, `music-to-video`, `pr-to-video`, `product-launch-video`, `remotion-to-hyperframes`, `slideshow`, `talking-head-recut`, `figma`) **chỉ lưu, cập nhật và thực thi trực tiếp tại `.agents/skills/` trong workspace này**.
+- Toàn bộ 36 skill dựng/edit video (`e-dit-to-motion`, `youtube-seo-metadata`, 9 skill `motion-*` gồm `motion-3d-toon-diorama`, `motion-reedit-foreign`, `tech-review-aroll-broll-premiere`, `motion-studio`, bộ `hyperframes*`, `media-use`, `embedded-captions`, `faceless-explainer`, `general-video`, `motion-graphics`, `music-to-video`, `pr-to-video`, `product-launch-video`, `remotion-to-hyperframes`, `slideshow`, `talking-head-recut`, `figma`) **chỉ lưu, cập nhật và thực thi trực tiếp tại `.agents/skills/` trong workspace này**.
 - **Cấm phân mảnh sang Global:** Tuyệt đối **KHÔNG** cài mới, sao chép, mirror hay update bất kỳ skill dựng video nào vào `C:\Users\Cong Duc\.gemini\config\skills\`, `~/.claude/skills/` hay `~/.agents/skills/`.
 - Mọi cập nhật rule, thêm skill video mới, chỉnh preset (`creative-mode` / `creative-mode-noel`) hoặc chạy `node .agents/skills/motion-studio/scripts/setup.mjs --update` phải ghi thẳng vào `.agents/skills/`.
 - Mọi script và prompt mới trong repo phải dùng đường dẫn tương đối tới `.agents/skills/...`, tuyệt đối không hardcode `C:\Users\...\.gemini\config\skills\`.

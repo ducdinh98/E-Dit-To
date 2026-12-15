@@ -1,4 +1,4 @@
-import { mkdirSync, rmSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { mkdirSync, rmSync, readFileSync, writeFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join, extname, basename, resolve, dirname } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -13,7 +13,7 @@ if (process.argv.includes('--help') || process.argv.includes('-h')) {
   console.log(
     'Usage: node render_hf_scenes_premiere.mjs --project <dir> --out-dir <Media/Scenes> ' +
       '[--cache-dir <D:\\cache\\...>] [--fps auto|30|60|30000/1001] [--scale auto|1|2] ' +
-      '[--cap-workers 6] [--enc-workers 3] [--all-prores] [--force-alpha a,b] [--force-opaque c,d] ' +
+      '[--cap-workers 6] [--enc-workers 3] [--hf-parallel 3] [--hf-workers 4] [--all-prores] [--force-alpha a,b] [--force-opaque c,d] ' +
       '[--manifest <manifest.json>]'
   );
   process.exit(0);
@@ -25,16 +25,35 @@ const projName = basename(projDir);
 const workCacheDir = resolve(getArg('--cache-dir', `D:/cache/${projName}/premiere_scenes`));
 const capWorkers = Math.max(1, parseInt(getArg('--cap-workers', '6'), 10));
 const encWorkers = Math.max(1, parseInt(getArg('--enc-workers', '3'), 10));
+const hfParallel = Math.max(1, parseInt(getArg('--hf-parallel', '3'), 10));
+const hfWorkers = Math.max(1, parseInt(getArg('--hf-workers', '4'), 10));
 const allProres = process.argv.includes('--all-prores');
 const forceAlpha = new Set((getArg('--force-alpha', '') || '').split(',').map((s) => s.trim()).filter(Boolean));
 const forceOpaque = new Set((getArg('--force-opaque', '') || '').split(',').map((s) => s.trim()).filter(Boolean));
 const manifestPath = getArg('--manifest') ? resolve(getArg('--manifest')) : join(outDir, '_scenes_manifest.json');
+const resumeExisting = process.argv.includes('--resume-existing');
+
+function findNpxSubpath(relSubpath) {
+  const roots = ['D:/cache/npm-cache/_npx'];
+  for (const r of roots) {
+    if (!existsSync(r)) continue;
+    try {
+      for (const ent of readdirSync(r, { withFileTypes: true })) {
+        if (!ent.isDirectory()) continue;
+        const cand = join(r, ent.name, 'node_modules', relSubpath);
+        if (existsSync(cand)) return cand;
+      }
+    } catch {}
+  }
+  return null;
+}
 
 const require = createRequire(import.meta.url);
 const puppeteerCandidates = [
   'D:/cache/npm-cache/_npx/ac3b1248114d4dbf/node_modules/puppeteer-core',
+  findNpxSubpath('puppeteer-core'),
   join(projDir, 'node_modules/puppeteer-core'),
-];
+].filter(Boolean);
 const puppeteerPath = puppeteerCandidates.find((p) => existsSync(p)) || 'puppeteer-core';
 const puppeteer = require(puppeteerPath);
 
@@ -47,8 +66,12 @@ const chromeCandidates = [
 const chromePath = chromeCandidates.find((p) => existsSync(p));
 if (!chromePath) throw new Error('Chrome executable not found in expected paths!');
 
-const hfCliLocal = 'D:/cache/npm-cache/_npx/ac3b1248114d4dbf/node_modules/hyperframes/dist/cli.js';
 const hfFramesCache = 'D:/cache/hf-render-cache';
+function resolveHfCli() {
+  const fixed = 'D:/cache/npm-cache/_npx/ac3b1248114d4dbf/node_modules/hyperframes/dist/cli.js';
+  if (existsSync(fixed)) return fixed;
+  return findNpxSubpath('hyperframes/dist/cli.js');
+}
 
 function decodeHtmlEntities(str) {
   return String(str)
@@ -127,7 +150,8 @@ function detectAlphaFromPngs(pngPaths) {
 
 function runCommandAsync(cmd, args, opts = {}) {
   return new Promise((resolvePromise, reject) => {
-    const p = spawn(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'], ...opts });
+    const needShell = process.platform === 'win32' && /\.(cmd|bat)$/i.test(cmd);
+    const p = spawn(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'], ...(needShell ? { shell: true } : {}), ...opts });
     let out = '', err = '';
     p.stdout.on('data', (c) => { out += c.toString(); });
     p.stderr.on('data', (c) => { err += c.toString(); });
@@ -305,9 +329,61 @@ if (gsapSrcPath) {
   writeFileSync('D:/cache/hf-render-cache/gsap.min.js', gsapJs, 'utf8');
 }
 
-const pureScenes = scenes.filter((s) => !s.isHeavyRuntime);
-const heavyScenes = scenes.filter((s) => s.isHeavyRuntime);
-console.log(`Found ${scenes.length} scenes: ${pureScenes.length} Puppeteer HTML/SVG, ${heavyScenes.length} HyperFrames video/3D/Lottie.`);
+function probeExistingScene(sc, modeHint) {
+  const tryOrder = modeHint === 'alpha' ? ['mov'] : modeHint === 'opaque' ? ['mp4'] : ['mov', 'mp4'];
+  for (const ext of tryOrder) {
+    const fp = join(outDir, `${sc.id}.${ext}`);
+    if (!existsSync(fp)) continue;
+    const chk = spawnSync(
+      'ffprobe',
+      ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=codec_name,pix_fmt,width,height,nb_frames', '-of', 'json', fp],
+      { encoding: 'utf8' }
+    );
+    if (chk.status !== 0) continue;
+    try {
+      const st = (JSON.parse(chk.stdout).streams || [])[0];
+      if (!st) continue;
+      if (Number(st.width) !== outW || Number(st.height) !== outH || Number(st.nb_frames) !== sc.frames) continue;
+      if (ext === 'mov' && ['yuva444p10le', 'yuva444p12le'].includes(st.pix_fmt)) {
+        return { fp, mode: 'alpha', codec: 'prores_4444' };
+      }
+      if (ext === 'mp4' && st.codec_name === 'h264') {
+        return { fp, mode: 'opaque', codec: 'h264_cfr' };
+      }
+    } catch {}
+  }
+  return null;
+}
+
+const allPureScenes = scenes.filter((s) => !s.isHeavyRuntime);
+const allHeavyScenes = scenes.filter((s) => s.isHeavyRuntime);
+const pureScenes = [];
+const heavyScenes = [];
+for (const sc of allPureScenes) {
+  const hint = (allProres || forceAlpha.has(sc.id)) ? 'alpha' : (forceOpaque.has(sc.id) ? 'opaque' : 'auto');
+  const prev = resumeExisting ? probeExistingScene(sc, hint) : null;
+  if (prev) {
+    sc.outputPath = prev.fp;
+    sc.mode = prev.mode;
+    sc.codec = prev.codec;
+    console.log(`[Resume Pure] ${basename(prev.fp)} (${sc.frames}f, ${sc.codec})`);
+  } else {
+    pureScenes.push(sc);
+  }
+}
+for (const sc of allHeavyScenes) {
+  const isAlpha = allProres || forceAlpha.has(sc.id) || (!forceOpaque.has(sc.id) && sc.overlapsLowerVideo && !sc.opaqueBg);
+  const prev = resumeExisting ? probeExistingScene(sc, isAlpha ? 'alpha' : 'opaque') : null;
+  if (prev) {
+    sc.outputPath = prev.fp;
+    sc.mode = prev.mode;
+    sc.codec = prev.codec;
+    console.log(`[Resume Heavy] ${basename(prev.fp)} (${sc.frames}f, ${sc.codec})`);
+  } else {
+    heavyScenes.push(sc);
+  }
+}
+console.log(`Found ${scenes.length} scenes: ${pureScenes.length} Puppeteer HTML/SVG to render, ${heavyScenes.length} HyperFrames video/3D/Lottie to render (${scenes.length - pureScenes.length - heavyScenes.length} resumed).`);
 
 // 1. Capture & Smart-Encode Pure HTML/SVG/Caption Scenes
 if (pureScenes.length > 0) {
@@ -472,92 +548,112 @@ if (pureScenes.length > 0) {
   );
 }
 
-// 2. Render Heavy Embedded-<video> / Three.js / Lottie Sub-Compositions via HyperFrames CLI
+// 2. Render Heavy Embedded-<video> / Three.js / Lottie Sub-Compositions via HyperFrames CLI (parallel pool)
 const escapeHtmlAttr = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const varsHtmlAttr = compVars.length ? ` data-composition-variables='${escapeHtmlAttr(JSON.stringify(compVars))}'` : '';
+const hfTmpDir = 'D:\\cache\\hf-tmp';
+mkdirSync(hfTmpDir, { recursive: true });
+const hfSpawnEnv = { ...process.env, TEMP: hfTmpDir, TMP: hfTmpDir };
 
-for (let i = 0; i < heavyScenes.length; i++) {
-  const sc = heavyScenes[i];
-  const isAlpha = allProres || forceAlpha.has(sc.id) || (!forceOpaque.has(sc.id) && sc.overlapsLowerVideo && !sc.opaqueBg);
-  const fmt = isAlpha ? 'mov' : 'mp4';
-  const tmpOut = join(workCacheDir, `${sc.id}_hf.${fmt}`);
-  const finalOut = join(outDir, `${sc.id}.${fmt}`);
+const heavyQueue = [...heavyScenes];
+let heavyDone = 0;
+let heavyStarted = 0;
+await Promise.all(
+  Array.from({ length: Math.min(hfParallel, heavyScenes.length) }, async (_, workerIdx) => {
+    if (workerIdx > 0) {
+      await new Promise((r) => setTimeout(r, workerIdx * 1500));
+    }
+    while (heavyQueue.length > 0) {
+      const sc = heavyQueue.shift();
+      if (!sc) break;
+      const startIdx = ++heavyStarted;
+      const isAlpha = allProres || forceAlpha.has(sc.id) || (!forceOpaque.has(sc.id) && sc.overlapsLowerVideo && !sc.opaqueBg);
+      const fmt = isAlpha ? 'mov' : 'mp4';
+      const tmpOut = join(workCacheDir, `${sc.id}_hf.${fmt}`);
+      const finalOut = join(outDir, `${sc.id}.${fmt}`);
+      const sceneCacheDir = join(hfFramesCache, `${projName}_${sc.id}`);
+      mkdirSync(sceneCacheDir, { recursive: true });
 
-  let targetCompRel = sc.file;
-  let soloAbsPath = null;
-  const tplMatch = sc.rawHtml.match(/<template\b[^>]*>([\s\S]*?)<\/template>/i);
-  if (tplMatch) {
-    const fileDirPosix = dirname(sc.file).replace(/\\/g, '/');
-    const depth = fileDirPosix === '.' || !fileDirPosix ? 0 : fileDirPosix.split('/').filter(Boolean).length;
-    const relToRoot = '../'.repeat(depth);
-    const soloBase = `.hf-solo-${sc.id.replace(/[^a-zA-Z0-9_-]/g, '_')}.html`;
-    targetCompRel = fileDirPosix === '.' ? soloBase : `${fileDirPosix}/${soloBase}`;
-    soloAbsPath = join(projDir, targetCompRel);
+      let targetCompRel = sc.file;
+      let soloAbsPath = null;
+      const tplMatch = sc.rawHtml.match(/<template\b[^>]*>([\s\S]*?)<\/template>/i);
+      if (tplMatch) {
+        const fileDirPosix = dirname(sc.file).replace(/\\/g, '/');
+        const depth = fileDirPosix === '.' || !fileDirPosix ? 0 : fileDirPosix.split('/').filter(Boolean).length;
+        const relToRoot = '../'.repeat(depth);
+        const soloBase = `.hf-solo-${sc.id.replace(/[^a-zA-Z0-9_-]/g, '_')}.html`;
+        targetCompRel = fileDirPosix === '.' ? soloBase : `${fileDirPosix}/${soloBase}`;
+        soloAbsPath = join(projDir, targetCompRel);
 
-    const soloFonts = fontFaceBlocks.replace(/url\(\s*(['"]?)\/((?:assets|audio|vendor)\/)/gi, `url($1${relToRoot}$2`);
-    const soloCssLinks = headCssLinks
-      .map((h) => `<link rel="stylesheet" href="${h.replace(/^\/+/, relToRoot)}" />`)
-      .join('');
-    let soloInner = tplMatch[1].replace(/<link\b[^>]*fonts-subcomp\.css[^>]*>/gi, '');
+        const soloFonts = fontFaceBlocks.replace(/url\(\s*(['"]?)\/((?:assets|audio|vendor)\/)/gi, `url($1${relToRoot}$2`);
+        const soloCssLinks = headCssLinks
+          .map((h) => `<link rel="stylesheet" href="${h.replace(/^\/+/, relToRoot)}" />`)
+          .join('');
+        let soloInner = tplMatch[1].replace(/<link\b[^>]*fonts-subcomp\.css[^>]*>/gi, '');
 
-    const rootTagRe = /<([a-z0-9-]+)\b([^>]*\b(?:id=["']root["']|data-composition-id=)[^>]*)>/i;
-    soloInner = soloInner.replace(rootTagRe, (full, tagName, attrs) => {
-      let extra = '';
-      if (!/\bdata-composition-id\s*=/i.test(attrs)) extra += ` data-composition-id="${sc.id}"`;
-      if (!/\bdata-width\s*=/i.test(attrs)) extra += ` data-width="${baseW}"`;
-      if (!/\bdata-height\s*=/i.test(attrs)) extra += ` data-height="${baseH}"`;
-      if (!/\bdata-fps\s*=/i.test(attrs)) extra += ` data-fps="${FPS_EXPR}"`;
-      if (!/\bdata-duration\s*=/i.test(attrs)) extra += ` data-duration="${sc.duration}"`;
-      return `<${tagName}${attrs}${extra}>`;
-    });
+        const rootTagRe = /<([a-z0-9-]+)\b([^>]*\b(?:id=["']root["']|data-composition-id=)[^>]*)>/i;
+        soloInner = soloInner.replace(rootTagRe, (full, tagName, attrs) => {
+          let extra = '';
+          if (!/\bdata-composition-id\s*=/i.test(attrs)) extra += ` data-composition-id="${sc.id}"`;
+          if (!/\bdata-width\s*=/i.test(attrs)) extra += ` data-width="${baseW}"`;
+          if (!/\bdata-height\s*=/i.test(attrs)) extra += ` data-height="${baseH}"`;
+          if (!/\bdata-fps\s*=/i.test(attrs)) extra += ` data-fps="${FPS_EXPR}"`;
+          if (!/\bdata-duration\s*=/i.test(attrs)) extra += ` data-duration="${sc.duration}"`;
+          return `<${tagName}${attrs}${extra}>`;
+        });
 
-    if (Object.keys(textVars).length > 0) {
-      const bindScript = `<script>(function(){const v=${JSON.stringify(textVars)};document.querySelectorAll('[data-var-text]').forEach(el=>{const k=el.getAttribute('data-var-text');if(k&&Object.prototype.hasOwnProperty.call(v,k))el.textContent=v[k];});})();</script>`;
-      if (/<script\b/i.test(soloInner)) {
-        soloInner = soloInner.replace(/<script\b/i, `${bindScript}<script`);
-      } else {
-        soloInner += bindScript;
+        if (Object.keys(textVars).length > 0) {
+          const bindScript = `<script>(function(){const v=${JSON.stringify(textVars)};document.querySelectorAll('[data-var-text]').forEach(el=>{const k=el.getAttribute('data-var-text');if(k&&Object.prototype.hasOwnProperty.call(v,k))el.textContent=v[k];});})();</script>`;
+          if (/<script\b/i.test(soloInner)) {
+            soloInner = soloInner.replace(/<script\b/i, `${bindScript}<script`);
+          } else {
+            soloInner += bindScript;
+          }
+        }
+
+        const soloHtml = `<!doctype html><html lang="vi"${varsHtmlAttr}><head><meta charset="UTF-8" />${soloCssLinks}<script>${gsapJs}</script><style>:root{${cssVarLines}}${soloFonts}*{box-sizing:border-box;margin:0;padding:0;}html,body{width:${baseW}px;height:${baseH}px;background:${isAlpha ? 'transparent' : '#000'};overflow:hidden;position:relative;}#root{width:${baseW}px;height:${baseH}px;position:relative;overflow:hidden;}</style></head><body>${soloInner}</body></html>`;
+        writeFileSync(soloAbsPath, soloHtml, 'utf8');
       }
+
+      const hfArgs = [
+        'render', projDir,
+        '-c', targetCompRel,
+        '--fps', FPS_EXPR,
+        '--frames-cache-dir', sceneCacheDir,
+        '--browser-gpu', '--workers', String(hfWorkers), '--no-low-memory-mode', '--sdr',
+        '--format', fmt,
+        '--output', tmpOut,
+      ];
+      if (!isAlpha) hfArgs.push('--gpu', '--crf', '14');
+      const resFlag = getHyperframesResolutionFlag(baseW, baseH, capScale);
+      if (resFlag) hfArgs.push('--resolution', resFlag);
+
+      console.log(`[HyperFrames Scene ${startIdx}/${heavyScenes.length}] Rendering ${sc.id} (${fmt}, w=${hfWorkers})...`);
+      try {
+        const resolvedHfCli = resolveHfCli();
+        if (resolvedHfCli) {
+          await runCommandAsync(process.execPath, [resolvedHfCli, ...hfArgs], { env: hfSpawnEnv });
+        } else {
+          await runCommandAsync('npx.cmd', ['--yes', 'hyperframes@0.8.181', ...hfArgs], { env: hfSpawnEnv });
+        }
+      } finally {
+        if (soloAbsPath) rmSync(soloAbsPath, { force: true });
+        rmSync(sceneCacheDir, { recursive: true, force: true });
+      }
+
+      // Strip embedded audio so Premiere audio tracks stay separate without duplication
+      await runCommandAsync('ffmpeg', [
+        '-y', '-hide_banner', '-loglevel', 'error', '-i', tmpOut, '-c:v', 'copy', '-an', finalOut,
+      ]);
+      sc.outputPath = finalOut;
+      sc.mode = isAlpha ? 'alpha' : 'opaque';
+      sc.codec = isAlpha ? 'prores_4444' : 'h264_cfr';
+      const doneNum = ++heavyDone;
+      console.log(`[HyperFrames Scene ${doneNum}/${heavyScenes.length}] -> ${basename(finalOut)} (${(statSync(finalOut).size / 1e6).toFixed(2)} MB)`);
     }
-
-    const soloHtml = `<!doctype html><html lang="vi"${varsHtmlAttr}><head><meta charset="UTF-8" />${soloCssLinks}<script>${gsapJs}</script><style>:root{${cssVarLines}}${soloFonts}*{box-sizing:border-box;margin:0;padding:0;}html,body{width:${baseW}px;height:${baseH}px;background:${isAlpha ? 'transparent' : '#000'};overflow:hidden;position:relative;}#root{width:${baseW}px;height:${baseH}px;position:relative;overflow:hidden;}</style></head><body>${soloInner}</body></html>`;
-    writeFileSync(soloAbsPath, soloHtml, 'utf8');
-  }
-
-  const hfArgs = [
-    'render', projDir,
-    '-c', targetCompRel,
-    '--fps', FPS_EXPR,
-    '--frames-cache-dir', hfFramesCache,
-    '--browser-gpu', '--workers', '4', '--no-low-memory-mode', '--sdr',
-    '--format', fmt,
-    '--output', tmpOut,
-  ];
-  if (!isAlpha) hfArgs.push('--gpu', '--crf', '14');
-  const resFlag = getHyperframesResolutionFlag(baseW, baseH, capScale);
-  if (resFlag) hfArgs.push('--resolution', resFlag);
-
-  console.log(`[HyperFrames Scene ${i + 1}/${heavyScenes.length}] Rendering ${sc.id} (${fmt})...`);
-  try {
-    if (existsSync(hfCliLocal)) {
-      await runCommandAsync(process.execPath, [hfCliLocal, ...hfArgs]);
-    } else {
-      await runCommandAsync('npx.cmd', ['--yes', 'hyperframes@0.8.181', ...hfArgs]);
-    }
-  } finally {
-    if (soloAbsPath) rmSync(soloAbsPath, { force: true });
-  }
-
-  // Strip embedded audio so Premiere audio tracks stay separate without duplication
-  await runCommandAsync('ffmpeg', [
-    '-y', '-hide_banner', '-loglevel', 'error', '-i', tmpOut, '-c:v', 'copy', '-an', finalOut,
-  ]);
-  sc.outputPath = finalOut;
-  sc.mode = isAlpha ? 'alpha' : 'opaque';
-  sc.codec = isAlpha ? 'prores_4444' : 'h264_cfr';
-  console.log(`[HyperFrames Scene ${i + 1}/${heavyScenes.length}] -> ${basename(finalOut)} (${(statSync(finalOut).size / 1e6).toFixed(2)} MB)`);
-}
+  })
+);
 
 const manifest = {
   project_name: projName,

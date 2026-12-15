@@ -1,6 +1,6 @@
-# Bộ 11 Mẫu Câu Ngắn Gọn — PHƯƠNG ÁN B (Mỗi Mẫu 1 Skill Độc Lập)
+# Bộ 14 Mẫu Câu Ngắn Gọn — PHƯƠNG ÁN B (Mỗi Mẫu 1 Skill Độc Lập)
 
-> **100% logic của bản dài** (`PROMPT_TEMPLATES.md`, `PROMPT_DOC_ILLUSTRATED.md`, `PROMPT_KHUYEN_MAI.md`, `PROMPT_DARK_STORY.md`, `PROMPT_REEDIT_FOREIGN.md`) đã được đóng gói độc lập vào **8 Skill riêng biệt** (`motion-talking-head`, `motion-hands-on`, `motion-voice-off`, `motion-shorts-9x16`, `motion-documentary`, `motion-promo-campaign`, `motion-dark-story`, `motion-reedit-foreign` — kết hợp `character-puppet-rig` & `motion-design` khi vẽ minh hoạ kể chuyện) giống hệt cấu trúc của Mẫu 6 (`tech-review-aroll-broll-premiere`).
+> **100% logic của bản dài** (`PROMPT_TEMPLATES.md`, `PROMPT_DOC_ILLUSTRATED.md`, `PROMPT_KHUYEN_MAI.md`, `PROMPT_DARK_STORY.md`, `PROMPT_REEDIT_FOREIGN.md`, `PROMPT_3D_TOON_DIORAMA.md`) đã được đóng gói độc lập vào **9 Skill riêng biệt** (`motion-talking-head`, `motion-hands-on`, `motion-voice-off`, `motion-shorts-9x16`, `motion-documentary`, `motion-promo-campaign`, `motion-dark-story`, `motion-reedit-foreign`, `motion-3d-toon-diorama` — kết hợp `character-puppet-rig` & `motion-design` khi vẽ minh hoạ kể chuyện) giống hệt cấu trúc của Mẫu 6 (`tech-review-aroll-broll-premiere`).
 > Bạn chỉ cần copy đúng mẫu mình cần (dài `4–6` dòng), thay đường dẫn file đầu vào rồi chạy.
 
 ---
@@ -72,6 +72,31 @@ Tuân thủ tuyệt đối TikTok Safe Zone (`F:\Work\Tài nguyên công việc\
 
 ---
 
+## MẪU 5C (Gọn): Video Documentary Dọc `9:16` Thuần — TikTok / Reels / Shorts (`1080×1920 @ 60fps`, Không Qua Bản `16:9`)
+
+```text
+Áp dụng skill `motion-documentary` ở chế độ DỌC THUẦN 9:16 `1080×1920 @ 60fps` (kết hợp `character-puppet-rig` & `motion-design` nếu bật Tầng 2B) để dựng thẳng video Documentary dọc từ đầu:
+- Kịch bản: "F:\Thu-muc\kich-ban.docx"
+- Voice gốc: "F:\Thu-muc\voice.mp3"
+- Chèn xen kẽ đoạn trích phóng sự & tư liệu có tiếng gốc (ưu tiên clip dọc, không có mới lấy ngang): [Có — Tự đề xuất 2–6 đoạn đắt giá / Không — 100% giọng đọc gốc]
+- Sử dụng đoạn vẽ minh hoạ kể chuyện (Tầng 2B — sprite đa tư thế / nhân vật 2D giàn xương): [Có — 20%–35% theo đúng các đoạn ẩn dụ, tái hiện & giải thích trong kịch bản / Không — chỉ dùng Tầng 1 B-Roll/Báo chí + Tầng 2A 60+ Nhóm Ẩn Dụ SVG]
+Dựng thẳng khung dọc 9:16 (KHÔNG qua bản 16:9), đối chiếu voice cấp cụm từ (`D:\cache\whisper`), xuất `B_ROLL_SHEET.md` duyệt trước với LUẬT ƯU TIÊN TƯ LIỆU DẠNG DỌC (ưu tiên số 1 video YouTube Shorts/Reels/TikTok dọc, ảnh tài liệu khổ đứng & chụp báo chí/bài viết/biểu đồ giao diện mobile dọc để chữ to rõ, đánh dấu `[Nguồn Dọc]` vs `[Fallback Ngang — lý do]`; CHỈ lấy nguồn ngang 16:9 khi không có nguồn dọc phù hợp: B-roll hành động `object-fit: cover` bám chủ thể, báo chí/chữ ngang đặt trong cửa sổ ~95% `object-fit: contain` chống cắt chữ/đè sticker + tô vàng dạ quang highlight theo voice, gợi ý thêm 2–4 ẩn dụ/mô-đun mới theo chủ đề + cập nhật FRAME.md). Qua 2 cổng duyệt (Brief -> Storyboard PNG 9:16), nếu bật Soundbites: ghép khe lặng `< -40 dBFS` chuẩn 2-pass `loudnorm` + `15ms` edge fade tạo `assets/voice-master.wav` + `voice_shifted_timeline.json`, nghe kiểm `join-clip` bằng `read_file`, cắt clip `+0.12s` headroom, `0` SFX đè tiếng gốc (clip 16:9 hiển thị gọn trong `.cm-broll-win` + pill `REC`; clip 9:16 dùng khung dọc trên vùng sub; KHÔNG tạo `.doc-sub-bar` riêng). Nếu bật Tầng 2B: CẤM MS-Paint, sinh sprite `2.5D Cel-Shaded` nền #FFFFFF 0 chữ -> `extract-cm-illustrations.py` + `illos_qa.png`, giàn xương 3 lớp `svgOrigin: '0 0'`. Tuân thủ TikTok Safe Zone (`assets/TikTok+Safe+Zone.png`), toàn bộ đồ hoạ & Sân khấu 2.5D 5 tầng + 8 Living Idles + 24+ mô-đun SVG nằm phía trên vùng sub (`y <= 1350px`, tối giản 6–12 từ/cảnh, 0 emoji/metadata) + `1` track phụ đề tiếng Việt `captions.html` gộp Voice & Soundbite (`<= 74` ký tự/cụm, tối đa 2 dòng), `check` 0/0 + snapshot 100% pixel bằng `read_file`, đóng gói Smart Hybrid ra `<ten-du-an>-9x16-Premiere-Project/` (`ProRes 4444 Alpha .mov` cho phụ đề/overlay + `H.264 CFR CQ 14 .mp4` cho cảnh nền đặc, KHÔNG render MP4 final mặc định & KHÔNG chạy `youtube-seo-metadata`).
+```
+
+---
+
+## MẪU 5D (Gọn): Video Documentary Dọc `9:16` Thuần — `100%` Tư Liệu Thực Tế (KHÔNG Hoạt Hình, KHÔNG Motion Graphic — `1080×1920 @ 60fps`)
+
+```text
+Áp dụng skill `motion-documentary` (chế độ DỌC THUẦN 9:16 — MẪU 5D: `1080×1920 @ 60fps` thuần tư liệu thực tế, KHÔNG hoạt hình & KHÔNG motion graphic) để dựng thẳng video từ đầu:
+- Kịch bản: "F:\Thu-muc\kich-ban.docx"
+- Voice gốc: "F:\Thu-muc\voice.mp3"
+- Chèn xen kẽ đoạn trích phóng sự & tư liệu có tiếng gốc (ưu tiên clip dọc, không có mới lấy ngang): [Có — Tự đề xuất 2–6 đoạn đắt giá / Không — 100% giọng đọc gốc]
+Dựng thẳng khung dọc 9:16 (KHÔNG qua bản 16:9). CẤM TUYỆT ĐỐI HOẠT HÌNH & MOTION GRAPHIC: KHÔNG dùng `character-puppet-rig`, `motion-design` hay `image-generator`, KHÔNG dùng `2.5D Cel-Shaded`, KHÔNG dựng `Tầng 2A` (`60+` Nhóm Ẩn Dụ SVG, `Sân khấu 2.5D`, đồng hồ/biểu đồ tự vẽ) hay `Tầng 2B`, KHÔNG khung viền đen dày/bóng cam/sticker/badge/emoji/SFX hoạt hình. `100%` thời lượng chỉ dùng TƯ LIỆU THẬT ĐÃ XÁC MINH (footage video thật cắt nhịp 2.5s–6s, đoạn trích phóng sự tiếng gốc nếu bật `Có`, ảnh tư liệu thật & chụp báo chí/MXH/công văn/số liệu thật chỉ Ken Burns siêu nhẹ `1.00->1.05` + vệt tô vàng highlight gọn `#F5C518` theo voice đo chuẩn bằng `read_file`). Áp dụng LUẬT ƯU TIÊN TƯ LIỆU DẠNG DỌC (`[Nguồn Dọc]` video Shorts/Reels/TikTok tràn `1080x1920` `object-fit: cover`, báo chí/tài liệu chụp giao diện mobile dọc đặt trên vùng sub; chỉ `[Fallback Ngang]` khi không có nguồn dọc: footage hành động `object-fit: cover` bám chủ thể, Soundbite/báo chí 16:9 đặt trên nền mờ tĩnh trích FFmpeg + cửa sổ bo nhẹ ~95% trên vùng sub, KHÔNG tạo `.doc-sub-bar`). Bóc băng Whisper (`D:\cache\whisper`), xuất `B_ROLL_SHEET.md` (`0` dòng Full Motion, ghi rõ `[Nguồn Dọc]` vs `[Fallback Ngang — lý do]`) duyệt trước → Qua 2 cổng duyệt (`BRIEF.md` + contact sheet -> `Storyboard PNG 9:16`), ghép Soundbites 2-pass `loudnorm` + `15ms` fade nếu bật (nghe kiểm `join-clip` bằng `read_file`, `+0.12s` headroom), thêm `1` track phụ đề sạch `captions.html` gộp Voice + Soundbite (`<= 74` ký tự/cụm, tối đa 2 dòng, `Be Vietnam Pro` hộp đen mờ chuẩn TikTok Safe Zone), `hyperframes check` 0/0 + `snapshot` `read_file`, đóng gói Smart Hybrid ra `<ten-du-an>-9x16-Premiere-Project/` (`shot-XX`/`clip-XX` tách track V1, báo chí/Ken Burns H.264 CFR `.mp4`, `captions` ProRes 4444 Alpha `.mov`, Voice tách track Audio; KHÔNG render MP4 mặc định & KHÔNG chạy `youtube-seo-metadata`).
+```
+
+---
+
 ## MẪU 6 (Gọn): Video Review Công Nghệ (`tech-review-aroll-broll-premiere` — Đã có sẵn)
 
 ```text
@@ -131,4 +156,16 @@ Làm đúng quy trình 2 cổng duyệt (Brief -> Storyboard PNG), nền #12100E
 - Thư mục xuất thành phẩm: "D:\Thu-muc-du-an"
 - Làm thêm phiên bản dọc 9:16 TikTok/Reels/Shorts: [Có — Giữ full thời lượng / Có — Cắt đoạn CTA & Outro / Không]
 Làm đúng quy trình 2 cổng duyệt (`CUT_SHEET.md` -> `BRIEF.md` -> Storyboard PNG) + `check --strict` 0/0 + Snapshot QA (KHÔNG bắt buộc Studio Preview, KHÔNG xuất MP4 final mặc định), dùng 100% voice VI + 1 source MP4 gốc, giữ tiếng gốc (`loudnorm`) + Vietsub sạch ở [TRÍCH CLIP], chỉ dựng Motion Creative Mode bo góc nhẹ tại Disclaimer & Outro (bản 9:16 tái sử dụng `assets/` qua NTFS Junction, Cover/95% chứa chữ ngang + 1 track phụ đề Safe Zone), đóng gói 60fps Smart Hybrid thành bộ Project Adobe Premiere Pro (`ProRes 4444 Alpha` + `H.264 CFR CQ 14` + `source` tách track, `XML VALIDATION PASSED`, cache D:\cache) vào thư mục đích và chạy skill `youtube-seo-metadata` xuất `<ten-du-an>.youtube-seo.txt` bên trong `<ten-du-an>-Premiere-Project/` cho bản 16:9.
+```
+
+---
+
+## MẪU 10 (Gọn): Giải Thích Cơ Chế / Kiến Thức Bằng 3D Toon Diorama Thuần Code (`motion-3d-toon-diorama`)
+
+```text
+Áp dụng skill `motion-3d-toon-diorama` để dựng video 3D Toon Diorama chuẩn phong cách demo Chống Rung OIS:
+- File voice đầu vào: "D:\Thu-muc\voice.wav"
+- File kịch bản: "D:\Thu-muc\kich-ban.docx"
+- Tỷ lệ khung hình: [9:16 dọc (1080x1920 @ 30fps) / 16:9 ngang (1920x1080 @ 30fps)]
+Đọc kỹ `LESSONS_LEARNED.md` và `engine-recipes.md`, bóc băng CUDA (`D:\cache`) đối chiếu 1-1 kịch bản, chuẩn hoá voice `-15.5 LUFS` (`normalize_voice.py`, giữ nguyên 100% nhịp gốc), tạo phụ đề Karaoke 1 dòng khớp kịch bản (`generate_karaoke_chunks.py`). Code thẳng 100% mô hình cắt lớp 3D One-Take (`Three.js + 2-pass GLSL Sobel Ink-Outline + HyperFrames`, ánh sáng pastel không cháy trắng, 0 chữ trong texture, thẻ Callout 3D an toàn Safe Zone — CẤM vẽ storyboard 2D HTML/SVG nháp), chạy `check` 0/0 rồi chụp 10–12 ảnh WebGL 3D thật vào `boards/snaps/` lập `STORYBOARD.md` và **DỪNG LẠI** để tôi check & duyệt toàn bộ các cảnh 3D. Sau khi tôi duyệt, **KHÔNG xuất MP4 demo** mà đóng gói thẳng thành **1 bộ Project Adobe Premiere Pro Smart Hybrid** (`ProRes 4444 Alpha` + `H.264 CFR` + Voice/SFX tách track, kèm `.youtube-seo.txt` nếu 16:9) ngay vào thư mục chứa file voice gốc.
 ```

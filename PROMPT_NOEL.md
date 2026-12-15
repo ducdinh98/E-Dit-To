@@ -60,6 +60,19 @@ Giữ nguyên 100% chất liệu Documentary (đối chiếu voice cấp cụm t
 
 ---
 
+## MẪU 5C (NOEL): Video Documentary Dọc `9:16` Thuần (`1080×1920 @ 60fps` — Không Qua `16:9`)
+
+```text
+Áp dụng skill `e-dit-to-motion` (chế độ `mode-5-documentary` — dựng thẳng BẢN DỌC THUẦN 9:16 `1080×1920 @ 60fps`, kết hợp `character-puppet-rig` & `motion-design` nếu bật Tầng 2B) cùng giao diện Giáng Sinh `creative-mode-noel` (`.agents/skills/hyperframes-creative/frame-presets/creative-mode-noel/FRAME.md`) để làm video Documentary dọc 9:16 từ đầu:
+- Kịch bản: "F:\Thu-muc\kich-ban.docx"
+- Voice gốc: "F:\Thu-muc\voice.mp3"
+- Chèn xen kẽ đoạn trích phóng sự & tư liệu có tiếng gốc (ưu tiên clip dọc, không có mới lấy ngang): [Có — Tự đề xuất 2–6 đoạn đắt giá / Không — 100% giọng đọc gốc]
+- Sử dụng đoạn vẽ minh hoạ kể chuyện (Tầng 2B — sprite đa tư thế / nhân vật 2D giàn xương): [Có — 20%–35% theo đúng các đoạn ẩn dụ, tái hiện & giải thích trong kịch bản / Không — chỉ dùng Tầng 1 B-Roll/Báo chí + Tầng 2A 60+ Nhóm Ẩn Dụ SVG]
+Dựng thẳng khung dọc 9:16 (KHÔNG qua bản 16:9), tuân thủ bảng màu & hoạ tiết SVG Noel (`#F7F2E8`, `#14231B`, `#C62828`, thông xanh `#145A32`, `#F2B705`) và TikTok Safe Zone (`assets/TikTok+Safe+Zone.png`). Xuất `B_ROLL_SHEET.md` duyệt trước theo LUẬT ƯU TIÊN TƯ LIỆU DẠNG DỌC (ưu tiên số 1 video YouTube Shorts/Reels/TikTok dọc, ảnh tài liệu khổ đứng & báo chí/bài viết/biểu đồ giao diện mobile dọc; chỉ lấy nguồn ngang khi không có nguồn dọc phù hợp: B-roll hành động `object-fit: cover`, báo chí chữ ngang cửa sổ ~95% `object-fit: contain` + tô vàng `#F2B705` highlight theo voice; ghi rõ `[Nguồn Dọc]` vs `[Fallback Ngang — lý do]`), qua 2 cổng duyệt (Brief -> Storyboard PNG 9:16) + `check` 0/0 & `snapshot` QA, ghép Soundbites 2-pass `loudnorm` + `15ms` fade nếu bật, Tầng 2 Sân khấu 2.5D 5 tầng + `2.5D Cel-Shaded` tách nền + tối giản 6–12 từ/cảnh nằm trên vùng sub (`y <= 1350px`) + `1` track phụ đề `captions.html` (`<= 74` ký tự/cụm, tối đa 2 dòng), đóng gói Smart Hybrid ra `<ten-du-an>-9x16-Premiere-Project/` (ProRes 4444 Alpha + H.264 CFR, 60fps — KHÔNG render MP4 final mặc định & KHÔNG chạy `youtube-seo-metadata`).
+```
+
+---
+
 ## MẪU 6 (NOEL): Video Review Công Nghệ → Project Adobe Premiere Pro (`tech-review-aroll-broll-premiere`)
 
 ```text
