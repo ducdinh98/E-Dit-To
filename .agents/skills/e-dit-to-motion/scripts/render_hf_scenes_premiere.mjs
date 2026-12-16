@@ -343,7 +343,8 @@ function probeExistingScene(sc, modeHint) {
     try {
       const st = (JSON.parse(chk.stdout).streams || [])[0];
       if (!st) continue;
-      if (Number(st.width) !== outW || Number(st.height) !== outH || Number(st.nb_frames) !== sc.frames) continue;
+      const nf = Number(st.nb_frames);
+      if (Number(st.width) !== outW || Number(st.height) !== outH || !Number.isFinite(nf) || nf < sc.frames || nf > sc.frames + 2) continue;
       if (ext === 'mov' && ['yuva444p10le', 'yuva444p12le'].includes(st.pix_fmt)) {
         return { fp, mode: 'alpha', codec: 'prores_4444' };
       }
@@ -395,7 +396,7 @@ if (pureScenes.length > 0) {
       .replace(/<link\b[^>]*fonts-subcomp\.css[^>]*>/gi, '')
       .replace(/(["'(])(?:\.\.\/)?(assets|audio|vendor)\//gi, '$1/$2/');
     const cssLinksHtml = headCssLinks.map((h) => `<link rel="stylesheet" href="${h}" />`).join('');
-    return `<!doctype html><html lang="vi"><head><meta charset="UTF-8" />${cssLinksHtml}<script>${gsapJs}</script><style>:root{${cssVarLines}}${fontFaceBlocks}*{box-sizing:border-box;margin:0;padding:0;}html,body{width:${baseW}px;height:${baseH}px;background:transparent!important;overflow:hidden;position:relative;}#root{width:${baseW}px;height:${baseH}px;position:relative;overflow:hidden;}</style></head><body><script>window.__timelines={};</script>${inner}<script>(function(){const vars=${JSON.stringify(textVars)};document.querySelectorAll('[data-var-text]').forEach(el=>{const k=el.getAttribute('data-var-text');if(k&&Object.prototype.hasOwnProperty.call(vars,k))el.textContent=vars[k];});})();window.__sceneTl=(window.__timelines&&window.__timelines[${JSON.stringify(sceneId)}])||Object.values(window.__timelines||{})[0];window.__getTweenWindows=function(){const tl=window.__sceneTl;if(!tl||typeof tl.getChildren!=='function')return[];return tl.getChildren(true,true,false).filter(c=>typeof c.duration==='function'&&c.duration()>0).map(c=>({start:c.startTime(),end:c.endTime()}));};window.__seekScene=function(t){if(window.__sceneTl&&typeof window.__sceneTl.seek==='function')window.__sceneTl.seek(t,false);};</script></body></html>`;
+    return `<!doctype html><html lang="vi"><head><meta charset="UTF-8" />${cssLinksHtml}<script>${gsapJs}</script><style>:root{${cssVarLines}}${fontFaceBlocks}*{box-sizing:border-box;margin:0;padding:0;}html,body{width:${baseW}px;height:${baseH}px;background:transparent!important;overflow:hidden;position:relative;}#root{width:${baseW}px;height:${baseH}px;position:relative;overflow:hidden;}</style></head><body><script>window.__timelines={};</script>${inner}<script>(function(){const vars=${JSON.stringify(textVars)};document.querySelectorAll('[data-var-text]').forEach(el=>{const k=el.getAttribute('data-var-text');if(k&&Object.prototype.hasOwnProperty.call(vars,k))el.textContent=vars[k];});})();window.__sceneTl=(window.__timelines&&window.__timelines[${JSON.stringify(sceneId)}])||Object.values(window.__timelines||{})[0];window.__getTweenWindows=function(){const tl=window.__sceneTl;if(!tl||typeof tl.getChildren!=='function')return[];const toRoot=(c,t)=>{let p=c.parent;while(p&&p!==tl){const ts=(typeof p.timeScale==='function'&&p.timeScale())||1;t=(typeof p.startTime==='function'?p.startTime():0)+t/ts;p=p.parent;}return t;};return tl.getChildren(true,true,false).filter(c=>typeof c.startTime==='function'&&typeof c.endTime==='function').map(c=>{const s=toRoot(c,c.startTime());const e=toRoot(c,c.endTime());return{start:Math.min(s,e),end:Math.max(s,e)};}).filter(w=>Number.isFinite(w.start));};window.__seekScene=function(t){if(window.__sceneTl&&typeof window.__sceneTl.seek==='function')window.__sceneTl.seek(t,false);};</script></body></html>`;
   };
 
   const MIME = {

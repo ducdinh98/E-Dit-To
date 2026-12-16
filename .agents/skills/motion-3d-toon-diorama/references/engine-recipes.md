@@ -17,7 +17,8 @@ keyLight.castShadow = true;
 keyLight.shadow.mapSize.width = 2048;
 keyLight.shadow.mapSize.height = 2048;
 keyLight.shadow.radius = 2.4;
-keyLight.shadow.bias = -0.0006;
+keyLight.shadow.bias = -0.0018;
+keyLight.shadow.normalBias = 0.035;
 scene.add(keyLight);
 
 // BẮT BUỘC dùng THREE.RGBAFormat (KHÔNG dùng THREE.RedFormat)
@@ -34,7 +35,7 @@ toonGrad.generateMipmaps = false;
 toonGrad.needsUpdate = true;
 ```
 
-- **Quy tắc bảng màu nền & chủ thể:** Tránh chọn màu albedo quá sáng (`> #E6...`) cho tường hậu hay mặt bàn lớn vì bậc sáng `255` của toon gradient sẽ đẩy lên `#FFFFFF`. Giữ nền studio trong khoảng `#9BC1D8` (tường/nền trời pastel), `#C8C1B0` (mặt bàn ấm), `#6A94A3` (tấm thảm kỹ thuật), và `#94A1AF` (vỏ kim loại/nhựa sáng) để chủ thể & thẻ chú thích `#FFFFFF` nổi bật rõ nét.
+- **Quy tắc bảng màu theo bối cảnh thực tế:** Tránh chọn màu albedo quá sáng (`> #ECEEF2`) cho vách/tường lớn hay mặt sàn để bậc sáng `255` của toon gradient không bị cháy bết lên `#FFFFFF`. Phối bảng màu pastel theo đúng không gian kịch bản: ví dụ khoang máy bay (`#95C8E8` bầu trời + `#EBE8E0` vách thân máy bay + `#314459` thảm xanh + `#3A6EA5` ghế ngồi), sân thượng (`#9BC1D8` trời + gạch ấm/bồn Inox), bàn gỗ studio (`#B07B4B`), hoặc **chỉ dùng** tấm thảm lab `#6A94A3` khi kịch bản thực sự nói về mổ xẻ linh kiện trên bàn kỹ thuật. Giữ vỏ thiết bị trong khoảng `#94A1AF`–`#EEF2F6` để chủ thể & thẻ chú thích `#FFFFFF` nổi bật rõ nét.
 - **CẤM truyền `{ flatShading: true }`** vào `new THREE.MeshToonMaterial(...)` (gây warning console).
 
 ---
@@ -60,7 +61,7 @@ toonGrad.needsUpdate = true;
 - **Luật bố cục `9:16`:**
   - **Sắp xếp theo trục DỌC thay vì bày dàn hàng ngang rộng `> 3.5` units.** Nếu có màn hình phụ (Live Viewfinder / Đồng hồ đo), đặt nó **phía trên và hơi lùi về sau** mô hình chính (`y ≈ 3.85, z ≈ -2.55`) thay vì đặt ngang hông.
   - Ở các cú máy đặc tả gần (`closeup`), đẩy mục tiêu camera `tgt.y` cao thêm `+0.15..+0.25` để hạ phần đỉnh mô hình xuống, chừa khoảng không thoáng sạch ở dải trên cho phụ đề Karaoke 1 dòng (`top: 158px`).
-  - Luôn giữ 1 đường chân trời / mặt bàn thực (`tableMesh`, `backWall`, `cuttingMat`, `2–3` khối đạo cụ nền) để đổ bóng thật — **không để mô hình lơ lửng giữa hư không trống rỗng**.
+  - **Chỉ tạo bối cảnh thật đúng theo kịch bản:** Luôn dựng mặt sàn/mặt đất + kiến trúc không gian + cửa sổ/bầu trời/đạo cụ thực tế theo đúng ngữ cảnh bài viết để đổ bóng thật — **TUYỆT ĐỐI KHÔNG đóng khung mọi video lên cùng một tấm thảm bàn kỹ thuật (`cuttingMat`) hay khối hộp trên cọc vô hồn**. Mọi màn hình đo sóng phải được gắn hợp lý theo không gian (VD: màn hình gập từ trần máy bay tự thu lên `y > 6.5` ở toàn cảnh) và đặt phía trên (`y >= 340px`, dưới dải phụ đề `top: 158px`) khi phân tích.
 
 ### Khung ngang `16:9` (`1920×1080`, `aspect = 1.7778`)
 - Khi dựng `16:9` (`FOV = 40–44°`), chiều ngang mở rộng gấp ~3 lần (`~11` units ở `d = 8`): có thể đặt màn hình Viewfinder / Bảng so sánh song song ở bên phải (`x = +3.2`) cạnh mô hình chính (`x = -1.2`), và đặt dải phụ đề 1 dòng ở phần đáy (`bottom: 72px`).
@@ -84,10 +85,14 @@ toonGrad.needsUpdate = true;
    - Khai báo bảng chiều rộng ước lượng tĩnh `PILL_EST[id]` — **TUYỆT ĐỐI KHÔNG đọc `offsetWidth`/`offsetHeight` trong `onUpdate`** (dính lỗi lint `gsap_callback_dom_measurement`).
    - Kẹp an toàn `9:16` TikTok Safe Zone: `const safeRight = py > 840 ? 755 : 950; px = clamp(px, 120, safeRight - pillW); py = clamp(py, 420, 1380);`.
    - Gắn `data-layout-allow-overflow` lên `#callout-lines` và từng `<g id="lg-...">`.
+6. **Thế Giới Thực, Nhân Vật 3D Hữu Cơ & Chuyển Trạng Thái `Solid ↔ Cutaway` Liền Mạch:**
+   - Tách riêng `assets/<topic>-env.js` dựng đúng không gian kịch bản; dùng `THREE.Shape.holes` để đục cửa sổ/ô thoáng thật nhìn thấu ngoại cảnh 3D có chiều sâu (cánh máy bay, động cơ quay, mây trôi parallax) thay vì vẽ giả 2D.
+   - **Tắt `addInkEdges` trên khối hữu cơ** (đầu/tay/tóc nhân vật 3D, mây, nút cao su cong) và giữ `keyLight.shadow.normalBias = 0.035` để `diorama-post.js` tự vẽ viền silhouette mượt mà, tránh sọc răng cưa hoặc sọc bóng mờ trên da nhân vật.
+   - Khi chuyển đổi giữa **Toàn cảnh nhân vật (`isCutaway = false`)** và **Macro cắt lớp (`isCutaway = true`)**, tách 2 trạng thái sạch: ở `Solid`, đóng kín đầu nhân vật + nắp vỏ thiết bị (`budFrontCap`) và ẩn ruột điện tử; ở `Cutaway`, dùng quả cầu mặt/cằm liền mạch + 4 vách hốc cắt lắp kín khít (không để hở màu nền/ghế sau lưng) đồng thời đặt ống tai/linh kiện hoàn toàn phía trước vách hốc để không bị che khuất.
 
 ---
 
-## 5. Checklist 12 Bẫy Đã Khắc Phục (KHÔNG Được Tái Phạm)
+## 5. Checklist 13 Bẫy Đã Khắc Phục (KHÔNG Được Tái Phạm)
 
 1. **`.clip[data-composition-id]` trong `index.html`:** HyperFrames xoá `data-composition-src` khi compile sub-composition, nên selector `.clip[data-composition-src]` làm Track 1 rớt xuống `y = 1920px` (mất sạch phụ đề!). **Luôn dùng `.clip[data-composition-id]`.**
 2. **Resolve Shadow DOM trong sub-comp:** `const host = document.querySelector('#slot-...'); const rootEl = (host && host.shadowRoot) ? (host.shadowRoot.querySelector('#root') || host.shadowRoot) : ...`
@@ -101,3 +106,4 @@ toonGrad.needsUpdate = true;
 10. **Track 3 SFX không chồng lấn (`clip_overlap`):** Đặt `data-duration` từng thẻ `<audio>` SFX ngắn hơn khoảng cách tới SFX kế tiếp; giữ voice gốc nguyên nhịp (`loudnorm -15.5 LUFS`).
 11. **Xoá thư mục Premiere cũ trước khi export lại** (`export_hyperframes_premiere.py --validate`) để tránh file scene dư thừa.
 12. **Global Cache `D:\cache`:** Đặt `$env:TEMP="D:\cache\tmp"; $env:TMP="D:\cache\tmp"`, `--frames-cache-dir "D:\cache\hf-render-cache-..."`, mọi bản build `faster-whisper` chạy qua `D:\cache\venv_whisper\Scripts\python.exe`.
+13. **Đóng khung mọi chủ đề lên bàn cắt `cuttingMat` & quy giản con người/sản phẩm thành khối hộp vô hồn:** Cấm rập khuôn bố cục OIS cho kịch bản có địa điểm/nhân vật riêng; bắt buộc phân tích bối cảnh thực từ kịch bản trước khi code, tách `*-env.js`, tắt `addInkEdges` trên hình hữu cơ, bật `shadow.normalBias = 0.035`, và khép kín hốc cắt lớp `Solid ↔ Cutaway` không để hở nền sau hay che mất cấu trúc giải phẫu bên trong.

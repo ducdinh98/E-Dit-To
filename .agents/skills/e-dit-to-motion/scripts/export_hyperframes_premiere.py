@@ -38,6 +38,17 @@ def _exact_fps(tb, ntsc):
     return (tb * 1000.0 / 1001.0) if ntsc else float(tb)
 
 
+def _round_frame(val):
+    """Round half-up instead of Python banker's rounding so half-frame scene boundaries never overlap."""
+    return int(math.floor(float(val) + 0.5))
+
+
+def _sanitize_seq_name(name):
+    """Replace raw '&' in sequence names so Adobe Premiere's FCP7 importer never emits broken XML into %TEMP%/*.prproj."""
+    clean = re.sub(r"\s*&\s*", " - ", str(name or "").strip())
+    return re.sub(r"\s{2,}", " ", clean)
+
+
 def _parse_fps_spec(raw_fps):
     s = str(raw_fps or "30").strip()
     if "/" in s:
@@ -117,11 +128,11 @@ def probe_media(fp, seq_fps=30, seq_ntsc=False):
         ntsc = (den == 1001)
         tb = max(1, round(num / 1000)) if ntsc else max(1, round(num / max(1, den)))
         exact = _exact_fps(tb, ntsc)
-        nf = int(v["nb_frames"]) if v.get("nb_frames") and str(v["nb_frames"]).isdigit() else round(dur_s * exact)
+        nf = int(v["nb_frames"]) if v.get("nb_frames") and str(v["nb_frames"]).isdigit() else _round_frame(dur_s * exact)
     else:
         tb, ntsc = seq_fps, seq_ntsc
         exact = _exact_fps(tb, ntsc)
-        nf = max(1, round(dur_s * exact))
+        nf = max(1, _round_frame(dur_s * exact))
 
     raw_w = int(v["width"]) if v and v.get("width") else 0
     raw_h = int(v["height"]) if v and v.get("height") else 0
@@ -169,6 +180,8 @@ class FileRegistry:
 
     def append_file_node(self, parent, fp):
         ap = os.path.abspath(fp)
+        if "&" in ap:
+            raise ValueError(f"Media path contains '&' which breaks Premiere XML -> temp .prproj import: {ap}")
         fid, info = self.register(ap)
         if fid in self.defined:
             sub(parent, "file", attrib={"id": fid})
@@ -354,6 +367,7 @@ def validate_xml(xml_path, scenes_dir=None):
     tree = ET.parse(xml_path)
     root = tree.getroot()
     seq = root.find("sequence")
+    assert "&" not in (seq.findtext("name") or ""), "Sequence <name> must not contain '&' (Premiere XML bug)"
     seq_dur = int(seq.find("duration").text)
     seq_exact_fps = _el_exact_fps(seq, 30.0)
     file_defs, file_refs = {}, []
@@ -363,6 +377,7 @@ def validate_xml(xml_path, scenes_dir=None):
         if pu is not None:
             assert fid not in file_defs, f"Duplicate <file id='{fid}'>"
             local = url_to_local_path(pu.text)
+            assert "&" not in local, f"Path contains '&' / '%26' which breaks Premiere XML import: {local}"
             assert os.path.exists(local) and os.path.getsize(local) > 0, f"Missing file: {local}"
             file_defs[fid] = (local, int(f.find("duration").text), _el_exact_fps(f, seq_exact_fps))
         else:
@@ -458,6 +473,11 @@ def main():
 
     proj_dir = os.path.abspath(args.project)
     out_dir = os.path.abspath(args.out_dir)
+    if "&" in out_dir:
+        raise ValueError(
+            f"--out-dir contains '&' which corrupts Adobe Premiere's temp .prproj import: {out_dir}. "
+            "Point --out-dir through an '&'-free path or NTFS Junction."
+        )
     proj_name = os.path.basename(proj_dir)
     media_dir = os.path.join(out_dir, "Media")
     scenes_dir = os.path.join(media_dir, "Scenes")
@@ -521,10 +541,10 @@ def main():
         for idx, v in enumerate(top_videos, 1):
             _, info = reg.register(v["resolved_src"])
             dur_s = v["duration"] if v["duration"] > 0 else info["duration_sec"]
-            sf = max(0, round(v["start"] * seq_exact_fps))
-            inf = max(0, round(v["media_start"] * seq_exact_fps))
+            sf = max(0, _round_frame(v["start"] * seq_exact_fps))
+            inf = max(0, _round_frame(v["media_start"] * seq_exact_fps))
             max_out_seq = int(math.floor(info["duration"] * (seq_exact_fps / info["exact_fps"]) + 0.5))
-            nf = min(max(1, round(dur_s * seq_exact_fps)), max(0, max_out_seq - inf))
+            nf = min(max(1, _round_frame(dur_s * seq_exact_fps)), max(0, max_out_seq - inf))
             if nf <= 0:
                 continue
             sc_val = _calc_fit_scale(info.get("display_width", info["width"]), info.get("display_height", info["height"]), seq_w, seq_h, "cover")
@@ -543,21 +563,32 @@ def main():
         if not out_fp or not os.path.exists(out_fp):
             continue
         _, info = reg.register(out_fp)
-        sf = max(0, round(float(sc["start"]) * seq_exact_fps))
+        sf = max(0, _round_frame(float(sc["start"]) * seq_exact_fps))
         max_out_seq = int(math.floor(info["duration"] * (seq_exact_fps / info["exact_fps"]) + 0.5))
-        nf = min(max(1, round(float(sc["duration"]) * seq_exact_fps)), max_out_seq)
+        nf = min(max(1, _round_frame(float(sc["duration"]) * seq_exact_fps)), max_out_seq)
         if nf <= 0:
             continue
         sc_val = _calc_fit_scale(info.get("display_width", info["width"]), info.get("display_height", info["height"]), seq_w, seq_h, "cover")
         mot = {"scale_val": sc_val} if abs(sc_val - 100.0) > 1e-3 else {}
-        by_strack[int(sc.get("track", 1))].append({
+        is_alpha = 1 if sc.get("mode") == "alpha" else 0
+        by_strack[(is_alpha, int(sc.get("track", 1)))].append({
             "cid": f"sc-{idx}-{sc['id']}", "name": f"{sc.get('label', sc['id'])} [{'Alpha' if sc['mode']=='alpha' else 'H264'}]",
             "src": out_fp, "sf": sf, "ef": sf + nf, "inf": 0, "ouf": nf, "mot": mot,
             "kind": f"Motion {'Alpha' if sc['mode']=='alpha' else 'CFR'}",
         })
-    for tr_k in sorted(by_strack.keys()):
-        for lane in pack_tracks(by_strack[tr_k]):
-            video_groups.append((f"HyperFrames Scenes (T{tr_k})", lane))
+    for is_alpha, tr_k in sorted(by_strack.keys()):
+        items = sorted(by_strack[(is_alpha, tr_k)], key=lambda x: (x["sf"], x["ef"]))
+        if is_alpha == 0:
+            prev_ef = 0
+            for it in items:
+                overlap = prev_ef - it["sf"]
+                if 0 < overlap <= 2 and it["ef"] - prev_ef >= 1:
+                    it["sf"] = prev_ef
+                    it["ouf"] = it["ef"] - it["sf"]
+                prev_ef = max(prev_ef, it["ef"])
+        grp_lbl = f"HyperFrames {'Alpha ' if is_alpha else ''}Scenes (T{tr_k})"
+        for lane in pack_tracks(items):
+            video_groups.append((grp_lbl, lane))
 
     # Build Audio track groups (separated cleanly: video embedded audio / voice / BGM / SFX)
     audio_groups = []
@@ -569,10 +600,10 @@ def main():
         if not info["has_audio"]:
             continue
         dur_s = v["duration"] if v["duration"] > 0 else info["duration_sec"]
-        sf = max(0, round(v["start"] * seq_exact_fps))
-        inf = max(0, round(v["media_start"] * seq_exact_fps))
+        sf = max(0, _round_frame(v["start"] * seq_exact_fps))
+        inf = max(0, _round_frame(v["media_start"] * seq_exact_fps))
         max_out_seq = int(math.floor(info["duration"] * (seq_exact_fps / info["exact_fps"])))
-        nf = min(max(1, round(dur_s * seq_exact_fps)), max(0, max_out_seq - inf))
+        nf = min(max(1, _round_frame(dur_s * seq_exact_fps)), max(0, max_out_seq - inf))
         if nf > 0:
             vid_aud_by_track[v["track"]].append({
                 "bid": f"va-{idx}", "name": f"Audio {v['label']}", "src": v["resolved_src"],
@@ -588,10 +619,10 @@ def main():
         if not info["has_audio"]:
             continue
         dur_s = a["duration"] if a["duration"] > 0 else info["duration_sec"]
-        sf = max(0, round(a["start"] * seq_exact_fps))
-        inf = max(0, round(a["media_start"] * seq_exact_fps))
+        sf = max(0, _round_frame(a["start"] * seq_exact_fps))
+        inf = max(0, _round_frame(a["media_start"] * seq_exact_fps))
         max_out_seq = int(math.floor(info["duration"] * (seq_exact_fps / info["exact_fps"])))
-        nf = min(max(1, round(dur_s * seq_exact_fps)), max(0, max_out_seq - inf))
+        nf = min(max(1, _round_frame(dur_s * seq_exact_fps)), max(0, max_out_seq - inf))
         if nf > 0:
             aud_by_track[(1 if a["is_sfx"] else 0, a["track"])].append({
                 "bid": f"au-{idx}-{a['id']}", "name": a["label"], "src": a["resolved_src"],
@@ -613,12 +644,14 @@ def main():
         for it in lane:
             if it["ef"] > max_clip_frames:
                 max_clip_frames = it["ef"]
-    total_frames = max(round(root_dur * seq_exact_fps) if root_dur > 0 else 0, max_clip_frames, 1)
+    total_frames = max(_round_frame(root_dur * seq_exact_fps) if root_dur > 0 else 0, max_clip_frames, 1)
+
+    seq_name_clean = _sanitize_seq_name(args.seq_name or seq_title)
 
     # Assemble xmeml v4 XML
     xmeml = ET.Element("xmeml", {"version": "4"})
     seq = sub(xmeml, "sequence", attrib={"id": f"seq-{proj_name}"})
-    sub(seq, "name", args.seq_name or seq_title)
+    sub(seq, "name", seq_name_clean)
     sub(seq, "duration", total_frames)
     add_rate(seq, fps, seq_ntsc)
     tc = sub(seq, "timecode"); add_rate(tc, fps, seq_ntsc); sub(tc, "string", "00:00:00:00"); sub(tc, "frame", 0); sub(tc, "displayformat", "NDF")
@@ -683,7 +716,7 @@ def main():
             f"Thong so Sequence: {seq_w}x{seq_h} @ {seq_info['fps_expr']} fps | {total_frames} frames ({total_frames / seq_exact_fps:.2f}s)\n"
             f"Media/Scenes: {n_alpha} clip ProRes 4444 Alpha (.mov) + {n_h264} clip H.264 CFR CQ14 (.mp4)\n\n"
             f"1. Mo Adobe Premiere Pro -> File -> New Project -> File -> Import -> {os.path.basename(xml_path)}\n"
-            f"2. Double-click vao Sequence '{args.seq_name or seq_title}' de xem & chinh sua tung track:\n"
+            f"2. Double-click vao Sequence '{seq_name_clean}' de xem & chinh sua tung track:\n"
             + "\n".join(track_summary_v + track_summary_a)
             + "\n3. Khi duyet xong tren Premiere: nhan Ctrl+M (File -> Export -> Media -> H.264 / Match Source) de tu xuat video MP4.\n"
         )
