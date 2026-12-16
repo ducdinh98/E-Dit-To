@@ -108,3 +108,4 @@ description: >-
    ```
 3. Xác nhận `XML VALIDATION PASSED` (`0` overlap, `1 alpha .mov verified`: `V1` cảnh 3D H.264 CFR `.mp4`, `V2` phụ đề Karaoke nền trong suốt `ProRes 4444 Alpha .mov`, `A1–A2` voice `-15.5 LUFS`, `A3–A4` SFX) và trích `1` khung từ `Media/Scenes/scene-3d-*.mp4` bằng `ffmpeg` soi lại qua `read_file` để chắc chắn không dính chữ phụ đề.
 4. Nếu là bản YouTube ngang `16:9`, tự động chạy thêm skill [youtube-seo-metadata](../youtube-seo-metadata/SKILL.md) xuất `<ten-du-an>.youtube-seo.txt` ngay bên trong `<ten-du-an>-Premiere-Project/` *(không chạy cho `9:16`)*.
+5. Tự động chạy `python scripts/log-video-to-sheet.py --title "<Tên video> (3D Toon Diorama)" --format <9:16|16:9|both> --note "<Thư mục dự án>"` để ghi video mới hoàn thành vào Google Sheet quản lý đăng đa nền tảng `1JHrRQxAT316RQl-kIdFiH6oh6uuFpVaNErhviC8-LdI`.

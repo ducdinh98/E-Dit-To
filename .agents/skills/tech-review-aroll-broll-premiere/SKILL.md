@@ -75,6 +75,7 @@ Mặc định dùng **Phương án 1** (liên kết trực tiếp A-Roll & B-Rol
    - Tự động kiểm tra XML (parse, đủ 100% file tồn tại, 0 trùng `<file id>`, 0 đè clip, khớp từng frame) và test alpha thực tế trên nền caro qua `read_file`.
 4. Dọn file cache tạm nặng trong `D:\cache`.
 5. **Xuất metadata SEO YouTube `16:9` (`youtube-seo-metadata`):** CHỈ thực hiện khi video là bản ngang **YouTube `16:9` (Mẫu 6)** — dựa trên transcript timeline `edl.json` / Whisper cuối cùng, tự động chạy skill [youtube-seo-metadata](../youtube-seo-metadata/SKILL.md) để xuất tệp text thuần `<project>.youtube-seo.txt` dễ copy ngay bên trong thư mục `Premiere-Project/`. **ĐỐI VỚI BẢN DỌC `9:16` (Mẫu 6B — TikTok/Reels/Shorts), BỎ QUA hoàn toàn bước này.**
+6. **Tự động ghi vào Google Sheet quản lý đăng đa nền tảng:** Chạy `python scripts/log-video-to-sheet.py --title "<Tên video>" --format <16:9|9:16|both> --note "<Thư mục dự án>"` để điền video vừa hoàn thành vào Google Sheet `1JHrRQxAT316RQl-kIdFiH6oh6uuFpVaNErhviC8-LdI` (nếu làm cả bản 16:9 & 9:16 thì truyền `--format both` hoặc gọi sau mỗi bản; script tự chống trùng).
 
 ### Tuỳ chọn riêng: Xuất thêm MP4 4K (KHÔNG chạy mặc định)
 Chỉ chạy khi người dùng yêu cầu rõ xuất thêm bản MP4 4K: đóng `hyperframes preview`, chạy [build_base_4k.py](./scripts/build_base_4k.py) dựng `source_4k.mp4`, rồi chạy [render_4k_ultra.mjs](./scripts/render_4k_ultra.mjs) để ghép thành 1 file MP4 4K duy nhất vào thư mục đầu vào.
